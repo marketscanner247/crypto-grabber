@@ -27,11 +27,117 @@ WantedBy=multi-user.target
 EOF2
   systemctl daemon-reload && systemctl enable --quiet crypto-grabber-watch && systemctl restart crypto-grabber-watch
 }
+whalesvc() {   # 🐋 always-on whale tracker: large market orders on the top 50 coins (feeds the 🐋 line in alerts)
+  cat > /etc/systemd/system/crypto-grabber-whales.service <<EOF2
+[Unit]
+Description=Crypto Grabber whale tracker (large orders on the top 50 coins)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=cg
+Group=cg
+EnvironmentFile=$ENVF
+WorkingDirectory=$DIR/bot
+ExecStart=/usr/bin/env node $DIR/bot/whales.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF2
+  systemctl daemon-reload && systemctl enable --quiet crypto-grabber-whales && systemctl restart crypto-grabber-whales
+}
+regimesvc() {   # 🧭 hourly regime check for BTC, ETH and alts (to the main Telegram chat)
+  cat > /etc/systemd/system/crypto-grabber-regime.service <<EOF2
+[Unit]
+Description=Crypto Grabber hourly regime check
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=cg
+Group=cg
+EnvironmentFile=$ENVF
+WorkingDirectory=$DIR/bot
+ExecStart=/usr/bin/env node $DIR/bot/regime.js
+TimeoutStartSec=120
+EOF2
+  cat > /etc/systemd/system/crypto-grabber-regime.timer <<EOF2
+[Unit]
+Description=Crypto Grabber regime check, every hour
+
+[Timer]
+OnCalendar=*-*-* *:00:20
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+EOF2
+  systemctl daemon-reload && systemctl enable --quiet --now crypto-grabber-regime.timer
+}
+pumpsvc() {   # 🚨 pump watch: small coins spiking or dumping on a volume burst (info only), every 5 minutes
+  cat > /etc/systemd/system/crypto-grabber-pump.service <<EOF2
+[Unit]
+Description=Crypto Grabber pump watch (small coins, info only)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=cg
+Group=cg
+EnvironmentFile=$ENVF
+WorkingDirectory=$DIR/bot
+ExecStart=/usr/bin/env node $DIR/bot/pump.js
+TimeoutStartSec=120
+EOF2
+  cat > /etc/systemd/system/crypto-grabber-pump.timer <<EOF2
+[Unit]
+Description=Crypto Grabber pump watch, every 5 minutes
+
+[Timer]
+OnCalendar=*:2/5
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+EOF2
+  systemctl daemon-reload && systemctl enable --quiet --now crypto-grabber-pump.timer
+}
+hooksvc() {   # 📡 TradingView webhook receiver (only once cg tv has made a secret)
+  grep -q '^CG_TV_SECRET=' "$ENVF" 2>/dev/null || return 0
+  cat > /etc/systemd/system/crypto-grabber-hook.service <<EOF2
+[Unit]
+Description=Crypto Grabber TradingView webhook receiver
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=cg
+Group=cg
+EnvironmentFile=$ENVF
+WorkingDirectory=$DIR/bot
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+ExecStart=/usr/bin/env node $DIR/bot/hook.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+EOF2
+  systemctl daemon-reload && systemctl enable --quiet crypto-grabber-hook && systemctl restart crypto-grabber-hook
+}
 case "${1:-status}" in
   status)
     systemctl is-active --quiet crypto-grabber.timer && echo "Alerts: ON (every 5 minutes)" || echo "Alerts: OFF  (turn on with: cg start)"
     systemctl list-timers crypto-grabber.timer --no-pager | sed -n '1,2p'
     systemctl is-active --quiet crypto-grabber-watch && echo "Live watcher: ON ⚡ ($(journalctl -u crypto-grabber-watch --no-pager -o cat -n 300 | grep -E '^..:..:.. watching' | tail -1 | cut -c10-))" || echo "Live watcher: OFF (turn on with: cg update)"
+    systemctl is-active --quiet crypto-grabber-regime.timer && echo "Regime check: ON 🧭 (every hour)" || echo "Regime check: OFF (turn on with: cg update)"
+    systemctl is-active --quiet crypto-grabber-whales && echo "Whale tracker: ON 🐋 (top 50 coins, live)" || echo "Whale tracker: OFF (turn on with: cg update)"
+    systemctl is-active --quiet crypto-grabber-pump.timer && echo "Pump watch: ON 🚨 (every 5 minutes, $(journalctl -u crypto-grabber-pump --no-pager -o cat -n 20 | grep 'pump watch:' | tail -1 | sed 's/^[^ ]* pump watch: //'))" || echo "Pump watch: OFF (turn on with: cg update)"
+    systemctl is-active --quiet crypto-grabber-hook && echo "TradingView webhooks: ON 📡 (cg tv shows the URL)" || echo "TradingView webhooks: OFF (set up with: cg tv)"
     echo; echo "Last checks:"; journalctl -u crypto-grabber --no-pager -o short-iso -n 200 | grep -E "setup\(s\)|Sent:|No new alerts|rror|failed" | tail -8 ;;
   log)       journalctl -u crypto-grabber -f -o cat ;;
   watch)     journalctl -u crypto-grabber-watch -n 30 -f -o cat ;;
@@ -40,6 +146,12 @@ case "${1:-status}" in
   scorecard) once SCORECARD=true ;;
   today)     once DAILY=true ;;
   run)       once ;;
+  pump)      [ "$(id -u)" = 0 ] || { echo "Run as root (or: sudo cg ...)"; exit 1; }
+             systemctl start crypto-grabber-pump.service 2>/dev/null || (cd "$DIR/bot" && runuser -u cg -- env $(grep -v '^\s*#' "$ENVF" | xargs) node "$DIR/bot/pump.js")
+             journalctl -u crypto-grabber-pump --no-pager -o cat -n 5 ;;
+  regime)    [ "$(id -u)" = 0 ] || { echo "Run as root (or: sudo cg ...)"; exit 1; }
+             systemctl start crypto-grabber-regime.service 2>/dev/null || (cd "$DIR/bot" && runuser -u cg -- env $(grep -v '^\s*#' "$ENVF" | xargs) node "$DIR/bot/regime.js")
+             journalctl -u crypto-grabber-regime --no-pager -o cat -n 3 ;;
   backtest)
     [ "$(id -u)" = 0 ] || { echo "Run as root (or: sudo cg ...)"; exit 1; }
     cd "$DIR" && runuser -u cg -- env $(grep -v '^\s*#' "$ENVF" | xargs) BT_DAYS="${2:-120}" BT_TFS="${3:-1h,4h,1d}" BT_SET="${4:-zone}" BT_TOP="${5:-50}" node "$DIR/bot/backtest.js" ;;
@@ -47,9 +159,9 @@ case "${1:-status}" in
     runuser -u cg -- git -C "$DIR" pull --ff-only
     runuser -u cg -- env $(grep -v '^\s*#' "$ENVF" | xargs) bash -c "cd $DIR/bot && npm install --no-audit --no-fund --silent && npx playwright install chromium"
     (cd "$DIR/bot" && set -a && . "$ENVF" && set +a && npx playwright install-deps chromium >/dev/null)
-    install -m 755 "$DIR/server/cg" /usr/local/bin/cg; watchsvc; echo "Updated. Live watcher: $(systemctl is-active crypto-grabber-watch)" ;;
-  stop)      systemctl disable --now crypto-grabber.timer crypto-grabber-watch && echo "Alerts paused (5-minute checks and the live watcher)." ;;
-  start)     systemctl enable --now crypto-grabber.timer && watchsvc && echo "Alerts on: checks every 5 minutes, live watcher ⚡ on." ;;
+    install -m 755 "$DIR/server/cg" /usr/local/bin/cg; watchsvc; whalesvc; regimesvc; pumpsvc; hooksvc; echo "Updated. Live watcher: $(systemctl is-active crypto-grabber-watch) · hourly regime check: $(systemctl is-active crypto-grabber-regime.timer)" ;;
+  stop)      systemctl disable --now crypto-grabber.timer crypto-grabber-watch crypto-grabber-whales crypto-grabber-regime.timer crypto-grabber-pump.timer && echo "Alerts paused (5-minute checks, the live watcher, the hourly regime check and the pump watch)." ;;
+  start)     systemctl enable --now crypto-grabber.timer && watchsvc && whalesvc && regimesvc && pumpsvc && echo "Alerts on: checks every 5 minutes, live watcher ⚡ on, regime check 🧭 every hour, pump watch 🚨 every 5 minutes." ;;
   token)     echo "Edit $ENVF (nano $ENVF), save, done. It's read on every check." ;;
   dyor)      # connect a second Telegram chat (a private channel) for the 🔍 DYOR alerts
     [ "$(id -u)" = 0 ] || { echo "Run as root (or: sudo cg ...)"; exit 1; }
@@ -66,6 +178,24 @@ case "${1:-status}" in
     curl -s -o /dev/null "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" --data-urlencode "chat_id=${ID}" \
       --data-urlencode "text=🔍 DYOR alerts connected. Setups that don't make the main alerts (below the rules, or any other timeframe: 15m, 1h, 1d, 3d, 1w) will come here."
     echo "Saved: DYOR alerts go to '${TITLE}'. You should see a 'DYOR alerts connected' message there."
+    ;;
+  tv)        # 📡 TradingView webhooks: make the secret, start the receiver, open port 80 to TradingView only, print the URL
+    [ "$(id -u)" = 0 ] || { echo "Run as root (or: sudo cg ...)"; exit 1; }
+    if ! grep -q '^CG_TV_SECRET=' "$ENVF"; then
+      printf 'CG_TV_SECRET=%s\n' "$(head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40)" >> "$ENVF"; chmod 600 "$ENVF"; fi
+    [ "${2:-}" = "new" ] && { sed -i '/^CG_TV_SECRET=/d' "$ENVF"; printf 'CG_TV_SECRET=%s\n' "$(head -c 32 /dev/urandom | base64 | tr -dc 'A-Za-z0-9' | head -c 40)" >> "$ENVF"; echo "Made a new secret: the old webhook URL stops working."; }
+    if command -v ufw >/dev/null && ufw status | grep -q "Status: active"; then
+      for ip in 52.89.214.238 34.212.75.30 54.218.53.128 52.32.178.7; do ufw allow proto tcp from "$ip" to any port 80 >/dev/null; done; echo "Firewall: port 80 open to TradingView's 4 webhook addresses only."; fi
+    hooksvc; sleep 1
+    SEC=$(grep '^CG_TV_SECRET=' "$ENVF" | cut -d= -f2); IP=$(curl -4 -s --max-time 5 https://api.ipify.org || hostname -I | awk '{print $1}')
+    echo "Receiver: $(systemctl is-active crypto-grabber-hook)"
+    echo; echo "In TradingView: create an alert → Notifications → tick Webhook URL and paste:"
+    echo "  http://${IP}/tv/${SEC}"
+    echo "(keep this URL private; 'cg tv new' makes a new one). TradingView needs 2-factor sign-in turned on for webhooks."
+    echo; echo "Message box (optional but best), paste:"
+    echo '  {"indicator":"Displacement Zones","ticker":"{{ticker}}","tf":"{{interval}}","action":"buy","price":"{{close}}","msg":"{{strategy.order.comment}}"}'
+    echo "Change indicator / action to match the alert. Plain-text messages work too."
+    echo; echo "If you use a Hetzner Cloud firewall, allow TCP port 80 inbound there as well."
     ;;
   github)    # save the GitHub token for the shared trade record (hidden input, never shown)
     [ "$(id -u)" = 0 ] || { echo "Run as root (or: sudo cg ...)"; exit 1; }
@@ -84,6 +214,9 @@ cg brief      send the BTC, ETH and alts briefs now
 cg scorecard  send the weekly scorecard now
 cg today      send today's scoreboard now (it also comes every night just after midnight)
 cg run        run one check now
+cg pump       run the 🚨 pump watch now (small coins spiking on a volume burst; info only, goes to the DYOR channel)
+cg tv         set up TradingView webhooks (shows the URL to paste into TradingView alerts)
+cg regime     send the 🧭 BTC / ETH / alts regime check now (it also comes every hour)
 cg backtest   test the rules on real prices: cg backtest [days] [timeframes] [set] [coins], e.g. cg backtest 730 4h y 100
               (add ltf at the end for the lower-timeframe entries: cg backtest 365 4h ltf)
 cg update     pull the latest files from GitHub and reinstall (normally automatic)

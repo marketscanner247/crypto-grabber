@@ -25,6 +25,7 @@
 //                    the server) is then published to data/trades.json, which the app reads on every device
 //   CG_GITHUB_REPO   owner/repo for that file (default marketscanner247/crypto-grabber)
 const http = require("http"), fs = require("fs"), path = require("path");
+const FLOW = require("./flow");   // open interest / price / RSI / long-short block, filled in just before sending
 const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, ".."), STATE = path.join(__dirname, "state.json"), REC = path.join(__dirname, "record.json");
@@ -73,6 +74,7 @@ const pct = v => v == null ? "" : `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
 const when = t => new Date(t).toLocaleString("en-CA", { timeZone: TZ, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
 
 async function send(html, chat = CHAT) {
+  html = await FLOW.resolve(html);
   if (!TOKEN || !chat) { console.log("\n[dry run, no Telegram secrets]\n" + html.replace(/<[^>]+>/g, "")); return true; }
   for (let i = 0; i < 3; i++) {
     try {
@@ -163,7 +165,17 @@ function sizeLine(s) {
 }
 const kUsd = v => { const a = Math.abs(v); return `$${a >= 1e9 ? (a / 1e9).toFixed(1) + "B" : a >= 1e6 ? (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? (a / 1e3).toFixed(0) + "K" : a.toFixed(0)}`; };
 const cvdLine = s => s.cvd ? `\nCVD ${s.cvd.ok ? "✓ confirms" : "✗ doesn't confirm"} the divergence (${esc(s.cvd.txt)}) · ${s.cvd.since >= 0 ? "net buying" : "net selling"} ${kUsd(s.cvd.since)} since` : "";
-const ctxLines = s => (s.notes && s.notes.length ? `\n${s.notes.map(esc).join("\n")}` : "") + cvdLine(s);
+// 📡 TradingView alerts (from bot/hook.js) on the same coin in the last 24 hours: agree / disagree with the setup
+let TV = null;
+const tvLine = s => {
+  if (TV === null) { try { TV = JSON.parse(fs.readFileSync(path.join(__dirname, "tv.json"), "utf8")); } catch (e) { TV = []; } }
+  const b = String(s.sym || "").toUpperCase().replace(/(USDT|USDC|USD)$/, ""), now = Date.now();
+  const hits = TV.filter(a => a.base === b && a.side && now - a.t < 864e5).slice(-3).reverse();
+  if (!hits.length) return "";
+  const ago = t => { const m = Math.round((now - t) / 6e4); return m < 60 ? `${m}m ago` : `${Math.round(m / 60)}h ago`; };
+  return "\n" + hits.map(a => `📡 TradingView${a.ind ? ` ${esc(a.ind)}` : ""}${a.tf ? ` ${esc(a.tf)}` : ""}: ${a.side} ${ago(a.t)} ${a.side === s.dir ? "✓ agrees" : "✗ against this trade"}`).join("\n");
+};
+const ctxLines = s => (s.notes && s.notes.length ? `\n${s.notes.map(esc).join("\n")}` : "") + cvdLine(s) + tvLine(s) + FLOW.token(s.sym, s.dir);
 function links(s) {
   return [SITE && `<a href="${esc(SITE)}">Crypto Grabber</a>`, s.chart && `<a href="${esc(s.chart)}">Chart</a>`].filter(Boolean).join(" · ");
 }
@@ -414,8 +426,8 @@ function daily(list, grades, setups, now, date) {
       if (ok(s) || !DYOR_TFS.includes(s.tf) || nD >= DYOR_MAX) continue;
       const k = "dyor:" + s.key, d = state[k] || {}, mark = () => { const r = rec.list.find(x => x.key === s.key); if (r) r.dyor = true; };
       const recent = s.filledAt && now - s.filledAt <= Math.max(2 * s.tfMs, 45 * 60e3);
-      if (s.status === "pending" && s.near && !d.ready) { if (await send(`${line1(s, "🟡 <b>SETUP READY")}\n${lvls(s)}\nPrice now ${esc(s.live)}\n${links(s)}`, DYOR_CHAT)) { d.ready = now; nD++; mark(); } }
-      else if (s.status === "open" && !d.enter && recent && (s.prog == null || s.prog < 0.5)) { if (await send(`${line1(s, `${s.dir === "long" ? "🟢" : "🔴"} <b>ENTERED ${s.dir.toUpperCase()}`)}\n${lvls(s)}${sizeLine({ ...s, all: false })}\n${links(s)}`, DYOR_CHAT)) { d.enter = now; nD++; mark(); } }
+      if (s.status === "pending" && s.near && !d.ready) { if (await send(`${line1(s, "🟡 <b>SETUP READY")}\n${lvls(s)}\nPrice now ${esc(s.live)}${FLOW.token(s.sym, s.dir)}\n${links(s)}`, DYOR_CHAT)) { d.ready = now; nD++; mark(); } }
+      else if (s.status === "open" && !d.enter && recent && (s.prog == null || s.prog < 0.5)) { if (await send(`${line1(s, `${s.dir === "long" ? "🟢" : "🔴"} <b>ENTERED ${s.dir.toUpperCase()}`)}\n${lvls(s)}${sizeLine({ ...s, all: false })}${FLOW.token(s.sym, s.dir)}\n${links(s)}`, DYOR_CHAT)) { d.enter = now; nD++; mark(); } }
       else if ((d.enter > 0 || (d.ready && d.wOpen)) && !d.t1 && s.t1hit && s.status === "open") { if (await send(`🔍 🎯 <b>TARGET 1 HIT · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR\nTake half, move the stop to entry, trail the rest.`, DYOR_CHAT)) d.t1 = now; }
       else if ((d.enter > 0 || (d.ready && d.wOpen)) && !d.done && ["t2", "t1_be", "stopped", "timeout"].includes(s.status) && s.r != null) { if (await send(`🔍 ${doneHead(s)} · <b>${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR`, DYOR_CHAT)) d.done = now; }
       if (Object.keys(d).length) state[k] = { ...d, seen: now };
@@ -434,7 +446,7 @@ function daily(list, grades, setups, now, date) {
         const e1 = s.confirm ? w.ret : w.e1, stop = s.confirm ? (w.retStop ?? w.stop) : w.stop;
         if (!isFinite(e1) || !isFinite(stop) || !isFinite(w.t1)) continue;
         items.push({ ...base, state: "wait", e1, e2: s.split && !s.confirm ? w.e2 : null, split: !!s.split && !s.confirm, entry: e1, stop, hard: hardOf(e1, stop), t1: w.t1,
-          msg: main ? msgEnter(s) : `🔍 ${s.dir === "long" ? "🟢" : "🔴"} <b>ENTERED ${s.dir.toUpperCase()} · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR\nEntry ${esc(s.e1 || s.entry)} · Stop ${esc(s.stop)} · Target 1 ${esc(s.t1)}${s.rr1 != null ? ` (${s.rr1.toFixed(1)}R)` : ""}\nPrice now: ${esc(s.live)}${sizeLine({ ...s, all: false })}\n${links(s)}` });
+          msg: main ? msgEnter(s) : `🔍 ${s.dir === "long" ? "🟢" : "🔴"} <b>ENTERED ${s.dir.toUpperCase()} · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR\nEntry ${esc(s.e1 || s.entry)} · Stop ${esc(s.stop)} · Target 1 ${esc(s.t1)}${s.rr1 != null ? ` (${s.rr1.toFixed(1)}R)` : ""}\nPrice now: ${esc(s.live)}${sizeLine({ ...s, all: false })}${FLOW.token(s.sym, s.dir)}\n${links(s)}` });
       } else if (!st.done && st.enter !== -2 && ((st.enter > 0 && ["open", "pending"].includes(s.status)) || (st.ready && s.status === "open"))) {
         if (!(st.enter > 0) && !st.wOpen) state[key] = { ...st, wOpen: now, seen: now };
         items.push({ ...base, state: "open", entry: w.entry, stop: w.stop, hard: hardOf(w.entry, w.stop), t1: w.t1, t1hit: !!st.t1 || s.t1hit, trailLvl: w.trail });

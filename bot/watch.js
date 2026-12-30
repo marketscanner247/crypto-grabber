@@ -8,6 +8,7 @@
 // Everything it sends is written to bot/watch-state.json, so the 5-minute check never sends the same alert again.
 // Runs as the crypto-grabber-watch service (installed by: cg update). It restarts itself when watch.js changes on disk.
 const fs = require("fs"), path = require("path");
+const FLOW = require("./flow");   // fills the open interest / price / RSI block into stored messages at the moment they're sent
 // price stream: Node 22+ has WebSocket built in; older Node uses the "ws" package (installed with the bot)
 let WS = globalThis.WebSocket; if (!WS) try { WS = require("ws"); } catch (e) {}
 const WATCH = path.join(__dirname, "watch.json"), WSTATE = path.join(__dirname, "watch-state.json"), SELF = __filename;
@@ -22,6 +23,7 @@ try { selfM = fs.statSync(SELF).mtimeMs; } catch (e) {}
 const saveW = () => { try { fs.writeFileSync(WSTATE, JSON.stringify(wst)); } catch (e) { log("could not save watch-state:", e.message); } };
 
 async function send(html, chat) {
+  html = await FLOW.resolve(html, 2500);   // instant alerts: wait at most 2.5 s for the flow block, else send without it
   if (!TOKEN || !chat) { log("[dry run]", html.replace(/<[^>]+>/g, "")); return true; }
   for (let i = 0; i < 4; i++) {
     try {
