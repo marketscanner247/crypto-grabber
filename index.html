@@ -745,6 +745,7 @@ const EMA_TF=["4h","1d"],EMA_P=[50,200];
 const noteHTF=(id,tf,d,sr)=>{if(!HTF_TF.includes(tf))return;const x={...(sr||srLevels(d)),ema:{}},c=d.close,n=c.length;
   if(EMA_TF.includes(tf))for(const p of EMA_P)if(n>=p+30)x.ema[p]=ema(c,p)[n-1];
   if(tf==="4h"&&n>BTC_N){x.last=c[n-1];x.ago=c[n-1-BTC_N];}
+  if(tf==="1d"&&d.cvd&&n>6){const v=d.cvd;x.flow={d1:v[n-1]-v[n-2],d3:v[n-1]-v[n-4],d5:v[n-1]-v[n-6]};}
   (HTFL[id]=HTFL[id]||{})[tf]=x;};
 // ---------- BTC guard ----------
 // Alts follow BTC down harder than they follow it up. For each alt trade: is BTC above its 4h EMA 50 (not dumping), and
@@ -879,6 +880,18 @@ function cvdInfo(d,x){
   return {ok:Math.sign(dc)===Math.sign(dr)&&dc!==0,dc,since:d.cvd[n-1]-d.cvd[b],txt:`price ${pr} ${low?"low":"high"}, CVD ${cv} ${low?"low":"high"}`};
 }
 const usdK=v=>{const a=Math.abs(v);return `$${a>=1e9?(a/1e9).toFixed(1)+"B":a>=1e6?(a/1e6).toFixed(1)+"M":a>=1e3?(a/1e3).toFixed(0)+"K":a.toFixed(0)}`;};
+function dtrOf(d){const D=864e5,n=d.close.length;if(n<20)return null;const days=new Map();
+  for(let i=0;i<n;i++){const k=Math.floor(d.time[i]/D);const x=days.get(k);if(x){x.h=Math.max(x.h,d.high[i]);x.l=Math.min(x.l,d.low[i]);}else days.set(k,{h:d.high[i],l:d.low[i]});}
+  const ks=[...days.keys()].sort((a,b)=>a-b),today=days.get(ks[ks.length-1]),past=ks.slice(-15,-1).map(k=>days.get(k));
+  if(past.length<5)return null;const adr=past.reduce((a,x)=>a+(x.h-x.l),0)/past.length;
+  return adr>0?{adr,today:today.h-today.l,used:(today.h-today.l)/adr}:null;}
+// Displacement zone (after "Displacement Zones" on TradingView, rules ours): the latest candle in the last 50 with a range
+// of 2× ATR+ and a close-to-close move of 1.5× ATR+. Zone = its high–low, key level = the 50% midpoint. Price holding beyond
+// the midpoint = continuation in its direction; back through it = reversal. bias: +1 favours longs, −1 shorts.
+function dispOf(d){const n=d.close.length;for(let i=n-1;i>=Math.max(1,n-50);i--){const a=d.atr[i],r=d.high[i]-d.low[i],m=d.close[i]-d.close[i-1];
+    if(a>0&&r>=2*a&&Math.abs(m)>=1.5*a){const dir=m>0?1:-1,mid=(d.high[i]+d.low[i])/2,c=d.close[n-1],hold=dir>0?c>mid:c<mid;
+      return {dir,hi:d.high[i],lo:d.low[i],mid,ago:n-1-i,hold,bias:hold?dir:-dir};}}return null;}
+const atrReg=d=>{const a=d.atr,n=a.length;if(n<110)return null;let s=0;for(let i=n-100;i<n;i++)s+=a[i];return a[n-1]/(s/100);};
 function volumeProfile(d,N=200,B=40){
   const n=d.close.length,s=Math.max(0,n-N);
   let lo=Infinity,hi=-Infinity;
@@ -1068,6 +1081,7 @@ function buildSignal(d,x,c,tf){
   const h=buildHit(v,f,{...x,ago:t-x.bi},c,tf,sr,vp);
   // CVD and the fixed-range profile use every candle up to now (the setup's view stops where the signal was confirmed)
   h.cvd=cvdInfo(d,x);h.frvp=volumeProfile(d,d.close.length-(x.bi-x.gap),30);
+  h.dtr=["1d","3d","1w","1M"].includes(tf)?null:dtrOf(d);h.atrR=atrReg(d);h.disp=dispOf(d);
   h.sigTime=d.time[t]+TF_MS(tf);h.after=[];
   for(let i=t+1;i<=L;i++)h.after.push({t:d.time[i],h:d.high[i],l:d.low[i],c:d.close[i]});
   return h;
@@ -1730,6 +1744,10 @@ function signalHTML(h){
       ${inv&&inv.some(i=>!i.ok)?`<div class="inv"><b>Warning</b>${inv.filter(i=>!i.ok).map(i=>`<div class="no"><b>✗</b><span>${esc(i.txt)}</span></div>`).join("")}</div>`:""}
       <details class="why"><summary>Why this trade · what cancels it</summary>
         ${!closed&&!(tkx&&tkx.trig>=0)?whyEntry+whyType:""}
+        ${h.disp?`<div class="mu2">Displacement ${h.disp.ago} candle${h.disp.ago===1?"":"s"} ago (${h.disp.dir>0?"bullish":"bearish"}, ${fmtP(h.disp.lo)}–${fmtP(h.disp.hi)}): price ${h.disp.hold?"holding beyond":"back through"} its 50% at ${fmtP(h.disp.mid)} → ${h.disp.bias>0?"bullish":"bearish"} bias ${(h.disp.bias>0)===(dirOf(h.type)==="bull")?"✓ with the trade":"✗ against the trade"}</div>`:""}
+        ${h.dtr||h.atrR?`<div class="mu2">${h.dtr?`Day's range so far: ${Math.round(h.dtr.used*100)}% of the 14-day average (ADR ${fmtP(h.dtr.adr)})${lv&&lv.t1!=null?` · Target 1 needs ${(Math.abs(lv.t1-lv.entry)/h.dtr.adr).toFixed(2)} of a day's range`:""}`:""}${h.dtr&&h.atrR?" · ":""}${h.atrR?`volatility ${h.atrR<0.8?"low":h.atrR>1.2?"high":"normal"} (ATR ${h.atrR.toFixed(2)}× its average)`:""}</div>`:""}
+        ${(()=>{const f=HTFL[h.id]&&HTFL[h.id]["1d"]&&HTFL[h.id]["1d"].flow;if(!f)return "";const b=dirOf(h.type)==="bull",w=v=>(v>0)===b?"✓":"✗",s=v=>`${v>=0?"+":"−"}${usdK(v)}`;
+          return `<div class="mu2">Flow 1D / 3D / 5D: ${w(f.d1)} ${s(f.d1)} · ${w(f.d3)} ${s(f.d3)} · ${w(f.d5)} ${s(f.d5)} (net taker buying, ✓ = with the trade)</div>`;})()}
         ${h.cvd?`<div class="mu2">CVD ${h.cvd.ok?"✓ confirms":"✗ doesn't confirm"} the divergence (${esc(h.cvd.txt)}) · ${h.cvd.since>=0?"net buying":"net selling"} ${usdK(h.cvd.since)} since the signal</div>`:""}
         ${btc?`<div class="mu2">BTC ${btc.up?"above":"below"} its 4h EMA 50 · ${esc(h.sym||"coin")} ${btc.rs>=0?"beating":"lagging"} BTC by ${Math.abs(btc.rs).toFixed(1)}% over 5 days</div>`:""}
         ${inv?`<div class="inv">${inv.map(i=>`<div class="${i.ok?"ok":"no"}"><b>${i.ok?"✓":"✗"}</b><span>${esc(i.txt)}</span></div>`).join("")}</div>`:""}
@@ -2656,7 +2674,11 @@ function historyHits(series,c,tf,from=-Infinity,to=Infinity,pit=null){
       const sr=srLevels(v),vp=volumeProfile(v),h=buildHit(v,f,x,c,tf,sr,vp);
       h.bt=true;h.btc=null;h.rot=null;if(pit){pit(h,series[t].ct);h.bt=false;h.pit=true;}
       if(ignoredOf(h)){h.bt=true;continue;}
-      if(pit)h.htf=htfPath(h);
+      if(pit){h.htf=htfPath(h);
+        // moving averages at the signal: the setup timeframe's EMA 9/21, and the 4h and daily EMA 50/200
+        const c=v.close,e=p=>{const a=ema(c,p);return a[a.length-1];};h.ema9=e(9);h.ema21=e(21);
+        const m=HTFL[h.id]||{};h.ema4=m["4h"]&&m["4h"].ema;h.ema1d=m["1d"]&&m["1d"].ema;
+        h.dtr=tf==="1d"||tf==="3d"||tf==="1w"?null:dtrOf(v);h.atrR=atrReg(v);h.disp=dispOf(v);}
       h.sc=scoreHit(h,false);h.at=series[t].ct;
       if(pit){h.chk=checklist(h);h.styleK=(()=>{const m=STRUCT[h.id];const y=m?styleOf(m):null;return y?tradeType(h,y).label:"";})();h.tier=tierOf(h);h.bt=true;}
       h.outs={};const fw=series.slice(t+1);h.fw=fw;h.sigTime=series[t].ct+1;
@@ -3068,7 +3090,19 @@ window.cgBacktest=async(o={})=>{
     {name:"T0 NEW DEFAULT: Balanced + CVD + 3-week momentum",...Z0},
     {name:"T1 + Target 1 moved to the first daily/weekly level in the way (if still 1R+)",...Z0,post:capT1},
     {name:"T2 + skip setups with a daily/weekly level before Target 1",...Z0,keep:h=>momOk(h)&&!(h.htf&&h.htf.length)}];
-  const variants=o.variants||(o.set==="t"?TSET:o.set==="z"?ZSET:o.set==="y"?YSET:o.set==="w"?WSET:o.set==="x"?XSET:o.set==="ltf"?null:[
+  // fill window: how many candles the zone order stays open (nested: a shorter window's fills are a subset of a longer one's)
+  const NSET=[2,3,4,5,6,8,10].map(n=>({name:`N${n} zone order open ${n} candles${n===5?" (current)":""}`,...Z0,trigger:n}));
+  const BSET=[
+    {name:"B0 divergence strategy (current live rules)",...Z0},
+    {name:"B1 breakout: 20-candle high + 2× volume, stop under the candle, early cut, out after 8 candles",...Z0,keep:undefined,breakout:true},
+    {name:"B2 B1 without a stop (exactly as the original)",...Z0,keep:undefined,breakout:true,noStop:true},
+    {name:"B3 B1 + with the trend (above EMA 50, BTC above its 4h EMA 50)",...Z0,keep:undefined,breakout:true,trend:true},
+    {name:"B4 B1 + only coins in the top third by 3-week momentum",...Z0,keep:undefined,breakout:true,mom:true},
+    {name:"B5 B1 longs and shorts (breakdowns below the 20-candle low too)",...Z0,keep:undefined,breakout:true,shorts:true},
+    {name:"B6 B3, held 16 candles",...Z0,keep:undefined,breakout:true,trend:true,hold:16},
+    {name:"C1 COMBINED: divergence (B0) + breakout (B1)",...Z0,keep:undefined,combine:["B0","B1"]},
+    {name:"C2 COMBINED: divergence (B0) + trend breakout (B3)",...Z0,keep:undefined,combine:["B0","B3"]}];
+  const variants=o.variants||(o.set==="b"?BSET:o.set==="n"?NSET:o.set==="t"?TSET:o.set==="z"?ZSET:o.set==="y"?YSET:o.set==="w"?WSET:o.set==="x"?XSET:o.set==="ltf"?null:[
     {name:"A old rules (before tonight)",...Z,am:{}},
     {name:"M8 Most profit",...Z,am:{...N0A,noBadLongs:true,noFormShorts:true}},
     {name:"M9 DEFAULT Balanced: M8 + Target 1 at least 1.2R",...Z,am:{...N0A,noBadLongs:true,noFormShorts:true,minRR:1.2}},
@@ -3111,11 +3145,13 @@ window.cgBacktest=async(o={})=>{
     return days;})();
   const rotAt=T=>{if(!ROT)return null;let lo=0,hi=ROT.length-1,r=null;while(lo<=hi){const m=(lo+hi)>>1;if(ROT[m].T<=T){r=ROT[m];lo=m+1;}else hi=m-1;}return r;};
   // cross-coin context for the report: 3-week momentum rank (Liu, Tsyvinski & Wu), ETH/BTC trend, size by volume rank
-  const DAY=864e5,D1={};for(const b of Object.keys(data)){const x=data[b]["1d"];if(x)D1[b]={t:x.k.map(k=>k.t),c:x.D.close};}
+  const DAY=864e5,D1={};for(const b of Object.keys(data)){const x=data[b]["1d"];if(x)D1[b]={t:x.k.map(k=>k.t),c:x.D.close,cvd:x.D.cvd||null};}
   const dIdx=(b,T)=>{const x=D1[b];if(!x)return -1;let lo=0,hi=x.t.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(x.t[m]+DAY<=T){r=m;lo=m+1;}else hi=m-1;}return r;};
   const ret21=(b,T)=>{const i=dIdx(b,T);return i>=21?D1[b].c[i]/D1[b].c[i-21]-1:null;},RK={};
   const momRank=(b,T)=>{const k=Math.floor(T/DAY);if(!RK[k]){const v={};for(const c of Object.keys(D1)){const r=ret21(c,T);if(r!=null)v[c]=r;}RK[k]=v;}
     const v=RK[k],me=v[b];if(me==null)return null;const all=Object.values(v);return all.filter(x=>x<me).length/Math.max(1,all.length-1);};
+  // net taker flow (CVD change) over the last N finished days at time T: >0 buyers in control, <0 sellers
+  const flowAt=(b,T,N)=>{const x=D1[b],i=dIdx(b,T);return x&&x.cvd&&i>=N?x.cvd[i]-x.cvd[i-N]:null;};
   const ethBtcUp=T=>{const e=ret21("ETH",T),b=ret21("BTC",T);return e==null||b==null?null:e>b;};
   const volRank=b=>bases.indexOf(b);
   const pitFor=(b,id)=>(h,T)=>{h.btc=btcAt(b,T);h.rot=b==="BTC"?null:rotAt(T);const m={},d=data[b];HTFL[id]={};
@@ -3123,9 +3159,35 @@ window.cgBacktest=async(o={})=>{
       if(i<60)continue;const v=viewAt(x.D,i);m[tf]=structure(v);noteHTF(id,tf,v);}
     STRUCT[id]=m;};
   const saved={buf:STOP_BUF,min:STOP_MIN,mode:S.stopMode,fee:BT.fee,confirm:CONFIRM,cf:{...CF}},res=[];
+  // Breakout strategy (after TrendSpider's "Base + EOD + early cut", adapted to 24/7 crypto): a close above the 20-candle
+  // high on at least 2× the 20-candle average volume. Enter at that close, stop under the breakout candle, cut it after
+  // 2 candles if it's down 0.5%+, otherwise close after `hold` candles. One trade per coin at a time. R = entry to stop.
+  const DONE={};
+  const breakouts=v=>{const out=[],fee=o.fee??0.15;
+    for(const b of bases){const d=data[b];if(!d)continue;
+      for(const tf of tfs){const x=d[tf];if(!x||x.k.length<120)continue;const k=x.k,D=x.D,n=k.length,e50=ema(D.close,50);let busy=-1;
+        for(let i=60;i<n-1;i++){if(i<=busy||k[i].ct<from||k[i].ct>now)continue;
+          let hh=-Infinity,ll=Infinity,vs=0;for(let j=i-20;j<i;j++){hh=Math.max(hh,D.high[j]);ll=Math.min(ll,D.low[j]);vs+=D.vol[j];}
+          const vOk=D.vol[i]>=(v.volX||2)*vs/20,c=D.close[i],T=k[i].ct;
+          const dir=c>hh&&vOk?1:v.shorts&&c<ll&&vOk?-1:0;if(!dir)continue;
+          if(v.trend){if(dir>0?c<e50[i]:c>e50[i])continue;const bt=btcAt(b,T);if(bt&&(dir>0)!==bt.up)continue;}
+          if(v.mom){const r=momRank(b,T);if(r==null||(dir>0?r<2/3:r>1/3))continue;}
+          const stop=dir>0?D.low[i]:D.high[i],R=Math.abs(c-stop);if(!(R>0)||R/c<0.001||R/c>0.1)continue;
+          let ex=null,st="timeout",je=-1;
+          for(let j=i+1;j<n&&j<=i+(v.hold||8);j++){
+            if(!v.noStop&&(dir>0?D.low[j]<=stop:D.high[j]>=stop)){ex=stop;st="stopped";je=j;break;}
+            if(v.cut!==false&&j===i+2&&(dir>0?D.close[j]<c*0.995:D.close[j]>c*1.005)){ex=D.close[j];st="stopped";je=j;break;}
+            if(j===i+(v.hold||8)){ex=D.close[j];je=j;}}
+          if(ex==null)continue;busy=je;
+          const r=(ex-c)*dir/R-fee/(R/c*100);
+          out.push({sym:b,id:x.s.id(b),tf,type:dir>0?"hidden_bull":"hidden_bear",at:T,tier:"aplus",styleK:"",brk:true,
+            out:{trig:0,status:r>0&&st==="timeout"?"t2":st,r,tt:T,st:k[je].ct,atClose:true}});}}}
+    return out;};
   const TRIG0=CFG.trigger;
   for(const v of variants){CFG.trigger=v.trigger||TRIG0;STOP_BUF=v.buf;STOP_MIN=v.min;S.stopMode=v.mode;CONFIRM=!!v.confirm;Object.assign(CF,v.cf||{});Object.assign(AM,AM0,{mgmt:"half",regAplus:false,btcGuard:"off",rotLongs:false,noBadLongs:false,noFormShorts:false,needCvd:false,momRule:false,minRR:0},v.am||{});BT.fee=o.fee??0.15;const hits=[];
-    for(const b of bases){const d=data[b];if(!d)continue;
+    if(v.breakout)hits.push(...breakouts(v));
+    else if(v.combine)hits.push(...v.combine.flatMap(n=>DONE[n]||[]));
+    else for(const b of bases){const d=data[b];if(!d)continue;
       for(const tf of tfs){const x=d[tf];if(!x||x.k.length<({"1w":120,"1M":60}[tf]||300))continue;const id=x.s.id(b);   // crypto has few weekly/monthly candles
         hits.push(...historyHits(x.k,{id,base:b},tf,from,now,pitFor(b,id)));}}
     if(CONFIRM){if(o.progress)console.log(`loaded lower-timeframe candles for ${hits.length} signals…`);await resimLtf(hits);}
@@ -3165,6 +3227,7 @@ window.cgBacktest=async(o={})=>{
         early:cl.filter(h=>h.out.early).length,maxDD:(()=>{const ct=h=>h.out.st||h.out.t2t||h.out.t1t||h.out.tt||h.at;let c=0,pk=0,dd=0;
           for(const h of cl.slice().sort((a,b)=>ct(a)-ct(b))){c+=h.out.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c);}return dd;})(),winRate:cl.length?cl.filter(h=>h.out.r>0).length/cl.length:null,avgR:cl.length?sum/cl.length:null,totalR:sum};};
     const alerted=hits.filter(h=>(h.tier==="aplus"||h.tier==="risk")&&(!v.keep||v.keep(h))),mid=from+(now-from)/2;
+    DONE[v.name.split(" ")[0]]=alerted;
     res.push({name:v.name,missInfo,capped:alerted.filter(h=>h.capped).length,hlUsed:alerted.filter(h=>h.hlUsed).length,all:st(hits),alerted:st(alerted),half1:st(alerted.filter(h=>h.at<mid)),half2:st(alerted.filter(h=>h.at>=mid)),aplus:st(hits.filter(h=>h.tier==="aplus")),risk:st(hits.filter(h=>h.tier==="risk")),
       byTf:Object.fromEntries(tfs.map(tf=>[tf,st(alerted.filter(h=>h.tf===tf))])),
       counter:st(alerted.filter(h=>/Counter/.test(h.styleK||""))),withTrend:st(alerted.filter(h=>/^Swing (long|short)$/.test(h.styleK||""))),
@@ -3191,6 +3254,23 @@ window.cgBacktest=async(o={})=>{
         add("regular divergence",h=>/^regular/.test(h.type));add("hidden divergence",h=>/^hidden/.test(h.type));
         add("filled at the signal close",h=>h.out&&h.out.atClose);add("filled by the limit",h=>h.out&&h.out.trig>=0&&!h.out.atClose);
         add("entry from a fair value gap",h=>!!P(h).fvg);add("entry from the block top",h=>!P(h).fvg);
+        const al=(h,a,b)=>a==null||b==null?null:(dirOf(h.type)==="bull")===(a>b);
+        const x921=h=>al(h,h.ema9,h.ema21),x4=h=>h.ema4?al(h,h.ema4[50],h.ema4[200]):null,x1=h=>h.ema1d?al(h,h.ema1d[50],h.ema1d[200]):null;
+        add("EMA 9/21 crossed with the trade",h=>x921(h)===true);add("EMA 9/21 crossed against the trade",h=>x921(h)===false);
+        add("4h EMA 50/200 with the trade",h=>x4(h)===true);add("4h EMA 50/200 against the trade",h=>x4(h)===false);
+        add("daily golden/death cross with the trade",h=>x1(h)===true);add("daily golden/death cross against the trade",h=>x1(h)===false);
+        add("all three crossovers with the trade",h=>x921(h)===true&&x4(h)===true&&x1(h)===true);
+        const fl=(h,N)=>{const f=flowAt(h.sym||String(h.id||"").replace(/-?USDT$/,""),h.at,N);return f==null?null:(dirOf(h.type)==="bull")===(f>0);};
+        for(const N of [1,3,5]){add(`${N}-day flow with the trade`,h=>fl(h,N)===true);add(`${N}-day flow against the trade`,h=>fl(h,N)===false);}
+        add("1/3/5-day flow all with the trade",h=>fl(h,1)===true&&fl(h,3)===true&&fl(h,5)===true);
+        add("1/3/5-day flow all against the trade",h=>fl(h,1)===false&&fl(h,3)===false&&fl(h,5)===false);
+        const t1a=h=>{const lv=P(h);return h.dtr&&lv.t1!=null?Math.abs(lv.t1-lv.entry)/h.dtr.adr:null;};
+        const dsp=h=>h.disp?(h.disp.bias>0)===(dirOf(h.type)==="bull"):null;
+        add("displacement 50% bias with the trade",h=>dsp(h)===true);add("displacement 50% bias against the trade",h=>dsp(h)===false);add("no displacement in the last 50 candles",h=>!h.disp);
+        add("with the trade: holding beyond the midpoint (continuation)",h=>dsp(h)===true&&h.disp.hold);add("with the trade: broke back through the midpoint (reversal)",h=>dsp(h)===true&&!h.disp.hold);
+        add("volatility low (ATR under 0.8× its average)",h=>h.atrR!=null&&h.atrR<0.8);add("volatility normal",h=>h.atrR!=null&&h.atrR>=0.8&&h.atrR<=1.2);add("volatility high (ATR over 1.2× its average)",h=>h.atrR!=null&&h.atrR>1.2);
+        add("day's range used under 50% of ADR",h=>h.dtr&&h.dtr.used<0.5);add("day's range used 50–100% of ADR",h=>h.dtr&&h.dtr.used>=0.5&&h.dtr.used<=1);add("day's range already over 100% of ADR",h=>h.dtr&&h.dtr.used>1);
+        add("Target 1 needs under half a day's range",h=>t1a(h)!=null&&t1a(h)<0.5);add("Target 1 needs 0.5–1 day's range",h=>t1a(h)!=null&&t1a(h)>=0.5&&t1a(h)<=1);add("Target 1 needs over 1 day's range",h=>t1a(h)!=null&&t1a(h)>1);
         add("Target 1 clear of daily/weekly levels",h=>!(h.htf&&h.htf.length));add("a daily/weekly level before Target 1",h=>!!(h.htf&&h.htf.length));
         add("CVD confirms",h=>!!h.cvd&&h.cvd.ok);add("CVD doesn't confirm",h=>!!h.cvd&&!h.cvd.ok);add("no CVD data",h=>!h.cvd);
         const sym=h=>h.sym||String(h.id||"").replace(/-?USDT$/,""),fillT=h=>h.out&&(h.out.tt||h.at),uh=h=>new Date(fillT(h)).getUTCHours(),ud=h=>new Date(fillT(h)).getUTCDay();
@@ -3274,7 +3354,13 @@ window.cgBrief=async(sym="BTC")=>{
   up.sort((a,b)=>a.p-b.p);dn.sort((a,b)=>b.p-a.p);
   const nm=(x,hi)=>x?`${x.name} ${P(x.p)}`:hi?"fresh highs (no resistance mapped above)":"fresh lows (no support mapped below)",names=a=>a.map(x=>x.name.replace("Previous day","prev day")).join(", ");
   let bias,exp,inv;
-  if(sellTaken.length&&!buyTaken.length&&D0>=0){bias="🟢 Bullish";exp=`Sell-side liquidity was taken overnight (${names(sellTaken)}) and price is back above it. Expect a move up toward ${nm(up[0],1)}${up[1]?`, then ${nm(up[1],1)}`:""}. Look for longs on a pullback, not at resistance.`;inv=dn[0]||sellTaken[0];}
+  // A sweep against the trend is only a bounce: when the 4h and 1d both trend the other way and price is on the wrong side
+  // of every 4h/1d EMA, a swept low (high) doesn't make the day bullish (bearish).
+  const tdir=tf=>{const st=map[tf];return !st||st.chop?0:st.trend;},vsAll=d=>EM.length&&EM.every(e=>d>0?px<e.v:px>e.v),
+    against=d=>tdir("4h")===-d&&tdir("1d")===-d&&vsAll(d);
+  if(sellTaken.length&&!buyTaken.length&&D0>=0&&against(1)){bias="🟡 Bounce only (counter-trend)";exp=`Sell-side liquidity was taken overnight (${names(sellTaken)}) and price is back above it, but the 4h and 1d are both trending down and price is below every 4h and 1d EMA. A move up toward ${nm(up[0],1)} would be a bounce, not a new uptrend: longs only as quick scalps with a tight stop, or wait to short if it stalls there.`;inv=dn[0]||sellTaken[0];}
+  else if(buyTaken.length&&!sellTaken.length&&D0<=0&&against(-1)){bias="🟡 Dip only (counter-trend)";exp=`Buy-side liquidity was taken overnight (${names(buyTaken)}) and price is back below it, but the 4h and 1d are both trending up and price is above every 4h and 1d EMA. A move down toward ${nm(dn[0])} would be a dip, not a new downtrend: shorts only as quick scalps with a tight stop, or wait to buy if it holds there.`;inv=up[0]||buyTaken[0];}
+  else if(sellTaken.length&&!buyTaken.length&&D0>=0){bias="🟢 Bullish";exp=`Sell-side liquidity was taken overnight (${names(sellTaken)}) and price is back above it. Expect a move up toward ${nm(up[0],1)}${up[1]?`, then ${nm(up[1],1)}`:""}. Look for longs on a pullback, not at resistance.`;inv=dn[0]||sellTaken[0];}
   else if(buyTaken.length&&!sellTaken.length&&D0<=0){bias="🔴 Bearish";exp=`Buy-side liquidity was taken overnight (${names(buyTaken)}) and price is back below it. Expect a move down toward ${nm(dn[0])}${dn[1]?`, then ${nm(dn[1])}`:""}. Look for shorts on a bounce, not at support.`;inv=up[0]||buyTaken[0];}
   else if(D0>0){bias="🟢 Bullish (trend)";exp=`4h and 3d trend up. ${midOpen&&px>midOpen?`Price is above the midnight open (${P(midOpen)}), so wait for a dip toward ${nm(dn[0])} and a sweep before buying.`:`Price is at or below the midnight open${midOpen?` (${P(midOpen)})`:""}: the buy zone, once a sweep of ${nm(dn[0])} happens.`} Draw on liquidity: ${nm(up[0],1)}.`;inv=dn[0];}
   else if(D0<0){bias="🔴 Bearish (trend)";exp=`4h and 3d trend down. ${midOpen&&px<midOpen?`Price is below the midnight open (${P(midOpen)}), so wait for a bounce toward ${nm(up[0],1)} and a sweep before selling.`:`Price is at or above the midnight open${midOpen?` (${P(midOpen)})`:""}: the sell zone, once a sweep of ${nm(up[0],1)} happens.`} Draw on liquidity: ${nm(dn[0])}.`;inv=up[0];}
@@ -3285,7 +3371,7 @@ window.cgBrief=async(sym="BTC")=>{
   L.push(`<b>Bias: ${bias}</b>`);L.push(esc(exp));
   if(inv)L.push(`Invalidation: a 1h close ${inv.p<px?"below":"above"} ${P(inv.p)} (${esc(inv.name)})`);
   L.push("");
-  L.push(`<b>Trend</b> · ${esc(sty.label)}`);
+  L.push(`<b>Trend</b> · ${esc(sty.label)}${sty.kind==="wait"&&sty.dir>0?" (in the 2-year backtest these longs lost money, so no longs until the 4h turns up)":sty.kind==="wait"?" (wait for the 4h to turn down before shorting the swing)":""}`);
   L.push(["1w","3d","1d","4h","1h"].filter(tf=>map[tf]).map(tf=>`${tf} ${STR_TXT(map[tf]).toLowerCase()}`).join(" · "));
   L.push("");
   if(midOpen){const td=r15.filter(r=>r.date===today),lo=Math.min(...td.map(r=>r.l)),hi=Math.max(...td.map(r=>r.h)),a=D["1h"]?D["1h"].atr[D["1h"].atr.length-1]:0,m=0.25*a;

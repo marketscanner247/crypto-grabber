@@ -1,0 +1,11 @@
+bot/node_modules/
+bot/state.json
+bot/backtest-result.json
+bot/record.json
+bot/watch.json
+bot/watch-state.json
+bot/live.json
+bot/regime.json
+bot/tv.json
+bot/pump-state.json
+bot/whales.json
