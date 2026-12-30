@@ -169,6 +169,23 @@ function startWhales() {
 for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch (e) {} process.exit(0); });
 process.on("exit", () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch (e) {} });
 
+// ---------- ⚡ backtests requested from GitHub ----------
+// When data/fastbt-request.json (pulled every 5 minutes) gets a new "id", run bot/fastbt.js once in the background.
+// It publishes its report back to GitHub, so a run can be started and read without logging in to the server.
+let fastKid = null;
+function checkFastReq() {
+  if (fastKid) return;
+  let req, last = {};
+  try { req = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "fastbt-request.json"), "utf8")); } catch (e) { return; }
+  try { last = JSON.parse(fs.readFileSync(path.join(__dirname, "fastbt-last.json"), "utf8")); } catch (e) {}
+  if (!req || !req.id || req.id === last.id || !fs.existsSync(path.join(__dirname, "fastbt.js"))) return;
+  fs.writeFileSync(path.join(__dirname, "fastbt-last.json"), JSON.stringify({ id: req.id, at: Date.now() }));
+  log(`starting requested fast-trend backtest ${req.id}`);
+  fastKid = require("child_process").spawn(process.execPath, [path.join(__dirname, "fastbt.js")], { cwd: __dirname, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, FAST_REQ: JSON.stringify(req) } });
+  fastKid.on("exit", code => { log(`fast-trend backtest finished (${code})`); fastKid = null; });
+}
+process.on("exit", () => { try { if (fastKid) fastKid.kill("SIGTERM"); } catch (e) {} });
+
 // ---------- main loop ----------
 if (!WS) { console.log("No WebSocket available: run  cg update  to install it. Live watcher waiting."); setInterval(() => { try { if (fs.statSync(SELF).mtimeMs !== selfM) process.exit(0); } catch (e) {} }, 15e3); }
 else {
@@ -182,4 +199,5 @@ setInterval(() => {
 }, 15e3);
 log("live watcher started");
 startWhales();
+setInterval(checkFastReq, 60e3); setTimeout(checkFastReq, 20e3);
 }
