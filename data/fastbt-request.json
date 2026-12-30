@@ -1,1 +1,1 @@
-{"id":"2026-12-30-a","top":30,"days5":60,"days15":120,"note":"first fast-trend run: 5m 60 days, 15m 120 days, top 30 futures coins"}
+{"id":"2026-12-30-b","top":30,"days5":60,"days15":120,"filters":["none","1h","4h","1h+4h"],"note":"no BTC link: each coin filtered on its own 1h / 4h trend; top-10 liquidity split"}

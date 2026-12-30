@@ -32,7 +32,7 @@ async function jget(url) {
   }
 }
 let SRC = "binance";
-const IVMS = { "5m": 3e5, "15m": 9e5, "1h": 36e5 };
+const IVMS = { "5m": 3e5, "15m": 9e5, "1h": 36e5, "4h": 144e5 };
 async function klines(sym, iv, days) {
   const ms = IVMS[iv], end = Math.floor(NOW / ms) * ms, start = end - days * 864e5, out = [];
   let t = start;
@@ -41,7 +41,7 @@ async function klines(sym, iv, days) {
     if (SRC === "binance") {
       rows = (await jget(`https://fapi.binance.com/fapi/v1/klines?symbol=${sym}&interval=${iv}&startTime=${t}&limit=1500`)).map(x => [+x[0], +x[1], +x[2], +x[3], +x[4], +x[7]]);
     } else {
-      const biv = { "5m": "5", "15m": "15", "1h": "60" }[iv];
+      const biv = { "5m": "5", "15m": "15", "1h": "60", "4h": "240" }[iv];
       const j = await jget(`https://api.bybit.com/v5/market/kline?category=linear&symbol=${sym}&interval=${biv}&start=${t}&end=${Math.min(end, t + 999 * ms)}&limit=1000`);
       rows = j.result.list.map(x => [+x[0], +x[1], +x[2], +x[3], +x[4], +x[6]]).reverse();
     }
@@ -83,14 +83,15 @@ function supertrend(d, n = 10, m = 3) {
 }
 function sma(a, n) { const o = new Array(a.length).fill(NaN); let s = 0; for (let i = 0; i < a.length; i++) { s += a[i]; if (i >= n) s -= a[i - n]; if (i >= n - 1) o[i] = s / n; } return o; }
 // the 1h trend at a lower-timeframe candle's close: sign of (1h close − 1h EMA 50) for the last 1h candle closed by then
-function htfAt(h1) {
+function htfAt(h1, ms = 36e5) {
   const e = ema(h1.c, 50);
-  return tClose => { let lo = 0, hi = h1.t.length - 1, k = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (h1.t[m] + 36e5 <= tClose) { k = m; lo = m + 1; } else hi = m - 1; } return k < 60 ? 0 : Math.sign(h1.c[k] - e[k]); };
+  return tClose => { let lo = 0, hi = h1.t.length - 1, k = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (h1.t[m] + ms <= tClose) { k = m; lo = m + 1; } else hi = m - 1; } return k < 60 ? 0 : Math.sign(h1.c[k] - e[k]); };
 }
 
 // ---- simulate one coin / timeframe; returns trades for every setup × filter × exit
-const SETUPS = ["FLIP", "PULL", "BRK"], FILTERS = ["none", "1h", "1h+BTC"], EXITS = ["1.5R", "2R", "half@1R+trail"];
-function runCoin(d, ivms, htf, btcHtf, isBtc) {
+// filters use the coin's OWN trend (1h / 4h: close vs EMA 50); "1h+BTC" also needs BTC's 1h trend (only if requested)
+const SETUPS = ["FLIP", "PULL", "BRK"], FILTERS = REQ.filters || ["none", "1h", "4h", "1h+4h"], EXITS = ["1.5R", "2R", "half@1R+trail"];
+function runCoin(d, ivms, htf, btcHtf, isBtc, htf4) {
   const N = d.c.length, e25 = ema(d.c, 25), e50 = ema(d.c, 50), e100 = ema(d.c, 100), st = supertrend(d), vma = sma(d.v, 20);
   const trades = [], busy = {};   // one open trade per setup/filter/exit at a time
   let lastPull = { 1: -99, "-1": -99 };
@@ -104,12 +105,13 @@ function runCoin(d, ivms, htf, btcHtf, isBtc) {
     let hh = -Infinity, ll = Infinity; for (let k = i - 20; k < i; k++) { if (d.h[k] > hh) hh = d.h[k]; if (d.l[k] < ll) ll = d.l[k]; }
     if (isFinite(vma[i - 1]) && d.v[i] >= 2 * vma[i - 1]) { if (dr === 1 && d.c[i] > hh) sigs.push(["BRK", 1]); if (dr === -1 && d.c[i] < ll) sigs.push(["BRK", -1]); }
     if (!sigs.length) continue;
-    const tClose = d.t[i] + ivms, h = htf(tClose), b = isBtc ? h : btcHtf(tClose);
+    const tClose = d.t[i] + ivms, h = htf(tClose), b = isBtc ? h : btcHtf(tClose), h4 = htf4(tClose);
     for (const [setup, dir] of sigs) {
       const entry = d.o[i + 1], stop = st.line[i], risk = dir === 1 ? entry - stop : stop - entry, rp = risk / entry;
       if (!(risk > 0) || rp < 0.0015 || rp > 0.03) continue;
       for (const filt of FILTERS) {
-        if (filt !== "none" && h !== dir) continue;
+        if ((filt === "1h" || filt === "1h+4h" || filt === "1h+BTC") && h !== dir) continue;
+        if ((filt === "4h" || filt === "1h+4h") && h4 !== dir) continue;
         if (filt === "1h+BTC" && b !== dir) continue;
         for (const ex of EXITS) {
           const key = `${setup}|${filt}|${ex}`; if (busy[key] > i) continue;
@@ -164,10 +166,10 @@ const f = (v, d = 2) => (v >= 0 ? "+" : "") + v.toFixed(d);
   const res = { "5m": [], "15m": [] }, perCoin = {};
   for (const sym of coins) {
     try {
-      const h1 = await klines(sym, "1h", hDays), htf = sym === "BTCUSDT" ? btcH : htfAt(h1);
+      const h1 = await klines(sym, "1h", hDays), htf = sym === "BTCUSDT" ? btcH : htfAt(h1), htf4 = htfAt(await klines(sym, "4h", hDays + 30), 144e5);
       for (const [tf, days] of [["5m", D5], ["15m", D15]]) {
         const d = await klines(sym, tf, days); if (d.c.length < 300) continue;
-        const tr = runCoin(d, IVMS[tf], htf, btcH, sym === "BTCUSDT").map(t => ({ ...t, sym, tf }));
+        const tr = runCoin(d, IVMS[tf], htf, btcH, sym === "BTCUSDT", htf4).map(t => ({ ...t, sym, tf, rank: coins.indexOf(sym) }));
         res[tf].push(...tr);
       }
       log(`${sym} done`);
@@ -175,14 +177,16 @@ const f = (v, d = 2) => (v >= 0 ? "+" : "") + v.toFixed(d);
   }
   // every combination, both directions together and split
   const rows = [];
-  for (const tf of ["5m", "15m"]) for (const s of SETUPS) for (const fl of FILTERS) for (const ex of EXITS) for (const dir of [0, 1, -1]) {
-    const tr = res[tf].filter(t => t.setup === s && t.filt === fl && t.ex === ex && (!dir || t.dir === dir));
+  for (const uni of ["all", "top10"]) for (const tf of ["5m", "15m"]) for (const s of SETUPS) for (const fl of FILTERS) for (const ex of EXITS) for (const dir of [0, 1, -1]) {
+    const tr = res[tf].filter(t => t.setup === s && t.filt === fl && t.ex === ex && (!dir || t.dir === dir) && (uni === "all" || t.rank < 10));
     const st = stats(tr, COST); if (!st) continue;
     const mk = stats(tr, COST_MAKER);
-    rows.push({ tf, setup: s, filt: fl, ex, dir: dir === 1 ? "long" : dir === -1 ? "short" : "both", ...st, makerAvg: mk.avg, makerTot: mk.tot, days: tf === "5m" ? D5 : D15 });
+    rows.push({ uni, tf, setup: s, filt: fl, ex, dir: dir === 1 ? "long" : dir === -1 ? "short" : "both", ...st, makerAvg: mk.avg, makerTot: mk.tot, days: tf === "5m" ? D5 : D15 });
   }
-  const best = rows.filter(r => r.n >= 40).sort((a, b) => b.avg - a.avg);
+  const allRows = rows.filter(r => r.uni === "all"), best = allRows.filter(r => r.n >= 40).sort((a, b) => b.avg - a.avg);
+  const best10 = rows.filter(r => r.uni === "top10" && r.n >= 40).sort((a, b) => b.avg - a.avg);
   const L = [];
+  L.push(`Filters: ${FILTERS.join(" · ")} (each coin's own trend: close vs EMA 50 on that timeframe)`);
   L.push(`FAST-TREND BACKTEST · ${new Date(NOW).toISOString().slice(0, 16)}Z · ${coins.length} coins (top by futures volume) · data ${SRC}`);
   L.push(`5m: last ${D5} days · 15m: last ${D15} days · costs 0.14% per round trip (limit-order entry 0.09% in brackets)`);
   L.push(`R = profit in units of the risk to the stop, AFTER costs. avg = per trade. PF = profit factor. DD = worst drop in R.`);
@@ -191,14 +195,17 @@ const f = (v, d = 2) => (v >= 0 ? "+" : "") + v.toFixed(d);
   const line = r => `${r.tf.padEnd(3)} ${r.setup.padEnd(4)} ${r.dir.padEnd(5)} filter ${r.filt.padEnd(6)} exit ${r.ex.padEnd(13)} n=${String(r.n).padStart(5)} win ${(r.win * 100).toFixed(0).padStart(2)}% avg ${f(r.avg)}R (${f(r.makerAvg)}) tot ${f(r.tot, 0)}R PF ${r.pf.toFixed(2)} DD ${r.dd.toFixed(0)}R gross ${f(r.gross)}R stop ${r.stop.toFixed(2)}% ${(r.n / r.days).toFixed(1)}/day`;
   for (const r of best.slice(0, 15)) L.push(line(r));
   L.push("");
-  L.push("ALL SETUPS, both directions, exit half@1R+trail:");
-  for (const r of rows.filter(r => r.dir === "both" && r.ex === "half@1R+trail")) L.push(line(r));
+  L.push("TOP 10 MOST LIQUID COINS ONLY · best 10 by average R after costs:");
+  for (const r of best10.slice(0, 10)) L.push(line(r));
   L.push("");
-  L.push("LONG vs SHORT, filter 1h, exit half@1R+trail:");
-  for (const r of rows.filter(r => r.dir !== "both" && r.filt === "1h" && r.ex === "half@1R+trail")) L.push(line(r));
-  const pos = best.filter(r => r.avg > 0).length;
+  L.push("FILTERS COMPARED (coin's own trend), both directions, exit half@1R+trail:");
+  for (const r of allRows.filter(r => r.dir === "both" && r.ex === "half@1R+trail")) L.push(line(r));
   L.push("");
-  L.push(`${pos} of ${best.length} combinations with 40+ trades were profitable after costs. Took ${Math.round((Date.now() - t0) / 1000)} s.`);
+  L.push("LONG vs SHORT, filter 1h+4h, exit half@1R+trail:");
+  for (const r of allRows.filter(r => r.dir !== "both" && r.filt === "1h+4h" && r.ex === "half@1R+trail")) L.push(line(r));
+  const pos = best.filter(r => r.avg > 0).length, posMaker = best.filter(r => r.makerAvg > 0).length, pos10 = best10.filter(r => r.avg > 0).length;
+  L.push("");
+  L.push(`${pos} of ${best.length} combinations with 40+ trades were profitable after costs (${posMaker} with limit-order entries); top 10 coins only: ${pos10} of ${best10.length}. Took ${Math.round((Date.now() - t0) / 1000)} s.`);
   const report = L.join("\n");
   console.log(report);
   const out = { t: NOW, req: REQ, coins, src: SRC, rows };
