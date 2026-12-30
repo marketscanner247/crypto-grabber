@@ -156,6 +156,19 @@ function onPrice(id, p) {
   }
 }
 
+// ---------- 🐋 whale tracker: started and kept alive by the watcher (no extra service, no admin rights needed) ----------
+// It runs as a child of this process, so it stops and restarts with the watcher. Skipped if a separate
+// crypto-grabber-whales service is already running it.
+let whaleKid = null;
+function startWhales() {
+  const f = path.join(__dirname, "whales.js"); if (!fs.existsSync(f)) return;
+  try { if (require("child_process").execSync("systemctl is-active crypto-grabber-whales 2>/dev/null || true").toString().trim() === "active") return; } catch (e) {}
+  whaleKid = require("child_process").spawn(process.execPath, [f], { cwd: __dirname, stdio: ["ignore", "inherit", "inherit"], env: process.env });
+  whaleKid.on("exit", code => { whaleKid = null; log(`whale tracker stopped (${code}), restarting in 10 s`); setTimeout(startWhales, 10e3); });
+}
+for (const sig of ["SIGTERM", "SIGINT"]) process.on(sig, () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch (e) {} process.exit(0); });
+process.on("exit", () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch (e) {} });
+
 // ---------- main loop ----------
 if (!WS) { console.log("No WebSocket available: run  cg update  to install it. Live watcher waiting."); setInterval(() => { try { if (fs.statSync(SELF).mtimeMs !== selfM) process.exit(0); } catch (e) {} }, 15e3); }
 else {
@@ -168,4 +181,5 @@ setInterval(() => {
   for (const k of Object.keys(socks)) if (!socks[k].ws) { const ids = socks[k].key.split(",").filter(Boolean); delete socks[k]; connect(k, ids); }
 }, 15e3);
 log("live watcher started");
+startWhales();
 }

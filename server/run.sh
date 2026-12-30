@@ -14,4 +14,13 @@ if [ "$before" != "$after" ] || [ ! -d bot/node_modules/playwright ]; then
   echo "dependencies changed, reinstalling"
   (cd bot && npm install --no-audit --no-fund --silent && npx playwright install chromium) || true
 fi
+# 🚨 pump watch every check, 🧭 regime check once an hour: run from here so no extra services or admin rights are needed.
+# Skipped when cg update has installed their own timers (then those run them instead).
+if [ -f bot/pump.js ] && ! systemctl is-active --quiet crypto-grabber-pump.timer 2>/dev/null; then
+  timeout 90 node bot/pump.js || echo "pump watch failed"
+fi
+if [ -f bot/regime.js ] && ! systemctl is-active --quiet crypto-grabber-regime.timer 2>/dev/null; then
+  stamp="${HOME:-/var/lib/cg}/regime.hour"; hr=$(date -u +%Y%m%d%H)
+  if [ "$(cat "$stamp" 2>/dev/null)" != "$hr" ]; then echo "$hr" > "$stamp"; timeout 120 node bot/regime.js || echo "regime check failed"; fi
+fi
 exec node bot/alert.js
