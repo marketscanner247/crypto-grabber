@@ -1,56 +1,75 @@
-FAST-TREND BACKTEST · 2026-12-30T23:25Z · 30 coins (top by futures volume) · data binance
+Filters: none · 1h · 4h · 1h+4h (each coin's own trend: close vs EMA 50 on that timeframe)
+FAST-TREND BACKTEST · 2026-12-31T00:00Z · 30 coins (top by futures volume) · data binance
 5m: last 60 days · 15m: last 120 days · costs 0.14% per round trip (limit-order entry 0.09% in brackets)
 R = profit in units of the risk to the stop, AFTER costs. avg = per trade. PF = profit factor. DD = worst drop in R.
 
 BEST 15 (40+ trades), by average R after costs:
-15m PULL short filter 1h+BTC exit half@1R+trail n= 1903 win 51% avg -0.02R (+0.05) tot -35R PF 0.97 DD -133R gross +0.16R stop 1.15% 15.9/day
-15m BRK  short filter 1h     exit half@1R+trail n= 1679 win 51% avg -0.02R (+0.02) tot -34R PF 0.96 DD -103R gross +0.11R stop 1.63% 14.0/day
-15m BRK  short filter 1h     exit 2R            n= 2067 win 41% avg -0.03R (+0.01) tot -65R PF 0.95 DD -112R gross +0.09R stop 1.63% 17.2/day
-15m PULL short filter 1h+BTC exit 2R            n= 2079 win 40% avg -0.03R (+0.03) tot -70R PF 0.95 DD -152R gross +0.15R stop 1.15% 17.3/day
-5m  FLIP short filter 1h+BTC exit half@1R+trail n= 1681 win 53% avg -0.04R (+0.02) tot -69R PF 0.92 DD -134R gross +0.13R stop 1.19% 28.0/day
-15m BRK  short filter 1h     exit 1.5R          n= 2204 win 44% avg -0.04R (-0.00) tot -99R PF 0.92 DD -113R gross +0.08R stop 1.64% 18.4/day
-15m BRK  short filter none   exit half@1R+trail n= 2144 win 50% avg -0.05R (+0.00) tot -97R PF 0.92 DD -139R gross +0.08R stop 1.61% 17.9/day
-15m PULL short filter 1h     exit half@1R+trail n= 2394 win 50% avg -0.05R (+0.02) tot -121R PF 0.91 DD -197R gross +0.14R stop 1.14% 19.9/day
-15m PULL short filter 1h+BTC exit 1.5R          n= 2217 win 45% avg -0.05R (+0.01) tot -113R PF 0.92 DD -160R gross +0.13R stop 1.15% 18.5/day
-5m  FLIP short filter 1h+BTC exit 2R            n= 1729 win 43% avg -0.05R (+0.01) tot -88R PF 0.91 DD -131R gross +0.12R stop 1.18% 28.8/day
-15m FLIP short filter 1h     exit half@1R+trail n= 1214 win 50% avg -0.05R (-0.00) tot -63R PF 0.90 DD -95R gross +0.08R stop 1.55% 10.1/day
-15m BRK  short filter none   exit 2R            n= 2630 win 41% avg -0.05R (-0.01) tot -139R PF 0.91 DD -173R gross +0.08R stop 1.60% 21.9/day
-15m PULL short filter none   exit half@1R+trail n= 2510 win 50% avg -0.05R (+0.02) tot -134R PF 0.91 DD -198R gross +0.14R stop 1.13% 20.9/day
-5m  FLIP short filter none   exit 2R            n= 2916 win 43% avg -0.06R (+0.00) tot -174R PF 0.89 DD -227R gross +0.12R stop 1.17% 48.6/day
-15m BRK  short filter 1h+BTC exit 2R            n= 1645 win 40% avg -0.06R (-0.02) tot -100R PF 0.90 DD -132R gross +0.06R stop 1.64% 13.7/day
+15m BRK  short filter 4h     exit half@1R+trail n= 1501 win 53% avg +0.02R (+0.07) tot +34R PF 1.04 DD -75R gross +0.15R stop 1.58% 12.5/day
+15m BRK  short filter 1h+4h  exit half@1R+trail n= 1351 win 52% avg +0.02R (+0.07) tot +28R PF 1.04 DD -70R gross +0.14R stop 1.60% 11.3/day
+15m BRK  short filter 1h+4h  exit 2R            n= 1682 win 42% avg -0.01R (+0.04) tot -10R PF 0.99 DD -94R gross +0.12R stop 1.61% 14.0/day
+15m BRK  short filter 1h     exit half@1R+trail n= 1713 win 51% avg -0.01R (+0.03) tot -24R PF 0.97 DD -105R gross +0.11R stop 1.59% 14.3/day
+15m BRK  short filter 4h     exit 2R            n= 1865 win 42% avg -0.02R (+0.03) tot -29R PF 0.97 DD -124R gross +0.11R stop 1.60% 15.5/day
+15m BRK  short filter 1h+4h  exit 1.5R          n= 1804 win 45% avg -0.02R (+0.03) tot -30R PF 0.97 DD -96R gross +0.10R stop 1.62% 15.0/day
+15m FLIP short filter 4h     exit half@1R+trail n= 1249 win 51% avg -0.02R (+0.03) tot -28R PF 0.96 DD -92R gross +0.11R stop 1.54% 10.4/day
+15m BRK  short filter 4h     exit 1.5R          n= 2001 win 45% avg -0.03R (+0.02) tot -57R PF 0.95 DD -125R gross +0.09R stop 1.60% 16.7/day
+15m BRK  short filter 1h     exit 2R            n= 2124 win 41% avg -0.03R (+0.01) tot -63R PF 0.95 DD -115R gross +0.09R stop 1.60% 17.7/day
+15m BRK  short filter none   exit half@1R+trail n= 2178 win 51% avg -0.04R (+0.01) tot -77R PF 0.93 DD -134R gross +0.10R stop 1.58% 18.1/day
+15m PULL short filter 4h     exit half@1R+trail n= 2042 win 50% avg -0.04R (+0.03) tot -75R PF 0.94 DD -173R gross +0.16R stop 1.10% 17.0/day
+15m BRK  short filter 1h     exit 1.5R          n= 2270 win 44% avg -0.04R (+0.01) tot -88R PF 0.93 DD -117R gross +0.09R stop 1.61% 18.9/day
+15m FLIP short filter 1h+4h  exit half@1R+trail n= 1042 win 50% avg -0.04R (+0.01) tot -42R PF 0.93 DD -87R gross +0.09R stop 1.53% 8.7/day
+15m PULL short filter 1h+4h  exit half@1R+trail n= 2020 win 50% avg -0.04R (+0.03) tot -82R PF 0.93 DD -174R gross +0.15R stop 1.10% 16.8/day
+15m BRK  short filter none   exit 2R            n= 2690 win 41% avg -0.05R (-0.00) tot -129R PF 0.92 DD -180R gross +0.08R stop 1.57% 22.4/day
 
-ALL SETUPS, both directions, exit half@1R+trail:
-5m  FLIP both  filter none   exit half@1R+trail n= 5312 win 49% avg -0.14R (-0.08) tot -753R PF 0.75 DD -768R gross +0.03R stop 1.20% 88.5/day
-5m  FLIP both  filter 1h     exit half@1R+trail n= 3649 win 49% avg -0.14R (-0.07) tot -497R PF 0.76 DD -503R gross +0.04R stop 1.17% 60.8/day
-5m  FLIP both  filter 1h+BTC exit half@1R+trail n= 2529 win 50% avg -0.11R (-0.05) tot -289R PF 0.79 DD -289R gross +0.06R stop 1.16% 42.1/day
-5m  PULL both  filter none   exit half@1R+trail n= 7192 win 46% avg -0.26R (-0.16) tot -1882R PF 0.60 DD -1884R gross +0.01R stop 0.78% 119.9/day
-5m  PULL both  filter 1h     exit half@1R+trail n= 5687 win 46% avg -0.25R (-0.15) tot -1397R PF 0.61 DD -1403R gross +0.02R stop 0.79% 94.8/day
-5m  PULL both  filter 1h+BTC exit half@1R+trail n= 4166 win 46% avg -0.26R (-0.16) tot -1067R PF 0.60 DD -1067R gross +0.02R stop 0.77% 69.4/day
-5m  BRK  both  filter none   exit half@1R+trail n= 6988 win 49% avg -0.14R (-0.08) tot -1008R PF 0.74 DD -1038R gross +0.03R stop 1.24% 116.5/day
-5m  BRK  both  filter 1h     exit half@1R+trail n= 4309 win 49% avg -0.14R (-0.08) tot -594R PF 0.75 DD -615R gross +0.03R stop 1.22% 71.8/day
-5m  BRK  both  filter 1h+BTC exit half@1R+trail n= 3057 win 49% avg -0.14R (-0.08) tot -436R PF 0.75 DD -453R gross +0.03R stop 1.22% 51.0/day
-15m FLIP both  filter none   exit half@1R+trail n= 3000 win 49% avg -0.10R (-0.05) tot -289R PF 0.82 DD -305R gross +0.04R stop 1.58% 25.0/day
-15m FLIP both  filter 1h     exit half@1R+trail n= 2201 win 48% avg -0.11R (-0.06) tot -237R PF 0.81 DD -250R gross +0.03R stop 1.53% 18.3/day
-15m FLIP both  filter 1h+BTC exit half@1R+trail n= 1476 win 48% avg -0.11R (-0.06) tot -159R PF 0.81 DD -194R gross +0.03R stop 1.53% 12.3/day
-15m PULL both  filter none   exit half@1R+trail n= 4762 win 48% avg -0.14R (-0.07) tot -647R PF 0.77 DD -659R gross +0.06R stop 1.12% 39.7/day
-15m PULL both  filter 1h     exit half@1R+trail n= 4468 win 49% avg -0.13R (-0.06) tot -575R PF 0.78 DD -585R gross +0.06R stop 1.13% 37.2/day
-15m PULL both  filter 1h+BTC exit half@1R+trail n= 3307 win 49% avg -0.10R (-0.03) tot -329R PF 0.83 DD -359R gross +0.09R stop 1.12% 27.6/day
-15m BRK  both  filter none   exit half@1R+trail n= 4140 win 49% avg -0.09R (-0.04) tot -353R PF 0.84 DD -396R gross +0.05R stop 1.60% 34.5/day
-15m BRK  both  filter 1h     exit half@1R+trail n= 3099 win 49% avg -0.08R (-0.03) tot -250R PF 0.85 DD -302R gross +0.05R stop 1.60% 25.8/day
-15m BRK  both  filter 1h+BTC exit half@1R+trail n= 2325 win 49% avg -0.10R (-0.05) tot -228R PF 0.82 DD -275R gross +0.03R stop 1.59% 19.4/day
+TOP 10 MOST LIQUID COINS ONLY · best 10 by average R after costs:
+15m PULL short filter 1h+4h  exit half@1R+trail n=  645 win 51% avg +0.01R (+0.08) tot +5R PF 1.01 DD -41R gross +0.20R stop 1.12% 5.4/day
+15m FLIP short filter 1h+4h  exit half@1R+trail n=  302 win 51% avg +0.00R (+0.06) tot +1R PF 1.01 DD -21R gross +0.15R stop 1.47% 2.5/day
+15m PULL short filter 4h     exit half@1R+trail n=  653 win 50% avg -0.00R (+0.06) tot -3R PF 0.99 DD -43R gross +0.19R stop 1.12% 5.4/day
+15m BRK  short filter 1h+4h  exit 2R            n=  570 win 41% avg -0.01R (+0.04) tot -5R PF 0.98 DD -39R gross +0.12R stop 1.54% 4.8/day
+15m BRK  short filter 1h+4h  exit half@1R+trail n=  462 win 52% avg -0.01R (+0.04) tot -5R PF 0.98 DD -31R gross +0.12R stop 1.50% 3.9/day
+15m PULL short filter 1h     exit half@1R+trail n=  760 win 50% avg -0.02R (+0.05) tot -12R PF 0.97 DD -65R gross +0.17R stop 1.13% 6.3/day
+15m PULL short filter 1h+4h  exit 1.5R          n=  775 win 47% avg -0.02R (+0.05) tot -15R PF 0.97 DD -50R gross +0.17R stop 1.12% 6.5/day
+15m BRK  short filter 1h     exit 2R            n=  704 win 41% avg -0.02R (+0.03) tot -14R PF 0.97 DD -45R gross +0.11R stop 1.54% 5.9/day
+15m BRK  short filter 1h+4h  exit 1.5R          n=  608 win 44% avg -0.02R (+0.02) tot -13R PF 0.96 DD -37R gross +0.11R stop 1.53% 5.1/day
+15m BRK  short filter 4h     exit 2R            n=  638 win 41% avg -0.02R (+0.02) tot -15R PF 0.96 DD -46R gross +0.11R stop 1.54% 5.3/day
 
-LONG vs SHORT, filter 1h, exit half@1R+trail:
-5m  FLIP long  filter 1h     exit half@1R+trail n= 1469 win 44% avg -0.24R (-0.17) tot -354R PF 0.61 DD -364R gross -0.06R stop 1.18% 24.5/day
-5m  FLIP short filter 1h     exit half@1R+trail n= 2180 win 52% avg -0.07R (-0.00) tot -143R PF 0.88 DD -184R gross +0.11R stop 1.17% 36.3/day
-5m  PULL long  filter 1h     exit half@1R+trail n= 2549 win 45% avg -0.30R (-0.20) tot -754R PF 0.54 DD -757R gross -0.02R stop 0.78% 42.5/day
-5m  PULL short filter 1h     exit half@1R+trail n= 3138 win 47% avg -0.21R (-0.11) tot -643R PF 0.67 DD -661R gross +0.06R stop 0.79% 52.3/day
-5m  BRK  long  filter 1h     exit half@1R+trail n= 1804 win 46% avg -0.21R (-0.14) tot -372R PF 0.65 DD -407R gross -0.03R stop 1.24% 30.1/day
-5m  BRK  short filter 1h     exit half@1R+trail n= 2505 win 51% avg -0.09R (-0.03) tot -222R PF 0.83 DD -248R gross +0.08R stop 1.21% 41.8/day
-15m FLIP long  filter 1h     exit half@1R+trail n=  987 win 46% avg -0.18R (-0.12) tot -173R PF 0.71 DD -188R gross -0.03R stop 1.49% 8.2/day
-15m FLIP short filter 1h     exit half@1R+trail n= 1214 win 50% avg -0.05R (-0.00) tot -63R PF 0.90 DD -95R gross +0.08R stop 1.55% 10.1/day
-15m PULL long  filter 1h     exit half@1R+trail n= 2074 win 47% avg -0.22R (-0.15) tot -454R PF 0.64 DD -483R gross -0.02R stop 1.13% 17.3/day
-15m PULL short filter 1h     exit half@1R+trail n= 2394 win 50% avg -0.05R (+0.02) tot -121R PF 0.91 DD -197R gross +0.14R stop 1.14% 19.9/day
-15m BRK  long  filter 1h     exit half@1R+trail n= 1420 win 46% avg -0.15R (-0.10) tot -217R PF 0.74 DD -300R gross -0.01R stop 1.56% 11.8/day
-15m BRK  short filter 1h     exit half@1R+trail n= 1679 win 51% avg -0.02R (+0.02) tot -34R PF 0.96 DD -103R gross +0.11R stop 1.63% 14.0/day
+FILTERS COMPARED (coin's own trend), both directions, exit half@1R+trail:
+5m  FLIP both  filter none   exit half@1R+trail n= 5369 win 49% avg -0.15R (-0.08) tot -804R PF 0.73 DD -813R gross +0.03R stop 1.17% 89.5/day
+5m  FLIP both  filter 1h     exit half@1R+trail n= 3700 win 49% avg -0.14R (-0.08) tot -536R PF 0.75 DD -536R gross +0.04R stop 1.15% 61.7/day
+5m  FLIP both  filter 4h     exit half@1R+trail n= 3617 win 51% avg -0.12R (-0.05) tot -424R PF 0.79 DD -432R gross +0.06R stop 1.15% 60.3/day
+5m  FLIP both  filter 1h+4h  exit half@1R+trail n= 2840 win 50% avg -0.12R (-0.06) tot -344R PF 0.78 DD -351R gross +0.06R stop 1.16% 47.3/day
+5m  PULL both  filter none   exit half@1R+trail n= 7212 win 45% avg -0.28R (-0.17) tot -1989R PF 0.58 DD -1989R gross +0.01R stop 0.76% 120.2/day
+5m  PULL both  filter 1h     exit half@1R+trail n= 5705 win 46% avg -0.26R (-0.16) tot -1476R PF 0.60 DD -1476R gross +0.02R stop 0.76% 95.1/day
+5m  PULL both  filter 4h     exit half@1R+trail n= 4431 win 45% avg -0.27R (-0.17) tot -1185R PF 0.59 DD -1186R gross +0.01R stop 0.77% 73.8/day
+5m  PULL both  filter 1h+4h  exit half@1R+trail n= 4166 win 45% avg -0.26R (-0.16) tot -1092R PF 0.59 DD -1093R gross +0.02R stop 0.77% 69.4/day
+5m  BRK  both  filter none   exit half@1R+trail n= 7061 win 49% avg -0.15R (-0.09) tot -1094R PF 0.73 DD -1124R gross +0.02R stop 1.21% 117.7/day
+5m  BRK  both  filter 1h     exit half@1R+trail n= 4364 win 49% avg -0.15R (-0.09) tot -661R PF 0.73 DD -677R gross +0.03R stop 1.19% 72.7/day
+5m  BRK  both  filter 4h     exit half@1R+trail n= 3918 win 49% avg -0.16R (-0.09) tot -614R PF 0.72 DD -619R gross +0.02R stop 1.17% 65.3/day
+5m  BRK  both  filter 1h+4h  exit half@1R+trail n= 3191 win 50% avg -0.14R (-0.07) tot -435R PF 0.75 DD -438R gross +0.04R stop 1.18% 53.2/day
+15m FLIP both  filter none   exit half@1R+trail n= 3078 win 49% avg -0.11R (-0.06) tot -337R PF 0.80 DD -356R gross +0.03R stop 1.55% 25.6/day
+15m FLIP both  filter 1h     exit half@1R+trail n= 2261 win 47% avg -0.12R (-0.07) tot -277R PF 0.79 DD -291R gross +0.02R stop 1.49% 18.8/day
+15m FLIP both  filter 4h     exit half@1R+trail n= 2046 win 49% avg -0.09R (-0.04) tot -189R PF 0.83 DD -205R gross +0.05R stop 1.48% 17.1/day
+15m FLIP both  filter 1h+4h  exit half@1R+trail n= 1708 win 48% avg -0.11R (-0.06) tot -183R PF 0.81 DD -194R gross +0.04R stop 1.47% 14.2/day
+15m PULL both  filter none   exit half@1R+trail n= 4767 win 48% avg -0.13R (-0.06) tot -641R PF 0.77 DD -654R gross +0.07R stop 1.08% 39.7/day
+15m PULL both  filter 1h     exit half@1R+trail n= 4482 win 49% avg -0.13R (-0.06) tot -576R PF 0.78 DD -585R gross +0.07R stop 1.10% 37.4/day
+15m PULL both  filter 4h     exit half@1R+trail n= 3455 win 49% avg -0.10R (-0.03) tot -345R PF 0.83 DD -349R gross +0.10R stop 1.09% 28.8/day
+15m PULL both  filter 1h+4h  exit half@1R+trail n= 3420 win 49% avg -0.10R (-0.03) tot -349R PF 0.83 DD -353R gross +0.10R stop 1.09% 28.5/day
+15m BRK  both  filter none   exit half@1R+trail n= 4211 win 49% avg -0.08R (-0.03) tot -346R PF 0.85 DD -399R gross +0.05R stop 1.56% 35.1/day
+15m BRK  both  filter 1h     exit half@1R+trail n= 3163 win 49% avg -0.08R (-0.03) tot -247R PF 0.86 DD -306R gross +0.06R stop 1.56% 26.4/day
+15m BRK  both  filter 4h     exit half@1R+trail n= 2491 win 49% avg -0.07R (-0.02) tot -178R PF 0.87 DD -212R gross +0.07R stop 1.54% 20.8/day
+15m BRK  both  filter 1h+4h  exit half@1R+trail n= 2254 win 49% avg -0.07R (-0.02) tot -163R PF 0.87 DD -193R gross +0.06R stop 1.55% 18.8/day
 
-0 of 162 combinations with 40+ trades were profitable after costs. Took 316 s.
+LONG vs SHORT, filter 1h+4h, exit half@1R+trail:
+5m  FLIP long  filter 1h+4h  exit half@1R+trail n=  895 win 46% avg -0.23R (-0.17) tot -208R PF 0.62 DD -213R gross -0.04R stop 1.18% 14.9/day
+5m  FLIP short filter 1h+4h  exit half@1R+trail n= 1945 win 52% avg -0.07R (-0.01) tot -136R PF 0.87 DD -155R gross +0.11R stop 1.15% 32.4/day
+5m  PULL long  filter 1h+4h  exit half@1R+trail n= 1437 win 43% avg -0.34R (-0.23) tot -484R PF 0.49 DD -486R gross -0.04R stop 0.81% 23.9/day
+5m  PULL short filter 1h+4h  exit half@1R+trail n= 2729 win 47% avg -0.22R (-0.13) tot -608R PF 0.65 DD -610R gross +0.05R stop 0.76% 45.5/day
+5m  BRK  long  filter 1h+4h  exit half@1R+trail n= 1034 win 47% avg -0.24R (-0.18) tot -252R PF 0.59 DD -253R gross -0.05R stop 1.19% 17.2/day
+5m  BRK  short filter 1h+4h  exit half@1R+trail n= 2157 win 51% avg -0.08R (-0.02) tot -183R PF 0.84 DD -192R gross +0.08R stop 1.18% 36.0/day
+15m FLIP long  filter 1h+4h  exit half@1R+trail n=  666 win 45% avg -0.21R (-0.16) tot -141R PF 0.65 DD -147R gross -0.05R stop 1.38% 5.5/day
+15m FLIP short filter 1h+4h  exit half@1R+trail n= 1042 win 50% avg -0.04R (+0.01) tot -42R PF 0.93 DD -87R gross +0.09R stop 1.53% 8.7/day
+15m PULL long  filter 1h+4h  exit half@1R+trail n= 1400 win 48% avg -0.19R (-0.12) tot -267R PF 0.68 DD -305R gross +0.02R stop 1.08% 11.7/day
+15m PULL short filter 1h+4h  exit half@1R+trail n= 2020 win 50% avg -0.04R (+0.03) tot -82R PF 0.93 DD -174R gross +0.15R stop 1.10% 16.8/day
+15m BRK  long  filter 1h+4h  exit half@1R+trail n=  903 win 44% avg -0.21R (-0.16) tot -191R PF 0.65 DD -235R gross -0.06R stop 1.48% 7.5/day
+15m BRK  short filter 1h+4h  exit half@1R+trail n= 1351 win 52% avg +0.02R (+0.07) tot +28R PF 1.04 DD -70R gross +0.14R stop 1.60% 11.3/day
+
+2 of 216 combinations with 40+ trades were profitable after costs (20 with limit-order entries); top 10 coins only: 2 of 216. Took 366 s.
