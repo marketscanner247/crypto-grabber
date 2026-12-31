@@ -105,22 +105,39 @@ const fit = (k, dir) => !dir ? "" : dir === "long" ? (k === "flush" || k === "ne
   : (k === "squeeze" || k === "newShorts" ? " ✓ fits this short" : k === "newLongs" ? " ✗ against this short (buyers still adding)" : k === "flush" ? " ✗ late for a short (the drop may be ending)" : "");
 const pc = v => v == null ? "–" : Math.abs(v) < 0.05 ? "0.0%" : `${v > 0 ? "+" : ""}${v.toFixed(1)}%`;
 
+// Plain-English verdict: each signal votes for (✓) or against (✗) the trade; neutral signals stay out.
+// One summary line plus at most 3 short reasons, strongest first. Pump-watch (no direction) gets a one-line read.
+function votes(v, dir) {
+  const L = [], long = dir === "long", sd = long ? 1 : -1;
+  const r = readOf(v);
+  if (r) {
+    const m = { newLongs: [1, "new buyers are piling in"], squeeze: [0, "shorts are closing (a squeeze)"], newShorts: [-1, "new sellers are piling in"], flush: [0, "longs are bailing out (a flush)"] }[r.k];
+    if (r.k === "newLongs" || r.k === "newShorts") L.push({ w: 3, ok: m[0] === sd, txt: m[1] });
+    else if (r.k === "flush") L.push({ w: 2, ok: long, txt: long ? "sellers look exhausted (longs already flushed out)" : "the drop may be ending (longs already flushed out)" });
+    else L.push({ w: 2, ok: !long, txt: long ? "the rise is shorts covering, these often fade" : "the rise is shorts covering, these often fade" });
+  }
+  const r4 = v.rsi[2], r1 = v.rsi[1];
+  if (r4 != null && r4 >= 75) L.push({ w: 2, ok: !long, txt: `price is stretched high (4h RSI ${Math.round(r4)})` });
+  else if (r4 != null && r4 <= 25) L.push({ w: 2, ok: long, txt: `price is stretched low (4h RSI ${Math.round(r4)})` });
+  else if (r1 != null && r1 >= 75) L.push({ w: 1, ok: !long, txt: `price is stretched high (1h RSI ${Math.round(r1)})` });
+  else if (r1 != null && r1 <= 25) L.push({ w: 1, ok: long, txt: `price is stretched low (1h RSI ${Math.round(r1)})` });
+  const w = v.whale, t = v.top;
+  let wl = 0, wtxt = "";
+  if (w && w.h1.b + w.h1.s > 0 && Math.abs(w.h1.net) / (w.h1.b + w.h1.s) >= 0.2) { wl = Math.sign(w.h1.net); wtxt = `big orders ${usd(w.h1.net).replace(/^[+−]/, "")} net ${wl > 0 ? "buying" : "selling"} in the last hour`; }
+  else if (t && t[0] > 0 && Math.abs(t[1] / t[0] - 1) >= 0.05) { wl = t[1] > t[0] ? 1 : -1; wtxt = `top traders adding ${wl > 0 ? "longs" : "shorts"}`; }
+  if (wl) L.push({ w: 2, ok: wl === sd, txt: wtxt });
+  const ls = v.ls[2] ?? v.ls[0];
+  if (ls != null && ls >= 1.8) L.push({ w: 1, ok: !long, txt: "most traders are already long (crowded)" });
+  else if (ls != null && ls <= 0.6) L.push({ w: 1, ok: long, txt: "most traders are already short (crowded)" });
+  return L.sort((a, b) => b.w - a.w);
+}
 function block(v, dir) {
   if (!v) return "";
-  const L = [], lab = ["5m", "15m", "1h", "24h"];
-  L.push(`<b>Open interest / price</b> · ${lab.map((t, i) => `${t} ${pc(v.oi[i])} / ${pc(v.px[i])}`).join(" · ")}`);
-  const r = readOf(v); if (r) L.push(`Read (${r.tf}): ${r.txt}${fit(r.k, dir)}`);
-  if (v.rsi.some(x => x != null)) {
-    const t = v.rsi.map((x, i) => x == null ? null : `${["15m", "1h", "4h", "1d"][i]} ${Math.round(x)}`).filter(Boolean).join(" · ");
-    const s = v.rsi[0] != null && v.rsi[0] <= 25 && (v.rsi[2] ?? 50) > 35 ? " (short-term flush, the 4h isn't oversold)" : v.rsi[0] != null && v.rsi[0] >= 75 && (v.rsi[2] ?? 50) < 65 ? " (short-term spike, the 4h isn't overbought)" : "";
-    L.push(`RSI ${t}${s}`);
-  }
-  const wl = whaleLine(v, dir); if (wl) L.push(wl);
-  if (v.ls.some(x => x != null)) {
-    const [a, , , d] = v.ls, turn = a != null && d != null ? (a < d * 0.85 ? " (traders turning short: fuel for a bounce)" : a > d * 1.15 ? " (traders turning long: fuel for a drop)" : "") : "";
-    L.push(`Long/short accounts ${v.ls.map((x, i) => x == null ? null : `${lab[i]} ${x.toFixed(2)}`).filter(Boolean).join(" · ")}${turn}`);
-  }
-  return L.join("\n");
+  if (!dir) { const r = readOf(v); return r ? `📊 ${r.txt.replace(/^\S+ /, "")}` : ""; }
+  const L = votes(v, dir); if (!L.length) return "📊 Market check: nothing for or against";
+  const yes = L.filter(x => x.ok).length, no = L.length - yes;
+  const head = no === 0 ? "🟢 Market check: supports this trade" : yes === 0 ? "🔴 Market check: against this trade" : yes > no ? `🟢 Market check: mostly supports (${yes} for, ${no} against)` : yes < no ? `🟠 Market check: mostly against (${yes} for, ${no} against)` : `🟡 Market check: mixed (${yes} for, ${no} against)`;
+  return [`<b>${head}</b>`, ...L.slice(0, 3).map(x => `${x.ok ? "✓" : "✗"} ${x.txt[0].toUpperCase()}${x.txt.slice(1)}`)].join("\n");
 }
 
 // the marker starts with its own line break, so it never shares a line another step rewrites (e.g. "Price now:")

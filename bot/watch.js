@@ -151,7 +151,7 @@ function onPrice(id, p) {
       fire(x, "done", `${dy}🛑 <b>STOP LOSS HIT · ${name}</b>${tag} · ⚡ live: price ${fmt(p)} reached the hard stop ${fmt(x.hard)}. Close the trade.`);
     else if (!w[t1done ? "atstop2" : "atstop"]) {
       const stop = t1done ? (isFinite(x.trailLvl) ? x.trailLvl : x.entry) : x.stop;
-      if (back(x, p, stop)) fire(x, t1done ? "atstop2" : "atstop", `${dy}⚠️ <b>AT THE STOP · ${name}</b>${tag} · ⚡ price ${fmt(p)}\nThe stop (${fmt(stop)}) exits on a ${esc(x.tf)} candle close past it: next close at ${closeAt(x.tf)}.${!t1done && isFinite(x.hard) ? ` If price reaches ${fmt(x.hard)} first, close it right away.` : ""}`);
+      if (back(x, p, stop)) fire(x, t1done ? "atstop2" : "atstop", `${dy}⚠️ <b>AT THE STOP · ${name}</b>${tag} · ⚡ price ${fmt(p)}\nPrice touched the stop ${fmt(stop)}. Not out yet: it only counts if the ${esc(x.tf)} candle closes past it (at ${closeAt(x.tf)}).${!t1done && isFinite(x.hard) ? ` If price hits ${fmt(x.hard)} before then, exit now.` : ""}`);
     }
   }
 }
