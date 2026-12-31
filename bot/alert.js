@@ -149,19 +149,19 @@ function plan(s) {
   }
   const ent = s.split
     ? `${w} half at <b>${esc(s.e1)}</b> (${esc(s.e1src)}) + half at <b>${esc(s.e2)}</b> (order block middle) · average ${esc(s.entry)}`
-    : `Entry: <b>${esc(s.entry)}</b> (${esc(s.method)})`;
+    : `📍 Entry: <b>${esc(s.entry)}</b> (${esc(s.method)})`;
   // sweep & reclaim: the stop sits just past the actual sweep wick, so it is only final once the reclaim fills
-  const stop = s.stopNow ? `Stop: ${esc(s.stopNow)} (${pct(s.stopNowPct)}, just past the sweep)`
-    : s.method === "Sweep & reclaim" ? `Stop: just past the sweep ${s.dir === "long" ? "low" : "high"}, at least ${esc(s.stop)} (${pct(s.stopPct)})`
-    : `Stop: ${esc(s.stop)} (${pct(s.stopPct)})`;
+  const stop = s.stopNow ? `🛑 Stop: ${esc(s.stopNow)} (${pct(s.stopNowPct)}, just past the sweep)`
+    : s.method === "Sweep & reclaim" ? `🛑 Stop: just past the sweep ${s.dir === "long" ? "low" : "high"}, at least ${esc(s.stop)} (${pct(s.stopPct)})`
+    : `🛑 Stop: ${esc(s.stop)} (${pct(s.stopPct)})`;
   const rr = s.rr1Now ?? s.rr1;
   return `${ent}\n${stop}\n` +
-    `Target 1: <b>${esc(s.t1)}</b> (${pct(s.t1Pct)}, ${rr != null ? rr.toFixed(1) : "?"}R) · ${s.trail ? "take half there, move the stop to entry and trail the rest" : "take all profit there"}\nPrice now: ${esc(s.live)}`;
+    `🎯 Target 1: <b>${esc(s.t1)}</b> (${pct(s.t1Pct)}, ${rr != null ? rr.toFixed(1) : "?"}R) · ${s.trail ? "take half there, move the stop to entry and trail the rest" : "take all profit there"}\nPrice now: ${esc(s.live)}`;
 }
 function sizeLine(s) {
   const p = Math.abs(s.stopNowPct ?? s.stopPct); if (!p) return "";
   const why = [risky(s) && "high risk"].filter(Boolean), pos = why.length ? POS / 2 : POS;   // BTC weak no longer halves alt longs (backtests: they did well)
-  return `\nSize: $${pos.toLocaleString("en-US")} position${why.length ? ` (half size: ${why.join(", ")})` : ""} · lose about $${(pos * p / 100).toFixed(0)} at the stop${s.confirm && !s.entryNow ? " (estimate, final at the CHoCH)" : ""}`;
+  return `\n💵 Size: $${pos.toLocaleString("en-US")} position${why.length ? ` (half size: ${why.join(", ")})` : ""} · lose about $${(pos * p / 100).toFixed(0)} at the stop${s.confirm && !s.entryNow ? " (estimate, final at the CHoCH)" : ""}`;
 }
 const kUsd = v => { const a = Math.abs(v); return `$${a >= 1e9 ? (a / 1e9).toFixed(1) + "B" : a >= 1e6 ? (a / 1e6).toFixed(1) + "M" : a >= 1e3 ? (a / 1e3).toFixed(0) + "K" : a.toFixed(0)}`; };
 const cvdLine = s => s.cvd ? `\nCVD ${s.cvd.ok ? "✓ confirms" : "✗ doesn't confirm"} the divergence (${esc(s.cvd.txt)}) · ${s.cvd.since >= 0 ? "net buying" : "net selling"} ${kUsd(s.cvd.since)} since` : "";
@@ -420,15 +420,15 @@ function daily(list, grades, setups, now, date) {
     let nD = 0;
     const why = s => !TFS.includes(s.tf) ? `${s.tf} setup: not backtested` : whyNot(s) || "below the alert rules";
     const lv = s => { const L = LVL(s.rr1); return L ? ` · ${{ safe: "🛡️ Safest", bal: "⚖️ Balanced", max: "🚀 Most profit" }[L.k]}-size target` : ""; };
-    const line1 = (s, what) => `🔍 ${what} · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR${lv(s)}\n${esc(why(s))}`;
-    const lvls = s => `Entry ${esc(s.entry)} · Stop ${esc(s.stopNow || s.stop)} · Target 1 ${esc(s.t1)}${s.rr1 != null ? ` (${s.rr1.toFixed(1)}R)` : ""}`;
+    const line1 = (s, what) => `🔍 ${what} · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b>\n<i>DYOR${lv(s)} · ${esc(why(s))}</i>`;
+    const lvls = s => `\n📍 Entry: <b>${esc(s.entry)}</b>\n🛑 Stop: ${esc(s.stopNow || s.stop)}\n🎯 Target 1: ${esc(s.t1)}${s.rr1 != null ? ` (${s.rr1.toFixed(1)}R)` : ""}`;
     for (const s of out.setups) {
       if (ok(s) || !DYOR_TFS.includes(s.tf) || nD >= DYOR_MAX) continue;
       const k = "dyor:" + s.key, d = state[k] || {}, mark = () => { const r = rec.list.find(x => x.key === s.key); if (r) r.dyor = true; };
       const recent = s.filledAt && now - s.filledAt <= Math.max(2 * s.tfMs, 45 * 60e3);
-      if (s.status === "pending" && s.near && !d.ready) { if (await send(`${line1(s, "🟡 <b>SETUP READY")}\n${lvls(s)}\nPrice now ${esc(s.live)}${FLOW.token(s.sym, s.dir)}\n${links(s)}`, DYOR_CHAT)) { d.ready = now; nD++; mark(); } }
-      else if (s.status === "open" && !d.enter && recent && (s.prog == null || s.prog < 0.5)) { if (await send(`${line1(s, `${s.dir === "long" ? "🟢" : "🔴"} <b>ENTERED ${s.dir.toUpperCase()}`)}\n${lvls(s)}${sizeLine({ ...s, all: false })}${FLOW.token(s.sym, s.dir)}\n${links(s)}`, DYOR_CHAT)) { d.enter = now; nD++; mark(); } }
-      else if ((d.enter > 0 || (d.ready && d.wOpen)) && !d.t1 && s.t1hit && s.status === "open") { if (await send(`🔍 🎯 <b>TARGET 1 HIT · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR\nTake half, move the stop to entry, trail the rest.`, DYOR_CHAT)) d.t1 = now; }
+      if (s.status === "pending" && s.near && !d.ready) { if (await send(`${line1(s, "🟡 <b>SETUP READY")}\n${lvls(s)}\nPrice now: ${esc(s.live)}${FLOW.token(s.sym, s.dir)}\n\n${links(s)}`, DYOR_CHAT)) { d.ready = now; nD++; mark(); } }
+      else if (s.status === "open" && !d.enter && recent && (s.prog == null || s.prog < 0.5)) { if (await send(`${line1(s, `${s.dir === "long" ? "🟢" : "🔴"} <b>ENTERED ${s.dir.toUpperCase()}`)}\n${lvls(s)}${sizeLine({ ...s, all: false })}${FLOW.token(s.sym, s.dir)}\n\n${links(s)}`, DYOR_CHAT)) { d.enter = now; nD++; mark(); } }
+      else if ((d.enter > 0 || (d.ready && d.wOpen)) && !d.t1 && s.t1hit && s.status === "open") { if (await send(`🔍 🎯 <b>TARGET 1 HIT · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR\n\nTake half, move the stop to entry, trail the rest.`, DYOR_CHAT)) d.t1 = now; }
       else if ((d.enter > 0 || (d.ready && d.wOpen)) && !d.done && ["t2", "t1_be", "stopped", "timeout"].includes(s.status) && s.r != null) { if (await send(`🔍 ${doneHead(s)} · <b>${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR`, DYOR_CHAT)) d.done = now; }
       if (Object.keys(d).length) state[k] = { ...d, seen: now };
     }

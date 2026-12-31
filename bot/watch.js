@@ -138,7 +138,7 @@ function onPrice(id, p) {
       if (back(x, p, x.stop)) { mark(x, "enter", -1); continue; }        // price is already past the stop: the setup failed, no entry
       if (!back(x, p, x.e1)) continue;
       const cap = capHit(x);
-      if (cap) { fire(x, "enter", `⛔ <b>SKIPPED · ${name}</b> · ⚡ live\n${cap}`, -2); continue; }
+      if (cap) { fire(x, "enter", `⛔ <b>SKIPPED · ${name}</b> · ⚡ live\n\n${cap}`, -2); continue; }
       fire(x, "enter", String(x.msg || `<b>ENTERED ${name}</b>`).replace(/Price now: [^\n]*/, `Price now: <b>${fmt(p)}</b> · ⚡ live, filled just now`));
       continue;
     }
@@ -146,12 +146,12 @@ function onPrice(id, p) {
     if (!open || w.done) continue;
     const t1done = x.t1hit || w.t1;
     if (!t1done && reach(x, p, x.t1))
-      fire(x, "t1", `${dy}🎯 <b>TARGET 1 HIT · ${name}</b>${tag} · ⚡ live at ${fmt(p)}\n${x.trail ? `Take half off, move the stop to entry (${fmt(x.entry)}) and let the rest trail.` : "Take the profit."}`);
+      fire(x, "t1", `${dy}🎯 <b>TARGET 1 HIT · ${name}</b>${tag} · ⚡ live\n\nPrice: ${fmt(p)}\n${x.trail ? `Take half off, move the stop to entry (${fmt(x.entry)}) and let the rest trail.` : "Take the profit."}`);
     else if (!t1done && isFinite(x.hard) && back(x, p, x.hard))
-      fire(x, "done", `${dy}🛑 <b>STOP LOSS HIT · ${name}</b>${tag} · ⚡ live: price ${fmt(p)} reached the hard stop ${fmt(x.hard)}. Close the trade.`);
+      fire(x, "done", `${dy}🛑 <b>STOP LOSS HIT · ${name}</b>${tag} · ⚡ live\n\nPrice ${fmt(p)} reached the hard stop ${fmt(x.hard)}.\n👉 Close the trade.`);
     else if (!w[t1done ? "atstop2" : "atstop"]) {
       const stop = t1done ? (isFinite(x.trailLvl) ? x.trailLvl : x.entry) : x.stop;
-      if (back(x, p, stop)) fire(x, t1done ? "atstop2" : "atstop", `${dy}⚠️ <b>AT THE STOP · ${name}</b>${tag} · ⚡ price ${fmt(p)}\nPrice touched the stop ${fmt(stop)}. Not out yet: it only counts if the ${esc(x.tf)} candle closes past it (at ${closeAt(x.tf)}).${!t1done && isFinite(x.hard) ? ` If price hits ${fmt(x.hard)} before then, exit now.` : ""}`);
+      if (back(x, p, stop)) fire(x, t1done ? "atstop2" : "atstop", `${dy}⚠️ <b>AT THE STOP · ${name}</b>${tag} · ⚡ live\n\nPrice ${fmt(p)} touched the stop ${fmt(stop)}.\nNot out yet: it only counts if the ${esc(x.tf)} candle closes past it (at ${closeAt(x.tf)}).${!t1done && isFinite(x.hard) ? `\n👉 If price hits ${fmt(x.hard)} before then, exit now.` : ""}`);
     }
   }
 }

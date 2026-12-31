@@ -147,6 +147,6 @@ const token = (sym, dir) => `\n\u2063FLOW|${String(sym || "").toUpperCase().repl
 async function resolve(html, ms = 8000) {
   html = String(html); const m = [...html.matchAll(MARK)]; if (!m.length) return html;
   const out = await Promise.all(m.map(x => Promise.race([get(x[1]).then(v => block(v, x[2])).catch(() => ""), new Promise(r => setTimeout(() => r(""), ms))])));
-  let i = 0; return html.replace(MARK, () => { const b = out[i++]; return b ? "\n" + b : ""; });
+  let i = 0; return html.replace(MARK, () => { const b = out[i++]; return b ? "\n\n" + b : ""; });   // a blank line before the market check
 }
 module.exports = { get, block, readOf, token, resolve };
