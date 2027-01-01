@@ -8,7 +8,8 @@
 // Everything it sends is written to bot/watch-state.json, so the 5-minute check never sends the same alert again.
 // Runs as the crypto-grabber-watch service (installed by: cg update). It restarts itself when watch.js changes on disk.
 const fs = require("fs"), path = require("path");
-const FLOW = require("./flow");   // fills the open interest / price / RSI block into stored messages at the moment they're sent
+const FLOW = require("./flow");
+const THREAD = require("./thread");   // replies to the trade's first post   // fills the open interest / price / RSI block into stored messages at the moment they're sent
 // price stream: Node 22+ has WebSocket built in; older Node uses the "ws" package (installed with the bot)
 let WS = globalThis.WebSocket; if (!WS) try { WS = require("ws"); } catch (e) {}
 const WATCH = path.join(__dirname, "watch.json"), WSTATE = path.join(__dirname, "watch-state.json"), SELF = __filename;
@@ -22,14 +23,14 @@ try { wst = JSON.parse(fs.readFileSync(WSTATE, "utf8")); } catch (e) {}
 try { selfM = fs.statSync(SELF).mtimeMs; } catch (e) {}
 const saveW = () => { try { fs.writeFileSync(WSTATE, JSON.stringify(wst)); } catch (e) { log("could not save watch-state:", e.message); } };
 
-async function send(html, chat) {
+async function send(html, chat, key) {
   html = await FLOW.resolve(html, 2500);   // instant alerts: wait at most 2.5 s for the flow block, else send without it
   if (!TOKEN || !chat) { log("[dry run]", html.replace(/<[^>]+>/g, "")); return true; }
   for (let i = 0; i < 4; i++) {
     try {
       const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }) });
-      const j = await r.json(); if (j.ok) return true;
+        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true, ...THREAD.reply(chat, key) }) });
+      const j = await r.json(); if (j.ok) { THREAD.set(chat, key, j.result && j.result.message_id); return true; }
       log("Telegram said:", j.description); if (r.status !== 429) return false;
       await new Promise(res => setTimeout(res, ((j.parameters && j.parameters.retry_after) || 3) * 1000));
     } catch (e) { log("Telegram send failed:", e.message); await new Promise(res => setTimeout(res, 2000 * (i + 1))); }
@@ -109,7 +110,7 @@ const busy = new Set();
 async function fire(x, ev, html, val) {
   const k = x.key, w = wst[k] || {};
   if (w[ev] || busy.has(k + ev)) return; busy.add(k + ev);
-  const ok = await send(html, x.chat === "dyor" ? DYOR_CHAT : CHAT);
+  const ok = await send(html, x.chat === "dyor" ? DYOR_CHAT : CHAT, x.key);
   busy.delete(k + ev);
   if (ok) { mark(x, ev, val ?? Date.now()); log("sent", ev, x.sym, x.tf, x.chat); if (val == null && ev !== "atstop" && ev !== "atstop2") addLive(x, ev, ev === "enter" ? x.e1 : ev === "t1" ? x.t1 : x.hard); }
 }

@@ -25,7 +25,9 @@
 //                    the server) is then published to data/trades.json, which the app reads on every device
 //   CG_GITHUB_REPO   owner/repo for that file (default marketscanner247/crypto-grabber)
 const http = require("http"), fs = require("fs"), path = require("path");
-const FLOW = require("./flow");   // open interest / price / RSI / long-short block, filled in just before sending
+const FLOW = require("./flow");
+const THREAD = require("./thread");   // follow-up messages reply to the trade's first post
+let CUR_KEY = null;                    // the trade the next send() is about (set inside the setup loops)
 const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, ".."), STATE = path.join(__dirname, "state.json"), REC = path.join(__dirname, "record.json");
@@ -73,17 +75,17 @@ const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").re
 const pct = v => v == null ? "" : `${v >= 0 ? "+" : ""}${v.toFixed(1)}%`;
 const when = t => new Date(t).toLocaleString("en-CA", { timeZone: TZ, month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: true });
 
-async function send(html, chat = CHAT) {
+async function send(html, chat = CHAT, key = CUR_KEY) {
   html = await FLOW.resolve(html);
   if (!TOKEN || !chat) { console.log("\n[dry run, no Telegram secrets]\n" + html.replace(/<[^>]+>/g, "")); return true; }
   for (let i = 0; i < 3; i++) {
     try {
       const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true })
+        body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true, ...THREAD.reply(chat, key) })
       });
       const j = await r.json();
-      if (j.ok) return true;
+      if (j.ok) { THREAD.set(chat, key, j.result && j.result.message_id); return true; }
       console.error("Telegram said:", j.description);
       if (r.status === 429) await new Promise(res => setTimeout(res, ((j.parameters && j.parameters.retry_after) || 3) * 1000));
       else return false;
@@ -385,7 +387,7 @@ function daily(list, grades, setups, now, date) {
   const openDir = d => Object.entries(state).filter(([k, v]) => !k.startsWith("__") && !k.startsWith("dyor:") && v.enter > 0 && !v.done && v.dir === d).length;
   const stopsToday = () => Object.entries(state).filter(([k, v]) => !k.startsWith("__") && !k.startsWith("dyor:") && v.enter > 0 && v.res === "stopped" && v.done && nyNow(v.done).date === ny.date).length;
   const told = st => st.enter > 0 || (!!st.ready && st.enter !== -2 && !!st.wOpen);   // wOpen: picked up as filled after its Setup ready alert
-  for (const s of out.setups) {
+  for (const s of out.setups) { CUR_KEY = s.key;
     const st = state[s.key] || {};
     if (wEntered.has(s.key)) { jot(s); sent.push(`enter ${s.sym} ${s.tf} (live)`); }
     if (st.live && st.enter > 0 && !st.done && s.status === "no_trigger") { st.done = now; st.res = "no_trigger"; }
@@ -415,6 +417,7 @@ function daily(list, grades, setups, now, date) {
     }
     if (Object.keys(st).length) state[s.key] = { ...st, seen: now };
   }
+  CUR_KEY = null;
   // 🔍 DYOR: everything the main alerts leave out, short, to the second chat. Not counted in the risk caps or the scorecard.
   if (DYOR_CHAT) {
     let nD = 0;
@@ -422,7 +425,7 @@ function daily(list, grades, setups, now, date) {
     const lv = s => { const L = LVL(s.rr1); return L ? ` · ${{ safe: "🛡️ Safest", bal: "⚖️ Balanced", max: "🚀 Most profit" }[L.k]}-size target` : ""; };
     const line1 = (s, what) => `🔍 ${what} · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b>\n<i>DYOR${lv(s)} · ${esc(why(s))}</i>`;
     const lvls = s => `\n📍 Entry: <b>${esc(s.entry)}</b>\n🛑 Stop: ${esc(s.stopNow || s.stop)}\n🎯 Target 1: ${esc(s.t1)}${s.rr1 != null ? ` (${s.rr1.toFixed(1)}R)` : ""}`;
-    for (const s of out.setups) {
+    for (const s of out.setups) { CUR_KEY = s.key;
       if (ok(s) || !DYOR_TFS.includes(s.tf) || nD >= DYOR_MAX) continue;
       const k = "dyor:" + s.key, d = state[k] || {}, mark = () => { const r = rec.list.find(x => x.key === s.key); if (r) r.dyor = true; };
       const recent = s.filledAt && now - s.filledAt <= Math.max(2 * s.tfMs, 45 * 60e3);
@@ -433,6 +436,7 @@ function daily(list, grades, setups, now, date) {
       if (Object.keys(d).length) state[k] = { ...d, seen: now };
     }
     if (nD) sent.push(`${nD} DYOR`);
+    CUR_KEY = null;
   }
   // ⚡ the live watcher's list: setups waiting for a limit fill (alerted ones and DYOR ones) and open trades
   try {

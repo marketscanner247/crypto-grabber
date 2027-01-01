@@ -134,7 +134,7 @@ function votes(v, dir) {
 function block(v, dir) {
   if (!v) return "";
   if (!dir) { const r = readOf(v); return r ? `📊 ${r.txt.replace(/^\S+ /, "")}` : ""; }
-  const L = votes(v, dir); if (!L.length) return "📊 Market check: nothing for or against";
+  const L = votes(v, dir); if (!L.length) return "";   // nothing notable: leave the check out
   const yes = L.filter(x => x.ok).length, no = L.length - yes;
   const head = no === 0 ? "🟢 Market check: supports this trade" : yes === 0 ? "🔴 Market check: against this trade" : yes > no ? `🟢 Market check: mostly supports (${yes} for, ${no} against)` : yes < no ? `🟠 Market check: mostly against (${yes} for, ${no} against)` : `🟡 Market check: mixed (${yes} for, ${no} against)`;
   return [`<b>${head}</b>`, ...L.slice(0, 3).map(x => `${x.ok ? "✓" : "✗"} ${x.txt[0].toUpperCase()}${x.txt.slice(1)}`)].join("\n");
