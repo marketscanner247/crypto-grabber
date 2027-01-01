@@ -394,6 +394,12 @@ function daily(list, grades, setups, now, date) {
     if (process.env.BOT_DEBUG) console.log(`  · ${s.sym} ${s.tf} ${s.dir} ${s.status} (${s.stateTxt}) checks ${s.checks} score ${s.score} method ${s.method}`);
     if (!ok(s) && !st.ready && !st.enter) continue;
     const recent = s.filledAt && now - s.filledAt <= Math.max(2 * s.tfMs, 45 * 60e3);
+    // 🚫 hold back a new setup the market is clearly against (see FLOW.veto); it stays in the record as not sent
+    if (!st.ready && !st.enter && !st.veto && ok(s) && ((s.status === "pending" && (s.near || s.chochDone)) || (s.status === "open" && recent))) {
+      const v = await FLOW.veto(s.sym, s.dir, s.tf);
+      if (v) { st.veto = v; const r = rec.list.find(x => x.key === s.key); if (r) r.veto = v; console.log(`held back ${s.sym} ${s.tf} ${s.dir}: ${v}`); }
+    }
+    if (st.veto && !st.ready && !st.enter) { state[s.key] = { ...st, seen: now }; continue; }
     // a trade skipped by the limits gets a second chance while it's still near its entry, once the limits allow it
     if (s.status === "open" && !s.t1hit && (!st.enter || st.enter === -2) && (ok(s) || st.ready)) {
       if (recent && (s.prog == null || s.prog < 0.5)) {
@@ -429,6 +435,10 @@ function daily(list, grades, setups, now, date) {
       if (ok(s) || !DYOR_TFS.includes(s.tf) || nD >= DYOR_MAX) continue;
       const k = "dyor:" + s.key, d = state[k] || {}, mark = () => { const r = rec.list.find(x => x.key === s.key); if (r) r.dyor = true; };
       const recent = s.filledAt && now - s.filledAt <= Math.max(2 * s.tfMs, 45 * 60e3);
+      if (!d.ready && !d.enter && !d.veto && ((s.status === "pending" && s.near) || (s.status === "open" && recent))) {
+        const v = await FLOW.veto(s.sym, s.dir, s.tf); if (v) { d.veto = v; const r = rec.list.find(x => x.key === s.key); if (r) r.veto = v; console.log(`held back DYOR ${s.sym} ${s.tf} ${s.dir}: ${v}`); }
+      }
+      if (d.veto && !d.ready && !d.enter) { state[k] = { ...d, seen: now }; continue; }
       if (s.status === "pending" && s.near && !d.ready) { if (await send(`${line1(s, "🟡 <b>SETUP READY")}\n${lvls(s)}\nPrice now: ${esc(s.live)}${FLOW.token(s.sym, s.dir)}\n\n${links(s)}`, DYOR_CHAT)) { d.ready = now; nD++; mark(); } }
       else if (s.status === "open" && !d.enter && recent && (s.prog == null || s.prog < 0.5)) { if (await send(`${line1(s, `${s.dir === "long" ? "🟢" : "🔴"} <b>ENTERED ${s.dir.toUpperCase()}`)}\n${lvls(s)}${sizeLine({ ...s, all: false })}${FLOW.token(s.sym, s.dir)}\n\n${links(s)}`, DYOR_CHAT)) { d.enter = now; nD++; mark(); } }
       else if ((d.enter > 0 || (d.ready && d.wOpen)) && !d.t1 && s.t1hit && s.status === "open") { if (await send(`🔍 🎯 <b>TARGET 1 HIT · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b> · DYOR\n\nTake half, move the stop to entry, trail the rest.`, DYOR_CHAT)) d.t1 = now; }
@@ -445,6 +455,7 @@ function daily(list, grades, setups, now, date) {
       const w = s.wl; if (!w || !s.plan) continue;
       const main = ok(s), dyor = !main && DYOR_CHAT && DYOR_TFS.includes(s.tf); if (!main && !dyor) continue;
       const key = main ? s.key : "dyor:" + s.key, st = state[key] || {};
+      if (st.veto && !(st.enter > 0) && !st.ready) continue;   // held back by the market check
       const base = { key, sym: s.sym, tf: s.tf, dir: s.dir, id: s.key.split("|")[0], perp: /\.P$/.test(s.chart || ""), chat: main ? "main" : "dyor", trail: !!s.trail, link: links(s), sigTime: s.sigTime, rr1: s.rr1 };
       if (s.status === "pending" && !st.enter && !w.atClose && s.method !== "Sweep & reclaim" && (!s.confirm || (s.chochDone && w.ret != null))) {
         const e1 = s.confirm ? w.ret : w.e1, stop = s.confirm ? (w.retStop ?? w.stop) : w.stop;

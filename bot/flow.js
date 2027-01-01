@@ -28,6 +28,8 @@ function rsi(cl, n = 14) {
 // change from the value `steps` 5-minute bars ago to the latest
 const chg = (a, steps) => a.length > steps && a[a.length - 1 - steps] > 0 ? (a[a.length - 1] / a[a.length - 1 - steps] - 1) * 100 : null;
 const opt = p => p.catch(() => null);
+// the coin's own 4h trend: +1 close above its EMA 50, −1 below
+function trendOf(cl) { if (!cl || cl.length < 60) return 0; const k = 2 / 51; let e = cl[0]; for (let i = 1; i < cl.length; i++) e = cl[i] * k + e * (1 - k); return Math.sign(cl[cl.length - 1] - e); }
 
 async function viaBinance(sym) {
   const k = iv => jget(`${BF}/fapi/v1/klines?symbol=${sym}&interval=${iv}&limit=${iv === "5m" ? 289 : 120}`).then(r => r.map(x => +x[4]));
@@ -37,7 +39,7 @@ async function viaBinance(sym) {
   const [oi, p5, c15, c1h, c4h, c1d, l5, l15, l1h, l1d, tp] = await Promise.all([
     jget(`${BF}/futures/data/openInterestHist?symbol=${sym}&period=5m&limit=289`).then(r => r.map(x => +x.sumOpenInterestValue)),
     k("5m"), k("15m"), k("1h"), k("4h"), k("1d"), ls("5m"), ls("15m"), ls("1h"), ls("1d"), top]);
-  return { oi, p5, rsi: [rsi(c15), rsi(c1h), rsi(c4h), rsi(c1d)], ls: [l5, l15, l1h, l1d], top: tp };
+  return { oi, p5, rsi: [rsi(c15), rsi(c1h), rsi(c4h), rsi(c1d)], ls: [l5, l15, l1h, l1d], top: tp, tr4: trendOf(c4h) };
 }
 async function viaBybit(sym) {
   const k = iv => jget(`${BY}/kline?category=linear&symbol=${sym}&interval=${iv}&limit=${iv === "5" ? 289 : 120}`).then(r => r.result.list.map(x => +x[4]).reverse());
@@ -47,7 +49,7 @@ async function viaBybit(sym) {
     jget(`${BY}/open-interest?category=linear&symbol=${sym}&intervalTime=5min&limit=200`).then(r => r.result.list.map(x => +x.openInterest).reverse()),
     opt(jget(`${BY}/open-interest?category=linear&symbol=${sym}&intervalTime=1h&limit=25`).then(r => r.result.list.map(x => +x.openInterest).reverse())),
     k("5"), k("15"), k("60"), k("240"), k("D"), ls("5min"), ls("15min"), ls("1h"), ls("1d")]);
-  return { oi: oi5, oi24: oi1h ? chg(oi1h, 24) : null, p5, rsi: [rsi(c15), rsi(c1h), rsi(c4h), rsi(c1d)], ls: [l5, l15, l1h, l1d] };
+  return { oi: oi5, oi24: oi1h ? chg(oi1h, 24) : null, p5, rsi: [rsi(c15), rsi(c1h), rsi(c4h), rsi(c1d)], ls: [l5, l15, l1h, l1d], tr4: trendOf(c4h) };
 }
 
 async function get(sym) {
@@ -58,7 +60,7 @@ async function get(sym) {
   for (const f of order) { try { raw = await f(sym); prefer = f === viaBybit ? "bybit" : "binance"; break; } catch (e) { /* try the other */ } }
   if (!raw) { cache.set(sym, { t: NOW(), v: null }); return null; }
   const W = [1, 3, 12, 288];   // 5m, 15m, 1h, 24h in 5-minute bars
-  const v = { sym, top: raw.top || null, whale: whaleOf(sym), oi: W.map((w, i) => i === 3 && raw.oi24 != null ? raw.oi24 : chg(raw.oi, w)), px: W.map(w => chg(raw.p5, w)), rsi: raw.rsi, ls: raw.ls };
+  const v = { sym, tr4: raw.tr4 || 0, top: raw.top || null, whale: whaleOf(sym), oi: W.map((w, i) => i === 3 && raw.oi24 != null ? raw.oi24 : chg(raw.oi, w)), px: W.map(w => chg(raw.p5, w)), rsi: raw.rsi, ls: raw.ls };
   cache.set(sym, { t: NOW(), v }); return v;
 }
 
@@ -149,4 +151,18 @@ async function resolve(html, ms = 8000) {
   const out = await Promise.all(m.map(x => Promise.race([get(x[1]).then(v => block(v, x[2])).catch(() => ""), new Promise(r => setTimeout(() => r(""), ms))])));
   let i = 0; return html.replace(MARK, () => { const b = out[i++]; return b ? "\n\n" + b : ""; });   // a blank line before the market check
 }
-module.exports = { get, block, readOf, token, resolve };
+// Should a new setup be held back? Yes when the market check is fully against it (with a strong reason), or when
+// the coin's own 4h trend runs the other way AND open interest shows the other side piling in.
+// 15m setups also need the coin's own 4h trend on their side (the fast-trend backtests' best filter).
+async function veto(sym, dir, tf) {
+  if (dir !== "long" && dir !== "short") return null;
+  let v; try { v = await Promise.race([get(sym), new Promise(r => setTimeout(() => r(null), 8000))]); } catch (e) { return null; }
+  if (!v) return null;
+  const L = votes(v, dir), sd = dir === "long" ? 1 : -1, r = readOf(v);
+  const piling = r && (dir === "short" ? r.k === "newLongs" : r.k === "newShorts");
+  if (tf === "15m" && v.tr4 === -sd) return `15m ${dir} against the coin's 4h uptrend`.replace("uptrend", sd > 0 ? "downtrend" : "uptrend");
+  if (v.tr4 === -sd && piling) return `4h trend is ${sd > 0 ? "down" : "up"} and new ${sd > 0 ? "sellers" : "buyers"} are piling in`;
+  if (L.length && L.every(x => !x.ok) && L.some(x => x.w >= 2)) return `market check against: ${L.map(x => x.txt).join("; ")}`;
+  return null;
+}
+module.exports = { get, block, readOf, token, resolve, veto };
