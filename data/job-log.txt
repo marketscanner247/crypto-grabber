@@ -1,6 +1,5 @@
-2027-01-02T08:05:30.913Z algobt 2027-01-02-c finished
+2027-01-02T08:15:36.447Z cgbtjob 2027-01-02-c finished
 
-4h CTL45  short stop 1.5ATR exit swing  n=  300 win 43% avg +0.08R PF 1.14 DD -27R | tuned part: win 37% -0.10R | unseen part: win 50% +0.28R | 0.4/day
 4h CTL45  short stop 2.5ATR exit swing  n=  291 win 56% avg +0.10R PF 1.28 DD -20R | tuned part: win 49% -0.04R | unseen part: win 64% +0.28R | 0.4/day
 4h CTL56  short stop 4  ATR exit 1R     n=  148 win 62% avg +0.18R PF 1.75 DD -6R | tuned part: win 61% +0.10R | unseen part: win 64% +0.27R | 0.2/day
 4h BRKOUT long  stop 1.5ATR exit half1R n=  864 win 50% avg +0.16R PF 1.30 DD -65R | tuned part: win 50% +0.07R | unseen part: win 49% +0.26R | 1.2/day
@@ -119,3 +118,5 @@ BREAKOUT HYBRID (half at 1R, stop to entry, rest trails on EMA 20):
 
 Took 2 min.
 2027-01-02T06:47:21.529Z published data/algobt-report.txt: 200
+Backtesting the top 30 coins, 15m, 1h, 4h, last 120 days. This takes a few minutes...
+loaded 1/30   loaded 2/30   loaded 3/30   loaded 4/30   loaded 5/30   loaded 6/30   loaded 7/30   loaded 8/30   loaded 9/30   loaded 10/30   loaded 11/30   loaded 12/30   loaded 13/30   loaded 14/30   loaded 15/30   loaded 16/30   loaded 17/30   loaded 18/30   loaded 19/30   loaded 20/30   loaded 21/30   loaded 22/30   loaded 23/30   loaded 24/30   loaded 25/30   loaded 26/30   loaded 27/30   loaded 28/30   loaded 29/30   loaded 30/30   
