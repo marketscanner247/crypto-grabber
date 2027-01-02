@@ -176,8 +176,11 @@ process.on("exit", () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch
 // one job at a time; each job has its own request file, script and "last run" file
 let fastKid = null;
 const JOBS = [["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"], ["algobt", "algorithm search"]];
+// Jobs run detached (they survive the watcher restarting after an update); bot/job-running.json holds the running
+// job's pid so only one runs at a time. Output goes to bot/job.log.
+const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return false; } };
 function checkFastReq() {
-  if (fastKid) return;
+  try { const r = JSON.parse(fs.readFileSync(path.join(__dirname, "job-running.json"), "utf8")); if (r.pid && alive(r.pid)) return; } catch (e) {}
   for (const [name, label] of JOBS) {
     let req, last = {};
     try { req = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", `${name}-request.json`), "utf8")); } catch (e) { continue; }
@@ -185,12 +188,14 @@ function checkFastReq() {
     if (!req || !req.id || req.id === last.id || !fs.existsSync(path.join(__dirname, `${name}.js`))) continue;
     fs.writeFileSync(path.join(__dirname, `${name}-last.json`), JSON.stringify({ id: req.id, at: Date.now() }));
     log(`starting requested ${label} ${req.id}`);
-    fastKid = require("child_process").spawn(process.execPath, [path.join(__dirname, `${name}.js`)], { cwd: __dirname, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, FAST_REQ: JSON.stringify(req) } });
-    fastKid.on("exit", code => { log(`${label} finished (${code})`); fastKid = null; });
+    const out = fs.openSync(path.join(__dirname, "job.log"), "a");
+    const kid = require("child_process").spawn(process.execPath, [path.join(__dirname, `${name}.js`)], { cwd: __dirname, detached: true, stdio: ["ignore", out, out], env: { ...process.env, FAST_REQ: JSON.stringify(req) } });
+    fs.writeFileSync(path.join(__dirname, "job-running.json"), JSON.stringify({ name, id: req.id, pid: kid.pid, at: Date.now() }));
+    kid.on("exit", code => log(`${label} finished (${code})`)); kid.unref();
     return;
   }
 }
-process.on("exit", () => { try { if (fastKid) fastKid.kill("SIGTERM"); } catch (e) {} });
+
 
 // ---------- main loop ----------
 if (!WS) { console.log("No WebSocket available: run  cg update  to install it. Live watcher waiting."); setInterval(() => { try { if (fs.statSync(SELF).mtimeMs !== selfM) process.exit(0); } catch (e) {} }, 15e3); }

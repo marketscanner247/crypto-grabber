@@ -16,3 +16,5 @@ bot/whalebt-last.json
 bot/algobt-last.json
 bot/algobt-result.json
 bot/pump-chat.json
+bot/job-running.json
+bot/job.log
