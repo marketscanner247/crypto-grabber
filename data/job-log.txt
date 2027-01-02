@@ -1,121 +1,121 @@
-2027-01-02T08:44:21.823Z cgbtjob 2027-01-02-d finished
+2027-01-02T08:59:21.851Z combojob 2027-01-02-b finished
 
-· all 5 checks: 15 closed · win 33% · avg -0.56R · total -8.4R
+      n=184 win 61% avg +0.43R · tuned +0.41 (133) · unseen +0.47 (51) · worst drop -24.9R
+  · EMA 9/21 crossed with the trade  +  volatility low (ATR under 0.8× its average)
+      n=176 win 63% avg +0.42R · tuned +0.42 (108) · unseen +0.42 (68) · worst drop -16.6R
+  · Target 1 1.5–2.5R  +  type: Swing short  +  alt shorts, coin lagging BTC
+      n=183 win 56% avg +0.46R · tuned +0.48 (149) · unseen +0.39 (34) · worst drop -15.5R
+  · flag: no  +  displacement 50% bias with the trade
+      n=347 win 59% avg +0.31R · tuned +0.29 (218) · unseen +0.35 (129) · worst drop -29.1R
+  · displacement 50% bias with the trade  +  hidden divergence  +  alt shorts, coin lagging BTC
+      n=217 win 56% avg +0.42R · tuned +0.45 (157) · unseen +0.34 (60) · worst drop -25.0R
+  · filled by the limit  +  filled on Tue
+      n=155 win 70% avg +0.44R · tuned +0.40 (97) · unseen +0.52 (58) · worst drop -8.0R
+  · with the trade: holding beyond the midpoint (continuation)  +  hidden divergence  +  alt shorts, coin lagging BTC
+      n=173 win 56% avg +0.39R · tuned +0.40 (129) · unseen +0.38 (44) · worst drop -19.1R
+  · flag: no  +  with the trade: holding beyond the midpoint (continuation)
+      n=215 win 57% avg +0.36R · tuned +0.34 (142) · unseen +0.41 (73) · worst drop -18.8R
+  Score model (weights from the tuned part, top 20% by score): n=366 win 53% avg +0.38R · tuned +0.70 · unseen -0.03 · worst drop -37.2R
+    biggest weights: alt shorts, rotation off +0.35 · hidden divergence +0.26 · shorts, first half -0.26 · alt shorts, coin lagging BTC +0.26 · regular divergence -0.26 · filled by the limit +0.24
 
-E7 liquidity grab: wait for a sweep past the pivot that closes back inside, instead of the block (+12.2R vs E0)
-All alerted: 79 closed · win 35% · avg -0.25R · total -19.7R · worst drop −30.4R
-· first 2 months -4.1R (31) · last 2 months -15.6R (48)
-· with the trend: 63 closed · win 35% · avg -0.30R · total -18.6R
-· all 5 checks: 9 closed · win 22% · avg -0.73R · total -6.5R
+━━ 4H ONLY · 595 trades · baseline win 54%, avg +0.10R (tuned +0.18, unseen -0.02) · luck line 0.259
+513 rules profitable in both parts, 1 above the luck line. Best:
+  ★ 3-day flow against the trade  +  coins ranked 31+
+      n=127 win 68% avg +0.76R · tuned +0.87 (81) · unseen +0.58 (46) · worst drop -17.3R
+  · volatility normal  +  1/3/5-day flow all against the trade
+      n=101 win 64% avg +0.66R · tuned +0.69 (63) · unseen +0.61 (38) · worst drop -8.6R
+  · volatility normal  +  3-day flow against the trade
+      n=153 win 60% avg +0.46R · tuned +0.48 (100) · unseen +0.41 (53) · worst drop -9.3R
+  · Target 1 1.5–2.5R  +  alt shorts, rotation off
+      n=129 win 57% avg +0.45R · tuned +0.46 (82) · unseen +0.43 (47) · worst drop -11.5R
+  · alt shorts, rotation off  +  coins ranked 31+
+      n=138 win 62% avg +0.42R · tuned +0.41 (83) · unseen +0.44 (55) · worst drop -15.6R
+  · 4h EMA 50/200 with the trade  +  shorts, coin in the bottom third by 3-week return
+      n=151 win 64% avg +0.43R · tuned +0.39 (89) · unseen +0.49 (62) · worst drop -11.0R
+  · 5-day flow with the trade  +  shorts, coin in the bottom third by 3-week return
+      n=107 win 63% avg +0.47R · tuned +0.46 (67) · unseen +0.48 (40) · worst drop -8.9R
+  · shorts  +  coins ranked 31+
+      n=151 win 62% avg +0.40R · tuned +0.37 (94) · unseen +0.46 (57) · worst drop -17.1R
+  Score model (weights from the tuned part, top 20% by score): n=127 win 61% avg +0.76R · tuned +1.26 · unseen +0.04 · worst drop -12.7R
+    biggest weights: stop under 1.5 ATR +0.40 · coins ranked 31+ +0.39 · type: Swing long forming +0.35 · daily golden/death cross against the trade -0.32 · entry from the block top +0.30 · Target 1 under 1.5R -0.29
 
-E8 order block, and if it never fills: the liquidity grab entry (+0.0R vs E0)
-All alerted: 123 closed · win 41% · avg -0.26R · total -32.0R · worst drop −47.4R
-· first 2 months -5.4R (55) · last 2 months -26.6R (68)
-· with the trend: 93 closed · win 42% · avg -0.25R · total -23.5R
-· all 5 checks: 33 closed · win 42% · avg -0.39R · total -12.8R
+━━ 4H LONGS · 240 trades · baseline win 50%, avg -0.00R (tuned +0.10, unseen -0.18) · luck line 0.153
+29 rules profitable in both parts, 0 above the luck line. Best:
+  · score under 65  +  volatility normal
+      n=101 win 58% avg +0.42R · tuned +0.48 (68) · unseen +0.30 (33) · worst drop -10.8R
+  · 1/3/5-day flow all against the trade
+      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
+  · 1-day flow against the trade  +  1/3/5-day flow all against the trade
+      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
+  · 3-day flow against the trade  +  1/3/5-day flow all against the trade
+      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
+  · 5-day flow against the trade  +  1/3/5-day flow all against the trade
+      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
+  · 1/3/5-day flow all against the trade  +  3-day flow against the trade  +  5-day flow against the trade
+      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
+  · 1-day flow against the trade  +  3-day flow against the trade
+      n=120 win 55% avg +0.29R · tuned +0.32 (83) · unseen +0.23 (37) · worst drop -10.9R
+  · 3-day flow against the trade  +  alt longs, BTC trending
+      n=114 win 54% avg +0.34R · tuned +0.41 (73) · unseen +0.22 (41) · worst drop -12.0R
+  Score model (weights from the tuned part, top 20% by score): n=41 win 73% avg +1.10R · tuned +1.61 · unseen -0.27 · worst drop -8.5R
+    biggest weights: coins ranked 31+ +0.51 · regular divergence without all checks +0.51 · regular divergence +0.50 · type: Swing long forming +0.48 · Target 1 clear of daily/weekly levels +0.47 · alt longs, coin lagging BTC +0.47
 
-Inside E0: which setups made the money
-· regular divergence with all 5 checks: 13 closed · win 54% · avg -0.06R · total -0.8R
-· regular divergence without all checks: 5 closed · win 60% · avg -0.11R · total -0.5R
-· type: Swing short: 49 closed · win 37% · avg -0.44R · total -21.6R
-· type: Swing long: 44 closed · win 48% · avg -0.04R · total -1.9R
-· type: Counter-trend short: 8 closed · win 63% · avg +0.14R · total +1.1R
-· type: Scalp short: 4 closed · win 25% · avg -0.77R · total -3.1R
-· type: Scalp short only: 9 closed · win 44% · avg +0.17R · total +1.5R
-· type: Scalp long: 1 closed · win 0% · avg -1.57R · total -1.6R
-· type: Scalp long only: 8 closed · win 25% · avg -0.80R · total -6.4R
-· score 80+: 24 closed · win 38% · avg -0.47R · total -11.2R
-· score 65–79: 36 closed · win 44% · avg -0.13R · total -4.8R
-· score under 65: 63 closed · win 41% · avg -0.25R · total -16.0R
-· Target 1 under 1.5R: 30 closed · win 63% · avg +0.15R · total +4.5R
-· Target 1 1.5–2.5R: 68 closed · win 40% · avg -0.25R · total -17.0R
-· Target 1 2.5R+: 25 closed · win 20% · avg -0.78R · total -19.6R
-· stop under 1.5 ATR: 105 closed · win 39% · avg -0.29R · total -30.4R
-· stop 1.5–2.5 ATR: 18 closed · win 56% · avg -0.09R · total -1.6R
-· flag: yes: 17 closed · win 29% · avg -0.71R · total -12.1R
-· flag: no: 106 closed · win 43% · avg -0.19R · total -19.9R
-· PO3 aligned: yes: 71 closed · win 30% · avg -0.77R · total -54.6R
-· PO3 aligned: no: 52 closed · win 58% · avg +0.43R · total +22.6R
-· longs: 53 closed · win 43% · avg -0.19R · total -9.9R
-· shorts: 70 closed · win 40% · avg -0.32R · total -22.1R
-· longs, first half: 40 closed · win 53% · avg +0.10R · total +4.0R
-· longs, second half: 13 closed · win 15% · avg -1.07R · total -13.9R
-· shorts, first half: 15 closed · win 40% · avg -0.63R · total -9.4R
-· shorts, second half: 55 closed · win 40% · avg -0.23R · total -12.7R
-· alt longs, BTC above 4h EMA 50: 37 closed · win 46% · avg +0.02R · total +0.8R
-· alt longs, BTC below 4h EMA 50: 14 closed · win 36% · avg -0.61R · total -8.5R
-· alt longs, coin beating BTC: 41 closed · win 51% · avg +0.08R · total +3.4R
-· alt longs, coin lagging BTC: 10 closed · win 10% · avg -1.11R · total -11.1R
-· alt shorts, BTC above 4h EMA 50: 12 closed · win 33% · avg -0.82R · total -9.9R
-· alt shorts, BTC below 4h EMA 50: 56 closed · win 41% · avg -0.24R · total -13.2R
-· alt shorts, coin lagging BTC: 51 closed · win 39% · avg -0.35R · total -17.6R
-· alt shorts, coin beating BTC: 17 closed · win 41% · avg -0.32R · total -5.4R
-· alt longs, ROTATION ON (BTC ranging + alts outpacing): 14 closed · win 64% · avg +0.75R · total +10.5R
-· alt longs, BTC ranging, no rotation: 9 closed · win 22% · avg -0.99R · total -8.9R
-· alt longs, BTC trending: 28 closed · win 39% · avg -0.33R · total -9.3R
-· alt shorts, ROTATION ON: 4 closed · win 75% · avg +0.40R · total +1.6R
-· alt shorts, rotation off: 65 closed · win 38% · avg -0.34R · total -22.1R
-· regular divergence: 18 closed · win 56% · avg -0.07R · total -1.3R
-· hidden divergence: 105 closed · win 39% · avg -0.29R · total -30.7R
-· filled at the signal close: 19 closed · win 37% · avg -0.35R · total -6.7R
-· filled by the limit: 104 closed · win 42% · avg -0.24R · total -25.3R
-· entry from a fair value gap: 17 closed · win 53% · avg -0.10R · total -1.8R
-· entry from the block top: 106 closed · win 40% · avg -0.29R · total -30.2R
-· EMA 9/21 crossed with the trade: 63 closed · win 35% · avg -0.48R · total -30.1R
-· EMA 9/21 crossed against the trade: 60 closed · win 48% · avg -0.03R · total -1.9R
-· 4h EMA 50/200 with the trade: 100 closed · win 45% · avg -0.09R · total -9.4R
-· 4h EMA 50/200 against the trade: 18 closed · win 28% · avg -1.06R · total -19.1R
-· daily golden/death cross with the trade: 81 closed · win 40% · avg -0.27R · total -21.7R
-· daily golden/death cross against the trade: 33 closed · win 52% · avg -0.07R · total -2.4R
-· all three crossovers with the trade: 37 closed · win 35% · avg -0.41R · total -15.0R
-· 1-day flow with the trade: 53 closed · win 45% · avg -0.30R · total -16.1R
-· 1-day flow against the trade: 61 closed · win 41% · avg -0.13R · total -7.9R
-· 3-day flow with the trade: 66 closed · win 48% · avg +0.03R · total +1.7R
-· 3-day flow against the trade: 48 closed · win 35% · avg -0.54R · total -25.8R
-· 5-day flow with the trade: 71 closed · win 49% · avg -0.00R · total -0.0R
-· 5-day flow against the trade: 43 closed · win 33% · avg -0.56R · total -24.1R
-· 1/3/5-day flow all with the trade: 40 closed · win 48% · avg -0.24R · total -9.6R
-· 1/3/5-day flow all against the trade: 31 closed · win 32% · avg -0.51R · total -15.7R
-· displacement 50% bias with the trade: 37 closed · win 46% · avg -0.12R · total -4.4R
-· displacement 50% bias against the trade: 41 closed · win 41% · avg -0.20R · total -8.3R
-· no displacement in the last 50 candles: 45 closed · win 38% · avg -0.43R · total -19.4R
-· with the trade: holding beyond the midpoint (continuation): 32 closed · win 44% · avg -0.32R · total -10.3R
-· with the trade: broke back through the midpoint (reversal): 5 closed · win 60% · avg +1.19R · total +6.0R
-· volatility low (ATR under 0.8× its average): 28 closed · win 39% · avg -0.26R · total -7.2R
-· volatility normal: 76 closed · win 45% · avg -0.19R · total -14.1R
-· volatility high (ATR over 1.2× its average): 19 closed · win 32% · avg -0.56R · total -10.7R
-· day's range used under 50% of ADR: 53 closed · win 40% · avg -0.33R · total -17.7R
-· day's range used 50–100% of ADR: 48 closed · win 44% · avg -0.11R · total -5.5R
-· day's range already over 100% of ADR: 22 closed · win 41% · avg -0.40R · total -8.8R
-· Target 1 needs under half a day's range: 101 closed · win 44% · avg -0.24R · total -24.6R
-· Target 1 needs 0.5–1 day's range: 17 closed · win 29% · avg -0.51R · total -8.7R
-· Target 1 needs over 1 day's range: 5 closed · win 40% · avg +0.26R · total +1.3R
-· Target 1 clear of daily/weekly levels: 101 closed · win 42% · avg -0.34R · total -33.8R
-· a daily/weekly level before Target 1: 22 closed · win 41% · avg +0.08R · total +1.9R
-· CVD confirms: 123 closed · win 41% · avg -0.26R · total -32.0R
-· filled 00–08 UTC (Asia): 49 closed · win 51% · avg +0.04R · total +2.1R
-· filled 08–13 UTC (Europe): 35 closed · win 51% · avg +0.21R · total +7.3R
-· filled 13–21 UTC (US): 26 closed · win 23% · avg -1.04R · total -27.0R
-· filled 21–24 UTC (late US): 13 closed · win 15% · avg -1.10R · total -14.3R
-· filled on Sun: 22 closed · win 36% · avg -0.15R · total -3.2R
-· filled on Mon: 18 closed · win 44% · avg -0.48R · total -8.7R
-· filled on Tue: 22 closed · win 68% · avg +0.71R · total +15.6R
-· filled on Wed: 21 closed · win 29% · avg -0.80R · total -16.7R
-· filled on Thu: 12 closed · win 33% · avg -0.47R · total -5.6R
-· filled on Fri: 15 closed · win 33% · avg -0.82R · total -12.3R
-· filled on Sat: 13 closed · win 38% · avg -0.08R · total -1.0R
-· longs, coin in the top third by 3-week return: 29 closed · win 45% · avg -0.20R · total -5.8R
-· longs, middle third: 22 closed · win 45% · avg -0.06R · total -1.4R
-· shorts, coin in the bottom third by 3-week return: 35 closed · win 43% · avg -0.19R · total -6.8R
-· shorts, middle third: 28 closed · win 39% · avg -0.36R · total -10.1R
-· alt longs, ETH beating BTC (3 weeks): 36 closed · win 50% · avg +0.14R · total +5.1R
-· alt longs, ETH lagging BTC: 15 closed · win 27% · avg -0.85R · total -12.8R
-· alt shorts, ETH beating BTC (3 weeks): 35 closed · win 40% · avg -0.39R · total -13.6R
-· alt shorts, ETH lagging BTC: 34 closed · win 41% · avg -0.20R · total -6.9R
-· coins ranked 1–15 by volume: 56 closed · win 32% · avg -0.72R · total -40.2R
-· coins ranked 16–30: 67 closed · win 49% · avg +0.12R · total +8.2R
-· in discount (longs) / premium (shorts): 115 closed · win 40% · avg -0.33R · total -38.3R
-· in premium (longs) / discount (shorts): 8 closed · win 63% · avg +0.79R · total +6.3R
+━━ 4H SHORTS · 355 trades · baseline win 57%, avg +0.18R (tuned +0.24, unseen +0.07) · luck line 0.268
+327 rules profitable in both parts, 0 above the luck line. Best:
+  · flag: no  +  coins ranked 31+
+      n=117 win 66% avg +0.52R · tuned +0.48 (71) · unseen +0.58 (46) · worst drop -15.1R
+  · Target 1 1.5–2.5R  +  entry from the block top
+      n=109 win 57% avg +0.52R · tuned +0.54 (69) · unseen +0.47 (40) · worst drop -11.5R
+  · 4h EMA 50/200 with the trade  +  shorts, coin in the bottom third by 3-week return
+      n=151 win 64% avg +0.43R · tuned +0.39 (89) · unseen +0.49 (62) · worst drop -11.0R
+  · 5-day flow with the trade  +  shorts, coin in the bottom third by 3-week return
+      n=107 win 63% avg +0.47R · tuned +0.46 (67) · unseen +0.48 (40) · worst drop -8.9R
+  · entry from the block top  +  coins ranked 31+
+      n=118 win 63% avg +0.49R · tuned +0.42 (73) · unseen +0.59 (45) · worst drop -12.9R
+  · flag: no  +  entry from the block top
+      n=209 win 61% avg +0.35R · tuned +0.38 (128) · unseen +0.32 (81) · worst drop -22.2R
+  · coins ranked 31+
+      n=151 win 62% avg +0.40R · tuned +0.37 (94) · unseen +0.46 (57) · worst drop -17.1R
+  · shorts, coin in the bottom third by 3-week return
+      n=159 win 62% avg +0.38R · tuned +0.36 (93) · unseen +0.40 (66) · worst drop -12.5R
+  Score model (weights from the tuned part, top 20% by score): n=84 win 58% avg +0.71R · tuned +1.18 · unseen +0.17 · worst drop -10.0R
+    biggest weights: Target 1 under 1.5R -0.42 · stop under 1.5 ATR +0.37 · Target 1 clear of daily/weekly levels -0.27 · displacement 50% bias against the trade +0.27 · Target 1 needs under half a day's range -0.26 · volatility low (ATR under 0.8× its average) -0.25
 
-Win = closed in profit. Above +0R total means the rules made money over the period.
-published data/cgbt-report.txt: 200
+━━ BEST OPTIONS, with risk controls (simulated in time order) ━━
+▶ 4h only: 3-day flow against the trade  +  coins ranked 31+
+   as is:                         n=127 win 68% total +97.13R avg +0.76R worst drop -17.3R
+   + max 2 open per direction:    n=107 win 67% total +78.20R avg +0.73R worst drop -14.2R
+   + daily stop at −3R:           n=107 win 67% total +78.20R avg +0.73R worst drop -14.2R
+   + half size after a bad run:   n=107 total +78.20R worst drop -14.2R
+   sizing: win 68%, average win 1.29× the average loss → Kelly 43%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 14% of the account
+
+▶ 1h longs: score model
+   as is:                         n=224 win 59% total +106.84R avg +0.48R worst drop -15.8R
+   + max 2 open per direction:    n=179 win 56% total +67.06R avg +0.37R worst drop -17.3R
+   + daily stop at −3R:           n=179 win 56% total +67.06R avg +0.37R worst drop -17.3R
+   + half size after a bad run:   n=179 total +67.06R worst drop -17.3R
+   sizing: win 59%, average win 1.24× the average loss → Kelly 27%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 17% of the account
+
+▶ 4h shorts: score model
+   as is:                         n=84 win 58% total +59.99R avg +0.71R worst drop -10.0R
+   + max 2 open per direction:    n=52 win 60% total +44.01R avg +0.85R worst drop -7.2R
+   + daily stop at −3R:           n=52 win 60% total +44.01R avg +0.85R worst drop -7.2R
+   + half size after a bad run:   n=52 total +44.01R worst drop -7.2R
+   sizing: win 58%, average win 1.59× the average loss → Kelly 32%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 7% of the account
+
+▶ shorts: score model
+   as is:                         n=444 win 53% total +184.49R avg +0.42R worst drop -41.1R
+   + max 2 open per direction:    n=231 win 58% total +123.98R avg +0.54R worst drop -10.8R
+   + daily stop at −3R:           n=230 win 58% total +123.45R avg +0.54R worst drop -10.8R
+   + half size after a bad run:   n=230 total +123.45R worst drop -10.8R
+   sizing: win 53%, average win 1.43× the average loss → Kelly 20%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 11% of the account
+
+▶ all trades: score model
+   as is:                         n=677 win 54% total +214.77R avg +0.32R worst drop -52.1R
+   + max 2 open per direction:    n=315 win 57% total +142.99R avg +0.45R worst drop -16.3R
+   + daily stop at −3R:           n=313 win 58% total +148.51R avg +0.47R worst drop -16.3R
+   + half size after a bad run:   n=313 total +148.51R worst drop -16.3R
+   sizing: win 54%, average win 1.27× the average loss → Kelly 17%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 16% of the account
+
+published data/combo-report.txt: 201
+published data/combo-best.json: 201
