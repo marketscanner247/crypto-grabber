@@ -64,7 +64,13 @@ function adx(d, n) {
   return o;
 }
 
-const STRATS = ["RSI2", "BBFADE", "EMAPB", "RANGE", "BRKOUT"], STOPS = [1.5, 2.5, 4], EXITS = ["own", "0.5R", "1R"], MAXB = 24;
+// FIBxx: in a trend, after an impulse of 4+ ATR within the last 60 candles, the FIRST pullback to that retracement level
+// that closes back on the trend side → enter. CTLxx: the same rule at non-Fibonacci levels, as a control: if Fibonacci
+// levels are special they should beat these.
+const FIBS = { FIB38: 0.382, FIB50: 0.5, FIB62: 0.618, FIB79: 0.786, CTL45: 0.45, CTL56: 0.56, CTL70: 0.70 };
+const STRATS = ["RSI2", "BBFADE", "EMAPB", "RANGE", "BRKOUT", ...Object.keys(FIBS)], STOPS = [1.5, 2.5, 4], MAXB = 24;
+const EXITS_OF = s => FIBS[s] ? ["swing", "0.5R", "1R"] : s === "BRKOUT" ? ["own", "0.5R", "1R", "half1R"] : ["own", "0.5R", "1R"];
+const EXITS = ["own", "swing", "0.5R", "1R", "half1R"];
 function run(d) {
   const N = d.c.length, c = d.c, e5 = ema(c, 5), e20 = ema(c, 20), e50 = ema(c, 50), e200 = ema(c, 200), r2 = rsi(c, 2), A = atr(d, 14), X = adx(d, 14);
   const bm = sma(c, 20), bs = stdev(c, 20, bm), T = [], busy = {};
@@ -80,17 +86,35 @@ function run(d) {
     for (let k = i - 55; k < i; k++) { hh55 = Math.max(hh55, d.h[k]); ll55 = Math.min(ll55, d.l[k]); }
     if (X[i] < 20 && d.l[i] < ll && c[i] > ll) sig.push(["RANGE", 1]); if (X[i] < 20 && d.h[i] > hh && c[i] < hh) sig.push(["RANGE", -1]);
     if (tr === 1 && c[i] > hh55) sig.push(["BRKOUT", 1]); if (tr === -1 && c[i] < ll55) sig.push(["BRKOUT", -1]);
+    // the last impulse: highest high and lowest low of the previous 60 candles, in trend order
+    let H = -Infinity, ih = -1, Lo = Infinity, il = -1;
+    for (let k = i - 60; k < i; k++) { if (d.h[k] > H) { H = d.h[k]; ih = k; } if (d.l[k] < Lo) { Lo = d.l[k]; il = k; } }
+    const swing = {};
+    if (H - Lo >= 4 * A[i]) {
+      if (tr === 1 && il < ih && i - ih <= 30) { let mn = Infinity; for (let k = ih + 1; k < i; k++) mn = Math.min(mn, d.l[k]);
+        for (const [name, r] of Object.entries(FIBS)) { const lev = H - r * (H - Lo); if (mn > lev && d.l[i] <= lev && c[i] > lev && d.l[i] > Lo) { sig.push([name, 1]); swing[name] = H; } } }
+      if (tr === -1 && ih < il && i - il <= 30) { let mx = -Infinity; for (let k = il + 1; k < i; k++) mx = Math.max(mx, d.h[k]);
+        for (const [name, r] of Object.entries(FIBS)) { const lev = Lo + r * (H - Lo); if (mx < lev && d.h[i] >= lev && c[i] < lev && d.h[i] < H) { sig.push([name, -1]); swing[name] = Lo; } } }
+    }
     if (!sig.length || !(A[i] > 0)) continue;
     const mid = (hh + ll) / 2;
-    for (const [s, dir] of sig) for (const k of STOPS) for (const ex of EXITS) {
+    for (const [s, dir] of sig) for (const k of STOPS) for (const ex of EXITS_OF(s)) {
       const key = `${s}|${k}|${ex}|${dir}`; if (busy[key] > i) continue;
       const entry = d.o[i + 1], risk = k * A[i], stop = entry - dir * risk, rp = risk / entry;
       if (rp < 0.002 || rp > 0.15) continue;
-      const tgt = ex === "0.5R" ? entry + dir * 0.5 * risk : ex === "1R" ? entry + dir * risk : null;
-      let R = null, j = i + 1;
+      const tgt = ex === "0.5R" ? entry + dir * 0.5 * risk : ex === "1R" || ex === "half1R" ? entry + dir * risk : ex === "swing" ? swing[s] : null;
+      if (ex === "swing" && !((tgt - entry) * dir > 0.2 * risk)) continue;   // the old high/low is too close to be a target
+      let R = null, j = i + 1, half = false;
       for (; j < N && j <= i + MAXB; j++) {
+        if (half) {   // half banked at 1R, stop at entry, the rest trails until a close beyond EMA 20
+          if (dir === 1 ? d.l[j] <= entry : d.h[j] >= entry) { R = 0.5; break; }
+          if (dir === 1 ? c[j] < e20[j] : c[j] > e20[j]) { R = 0.5 + 0.5 * (c[j] - entry) * dir / risk; break; }
+          continue;
+        }
         const hitS = dir === 1 ? d.l[j] <= stop : d.h[j] >= stop;
         if (hitS) { R = -1; break; }
+        if (ex === "half1R") { if (dir === 1 ? d.h[j] >= tgt : d.l[j] <= tgt) half = true; continue; }
+        if (ex === "swing") { if (dir === 1 ? d.h[j] >= tgt : d.l[j] <= tgt) { R = (tgt - entry) * dir / risk; break; } continue; }
         if (tgt != null) { if (dir === 1 ? d.h[j] >= tgt : d.l[j] <= tgt) { R = ex === "0.5R" ? 0.5 : 1; break; } }
         else {   // the strategy's own exit, at the close
           const out = s === "RSI2" ? (dir === 1 ? c[j] > e5[j] : c[j] < e5[j]) : s === "BBFADE" ? (dir === 1 ? c[j] >= bm[j] : c[j] <= bm[j])
@@ -99,7 +123,7 @@ function run(d) {
           if (out) { R = s === "EMAPB" && (dir === 1 ? d.h[j] >= entry + 2 * risk : d.l[j] <= entry - 2 * risk) ? 2 : (c[j] - entry) * dir / risk; break; }
         }
       }
-      if (R == null) { j = Math.min(N - 1, i + MAXB); R = (c[j] - entry) * dir / risk; }
+      if (R == null) { j = Math.min(N - 1, i + MAXB); R = half ? 0.5 + 0.5 * (c[j] - entry) * dir / risk : (c[j] - entry) * dir / risk; }
       busy[key] = j;
       T.push({ s, k, ex, dir, t: d.t[i + 1], R: R - COST / rp });
     }
@@ -134,7 +158,7 @@ const f = v => (v >= 0 ? "+" : "") + v.toFixed(2);
       rows.push({ tf, s, k, ex, dir: dir === 1 ? "long" : dir === -1 ? "short" : "both", all, is, oos, perDay: all.n / ((b - a) / 864e5) });
     }
   }
-  const line = r => `${r.tf} ${r.s.padEnd(6)} ${r.dir.padEnd(5)} stop ${String(r.k).padEnd(3)}ATR exit ${r.ex.padEnd(4)} n=${String(r.all.n).padStart(5)} win ${(r.all.win * 100).toFixed(0)}% avg ${f(r.all.avg)}R PF ${r.all.pf.toFixed(2)} DD ${r.all.dd.toFixed(0)}R | tuned part: win ${(r.is.win * 100).toFixed(0)}% ${f(r.is.avg)}R | unseen part: win ${(r.oos.win * 100).toFixed(0)}% ${f(r.oos.avg)}R | ${r.perDay.toFixed(1)}/day`;
+  const line = r => `${r.tf} ${r.s.padEnd(6)} ${r.dir.padEnd(5)} stop ${String(r.k).padEnd(3)}ATR exit ${r.ex.padEnd(6)} n=${String(r.all.n).padStart(5)} win ${(r.all.win * 100).toFixed(0)}% avg ${f(r.all.avg)}R PF ${r.all.pf.toFixed(2)} DD ${r.all.dd.toFixed(0)}R | tuned part: win ${(r.is.win * 100).toFixed(0)}% ${f(r.is.avg)}R | unseen part: win ${(r.oos.win * 100).toFixed(0)}% ${f(r.oos.avg)}R | ${r.perDay.toFixed(1)}/day`;
   const goal = rows.filter(r => r.all.n >= 100 && r.oos.n >= 30 && r.is.win >= 0.65 && r.oos.win >= 0.65 && r.is.avg > 0 && r.oos.avg > 0).sort((a, b) => b.oos.avg - a.oos.avg);
   const L = [`ALGORITHM SEARCH · ${new Date(NOW).toISOString().slice(0, 16)}Z · ${coins.length} coins · 1h ${D1H}d, 4h ${D4H}d · data ${SRC}`,
     `All R after 0.14% costs per round trip. "tuned part" = first 2/3 of the period, "unseen part" = last 1/3.`, "",
@@ -146,6 +170,15 @@ const f = v => (v >= 0 ? "+" : "") + v.toFixed(2);
   for (const r of rows.filter(r => r.oos.n >= 20).sort((a, b) => b.oos.avg - a.oos.avg).slice(0, 15)) L.push(line(r));
   L.push("", "Each strategy's best version (by unseen-part average R):");
   for (const tf of ["1h", "4h"]) for (const s of STRATS) { const b = rows.filter(r => r.tf === tf && r.s === s).sort((a, b2) => b2.oos.avg - a.oos.avg)[0]; if (b) L.push(line(b)); }
+  L.push("", "FIBONACCI vs LOOK-ALIKE LEVELS (same rules; 38/50/62/79 are Fibonacci, 45/56/70 are controls):");
+  for (const tf of ["1h", "4h"]) for (const ex of ["swing", "1R"]) {
+    L.push(`  ${tf}, exit ${ex === "swing" ? "at the old high/low" : "1R"}, stop 2.5 ATR, both directions:`);
+    for (const s of ["FIB38", "CTL45", "FIB50", "CTL56", "FIB62", "CTL70", "FIB79"]) { const r = rows.find(x => x.tf === tf && x.s === s && x.k === 2.5 && x.ex === ex && x.dir === "both"); L.push("    " + (r ? line(r) : `${s}: fewer than 60 trades`)); }
+  }
+  const avgOf = (pre, tf) => { const q = rows.filter(x => x.tf === tf && x.s.startsWith(pre) && x.dir === "both"); const n = q.reduce((a, x) => a + x.all.n, 0); return n ? { n, avg: q.reduce((a, x) => a + x.all.avg * x.all.n, 0) / n, win: q.reduce((a, x) => a + x.all.win * x.all.n, 0) / n } : null; };
+  for (const tf of ["1h", "4h"]) { const F = avgOf("FIB", tf), C = avgOf("CTL", tf); if (F && C) L.push(`  ${tf} overall: Fibonacci levels win ${(F.win * 100).toFixed(0)}%, ${f(F.avg)}R/trade · look-alike levels win ${(C.win * 100).toFixed(0)}%, ${f(C.avg)}R/trade`); }
+  L.push("", "BREAKOUT HYBRID (half at 1R, stop to entry, rest trails on EMA 20):");
+  for (const tf of ["1h", "4h"]) for (const dir of ["long", "short", "both"]) for (const k of STOPS) { const r = rows.find(x => x.tf === tf && x.s === "BRKOUT" && x.ex === "half1R" && x.k === k && x.dir === dir); if (r) L.push("  " + line(r)); }
   L.push("", `Took ${Math.round((Date.now() - t0) / 60000)} min.`);
   const report = L.join("\n"); console.log(report);
   fs.writeFileSync(path.join(__dirname, "algobt-result.json"), JSON.stringify({ t: NOW, coins, rows }));
