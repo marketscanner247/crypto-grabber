@@ -1,121 +1,121 @@
-2027-01-02T08:59:21.851Z combojob 2027-01-02-b finished
+2027-01-02T10:30:21.929Z whalebt 2027-01-02-c finished
 
-      n=184 win 61% avg +0.43R · tuned +0.41 (133) · unseen +0.47 (51) · worst drop -24.9R
-  · EMA 9/21 crossed with the trade  +  volatility low (ATR under 0.8× its average)
-      n=176 win 63% avg +0.42R · tuned +0.42 (108) · unseen +0.42 (68) · worst drop -16.6R
-  · Target 1 1.5–2.5R  +  type: Swing short  +  alt shorts, coin lagging BTC
-      n=183 win 56% avg +0.46R · tuned +0.48 (149) · unseen +0.39 (34) · worst drop -15.5R
-  · flag: no  +  displacement 50% bias with the trade
-      n=347 win 59% avg +0.31R · tuned +0.29 (218) · unseen +0.35 (129) · worst drop -29.1R
-  · displacement 50% bias with the trade  +  hidden divergence  +  alt shorts, coin lagging BTC
-      n=217 win 56% avg +0.42R · tuned +0.45 (157) · unseen +0.34 (60) · worst drop -25.0R
-  · filled by the limit  +  filled on Tue
-      n=155 win 70% avg +0.44R · tuned +0.40 (97) · unseen +0.52 (58) · worst drop -8.0R
-  · with the trade: holding beyond the midpoint (continuation)  +  hidden divergence  +  alt shorts, coin lagging BTC
-      n=173 win 56% avg +0.39R · tuned +0.40 (129) · unseen +0.38 (44) · worst drop -19.1R
-  · flag: no  +  with the trade: holding beyond the midpoint (continuation)
-      n=215 win 57% avg +0.36R · tuned +0.34 (142) · unseen +0.41 (73) · worst drop -18.8R
-  Score model (weights from the tuned part, top 20% by score): n=366 win 53% avg +0.38R · tuned +0.70 · unseen -0.03 · worst drop -37.2R
-    biggest weights: alt shorts, rotation off +0.35 · hidden divergence +0.26 · shorts, first half -0.26 · alt shorts, coin lagging BTC +0.26 · regular divergence -0.26 · filled by the limit +0.24
+2027-01-02T10:18:16.200Z ONDO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ONDOUSDT&startTime=1798390800000&endTime
+2027-01-02T10:18:26.186Z ICP skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ICPUSDT&startTime=1798395300000&endTime=
+2027-01-02T10:18:36.194Z MON skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=MONUSDT&startTime=1798398000000&endTime=
+2027-01-02T10:18:46.160Z FF skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FFUSDT&startTime=1798414200000&endTime=1
+2027-01-02T10:18:56.141Z ARB skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ARBUSDT&startTime=1798417800000&endTime=
+2027-01-02T10:19:06.122Z ONDO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ONDOUSDT&startTime=1798427700000&endTime
+2027-01-02T10:19:16.115Z SAHARA skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=SAHARAUSDT&startTime=1798430400000&endTi
+2027-01-02T10:19:26.105Z ARB skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ARBUSDT&startTime=1798433100000&endTime=
+2027-01-02T10:19:36.067Z ZIL skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZILUSDT&startTime=1798434000000&endTime=
+2027-01-02T10:19:46.046Z FF skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FFUSDT&startTime=1798435800000&endTime=1
+2027-01-02T10:19:56.015Z ENA skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ENAUSDT&startTime=1798445700000&endTime=
+2027-01-02T10:20:05.979Z STRK skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=STRKUSDT&startTime=1798449300000&endTime
+2027-01-02T10:20:16.860Z ONDO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ONDOUSDT&startTime=1798453800000&endTime
+2027-01-02T10:20:26.823Z MON skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=MONUSDT&startTime=1798455600000&endTime=
+2027-01-02T10:20:36.785Z INJ skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=INJUSDT&startTime=1798455600000&endTime=
+2027-01-02T10:20:46.769Z ETH skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ETHUSDT&startTime=1798460100000&endTime=
+2027-01-02T10:20:56.738Z BCH skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=BCHUSDT&startTime=1798460100000&endTime=
+2027-01-02T10:21:06.728Z FF skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FFUSDT&startTime=1798461900000&endTime=1
+2027-01-02T10:21:17.182Z HBAR skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=HBARUSDT&startTime=1798465500000&endTime
+2027-01-02T10:21:27.173Z ETH skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ETHUSDT&startTime=1798470900000&endTime=
+2027-01-02T10:21:37.140Z TRUMP skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=TRUMPUSDT&startTime=1798474500000&endTim
+2027-01-02T10:21:47.134Z SUI skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=SUIUSDT&startTime=1798475400000&endTime=
+2027-01-02T10:21:57.108Z HYPE skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=HYPEUSDT&startTime=1798484400000&endTime
+2027-01-02T10:22:07.084Z HOLO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=HOLOUSDT&startTime=1798489800000&endTime
+2027-01-02T10:22:17.067Z PUMP skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=PUMPUSDT&startTime=1798501500000&endTime
+2027-01-02T10:22:27.070Z FF skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FFUSDT&startTime=1798506000000&endTime=1
+2027-01-02T10:22:37.035Z HOME skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=HOMEUSDT&startTime=1798512300000&endTime
+2027-01-02T10:22:47.455Z BTC skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=BTCUSDT&startTime=1798517700000&endTime=
+2027-01-02T10:22:57.460Z PUMP skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=PUMPUSDT&startTime=1798519500000&endTime
+2027-01-02T10:23:07.442Z FF skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FFUSDT&startTime=1798534800000&endTime=1
+2027-01-02T10:23:17.430Z FRAX skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FRAXUSDT&startTime=1798538400000&endTime
+2027-01-02T10:23:27.413Z FOGO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FOGOUSDT&startTime=1798542000000&endTime
+2027-01-02T10:23:37.387Z ZRO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZROUSDT&startTime=1798550100000&endTime=
+2027-01-02T10:23:37.388Z 550 / 600
+2027-01-02T10:23:47.373Z NEAR skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=NEARUSDT&startTime=1798552800000&endTime
+2027-01-02T10:23:57.351Z TAO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=TAOUSDT&startTime=1798556400000&endTime=
+2027-01-02T10:24:07.811Z ZRO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZROUSDT&startTime=1798560900000&endTime=
+2027-01-02T10:24:17.778Z NEAR skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=NEARUSDT&startTime=1798567200000&endTime
+2027-01-02T10:24:27.744Z SOL skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=SOLUSDT&startTime=1798572600000&endTime=
+2027-01-02T10:24:37.748Z ZRO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZROUSDT&startTime=1798578000000&endTime=
+2027-01-02T10:24:47.731Z PENGU skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=PENGUUSDT&startTime=1798585200000&endTim
+2027-01-02T10:24:57.709Z LINK skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=LINKUSDT&startTime=1798592400000&endTime
+2027-01-02T10:25:07.710Z XLM skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=XLMUSDT&startTime=1798595100000&endTime=
+2027-01-02T10:25:17.687Z ARB skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ARBUSDT&startTime=1798603200000&endTime=
+2027-01-02T10:25:27.677Z FF skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FFUSDT&startTime=1798617600000&endTime=1
+2027-01-02T10:25:37.644Z ZEC skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZECUSDT&startTime=1798629300000&endTime=
+2027-01-02T10:25:47.643Z XRP skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=XRPUSDT&startTime=1798632900000&endTime=
+2027-01-02T10:25:57.631Z DASH skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=DASHUSDT&startTime=1798636500000&endTime
+2027-01-02T10:26:07.632Z ENA skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ENAUSDT&startTime=1798640100000&endTime=
+2027-01-02T10:26:17.609Z MINA skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=MINAUSDT&startTime=1798642800000&endTime
+2027-01-02T10:26:27.575Z ZEC skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZECUSDT&startTime=1798650000000&endTime=
+2027-01-02T10:26:37.552Z ZAMA skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZAMAUSDT&startTime=1798656300000&endTime
+2027-01-02T10:26:47.530Z LINK skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=LINKUSDT&startTime=1798660800000&endTime
+2027-01-02T10:26:57.533Z ZAMA skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ZAMAUSDT&startTime=1798667100000&endTime
+2027-01-02T10:27:07.503Z FIL skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=FILUSDT&startTime=1798669800000&endTime=
+2027-01-02T10:27:17.510Z WLD skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=WLDUSDT&startTime=1798673400000&endTime=
+2027-01-02T10:27:27.494Z XPL skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=XPLUSDT&startTime=1798689600000&endTime=
+2027-01-02T10:27:37.486Z ONDO skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=ONDOUSDT&startTime=1798700400000&endTime
+2027-01-02T10:27:47.918Z GRAM skipped: 400 https://fapi.binance.com/fapi/v1/aggTrades?symbol=GRAMUSDT&startTime=1798709400000&endTime
+2027-01-02T10:30:02.363Z 600 / 600
+WHALE BACKTEST · 2027-01-02T10:30Z · 21 closed trades (last 30 days), 579 skipped
+Large market orders on Binance in the 60 / 15 minutes before each entry. "with" = big orders leaned the trade's way
+(net ≥20% of large-order volume), "against" = the other way, "none" = balanced or no large orders. R as recorded (before fees).
 
-━━ 4H ONLY · 595 trades · baseline win 54%, avg +0.10R (tuned +0.18, unseen -0.02) · luck line 0.259
-513 rules profitable in both parts, 1 above the luck line. Best:
-  ★ 3-day flow against the trade  +  coins ranked 31+
-      n=127 win 68% avg +0.76R · tuned +0.87 (81) · unseen +0.58 (46) · worst drop -17.3R
-  · volatility normal  +  1/3/5-day flow all against the trade
-      n=101 win 64% avg +0.66R · tuned +0.69 (63) · unseen +0.61 (38) · worst drop -8.6R
-  · volatility normal  +  3-day flow against the trade
-      n=153 win 60% avg +0.46R · tuned +0.48 (100) · unseen +0.41 (53) · worst drop -9.3R
-  · Target 1 1.5–2.5R  +  alt shorts, rotation off
-      n=129 win 57% avg +0.45R · tuned +0.46 (82) · unseen +0.43 (47) · worst drop -11.5R
-  · alt shorts, rotation off  +  coins ranked 31+
-      n=138 win 62% avg +0.42R · tuned +0.41 (83) · unseen +0.44 (55) · worst drop -15.6R
-  · 4h EMA 50/200 with the trade  +  shorts, coin in the bottom third by 3-week return
-      n=151 win 64% avg +0.43R · tuned +0.39 (89) · unseen +0.49 (62) · worst drop -11.0R
-  · 5-day flow with the trade  +  shorts, coin in the bottom third by 3-week return
-      n=107 win 63% avg +0.47R · tuned +0.46 (67) · unseen +0.48 (40) · worst drop -8.9R
-  · shorts  +  coins ranked 31+
-      n=151 win 62% avg +0.40R · tuned +0.37 (94) · unseen +0.46 (57) · worst drop -17.1R
-  Score model (weights from the tuned part, top 20% by score): n=127 win 61% avg +0.76R · tuned +1.26 · unseen +0.04 · worst drop -12.7R
-    biggest weights: stop under 1.5 ATR +0.40 · coins ranked 31+ +0.39 · type: Swing long forming +0.35 · daily golden/death cross against the trade -0.32 · entry from the block top +0.30 · Target 1 under 1.5R -0.29
+ALL TRADES                         n=  21  win 57%  avg +0.22R
 
-━━ 4H LONGS · 240 trades · baseline win 50%, avg -0.00R (tuned +0.10, unseen -0.18) · luck line 0.153
-29 rules profitable in both parts, 0 above the luck line. Best:
-  · score under 65  +  volatility normal
-      n=101 win 58% avg +0.42R · tuned +0.48 (68) · unseen +0.30 (33) · worst drop -10.8R
-  · 1/3/5-day flow all against the trade
-      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
-  · 1-day flow against the trade  +  1/3/5-day flow all against the trade
-      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
-  · 3-day flow against the trade  +  1/3/5-day flow all against the trade
-      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
-  · 5-day flow against the trade  +  1/3/5-day flow all against the trade
-      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
-  · 1/3/5-day flow all against the trade  +  3-day flow against the trade  +  5-day flow against the trade
-      n=115 win 57% avg +0.34R · tuned +0.38 (79) · unseen +0.27 (36) · worst drop -9.8R
-  · 1-day flow against the trade  +  3-day flow against the trade
-      n=120 win 55% avg +0.29R · tuned +0.32 (83) · unseen +0.23 (37) · worst drop -10.9R
-  · 3-day flow against the trade  +  alt longs, BTC trending
-      n=114 win 54% avg +0.34R · tuned +0.41 (73) · unseen +0.22 (41) · worst drop -12.0R
-  Score model (weights from the tuned part, top 20% by score): n=41 win 73% avg +1.10R · tuned +1.61 · unseen -0.27 · worst drop -8.5R
-    biggest weights: coins ranked 31+ +0.51 · regular divergence without all checks +0.51 · regular divergence +0.50 · type: Swing long forming +0.48 · Target 1 clear of daily/weekly levels +0.47 · alt longs, coin lagging BTC +0.47
+Threshold tiered, window 60m:
+  whales WITH the trade              n=   7  win 57%  avg +0.22R
+  whales AGAINST the trade           n=   6  win 50%  avg +0.22R
+  no clear whale lean                n=   8  win 63%  avg +0.23R
+  skip only AGAINST (the rest)       n=  15  win 60%  avg +0.22R
 
-━━ 4H SHORTS · 355 trades · baseline win 57%, avg +0.18R (tuned +0.24, unseen +0.07) · luck line 0.268
-327 rules profitable in both parts, 0 above the luck line. Best:
-  · flag: no  +  coins ranked 31+
-      n=117 win 66% avg +0.52R · tuned +0.48 (71) · unseen +0.58 (46) · worst drop -15.1R
-  · Target 1 1.5–2.5R  +  entry from the block top
-      n=109 win 57% avg +0.52R · tuned +0.54 (69) · unseen +0.47 (40) · worst drop -11.5R
-  · 4h EMA 50/200 with the trade  +  shorts, coin in the bottom third by 3-week return
-      n=151 win 64% avg +0.43R · tuned +0.39 (89) · unseen +0.49 (62) · worst drop -11.0R
-  · 5-day flow with the trade  +  shorts, coin in the bottom third by 3-week return
-      n=107 win 63% avg +0.47R · tuned +0.46 (67) · unseen +0.48 (40) · worst drop -8.9R
-  · entry from the block top  +  coins ranked 31+
-      n=118 win 63% avg +0.49R · tuned +0.42 (73) · unseen +0.59 (45) · worst drop -12.9R
-  · flag: no  +  entry from the block top
-      n=209 win 61% avg +0.35R · tuned +0.38 (128) · unseen +0.32 (81) · worst drop -22.2R
-  · coins ranked 31+
-      n=151 win 62% avg +0.40R · tuned +0.37 (94) · unseen +0.46 (57) · worst drop -17.1R
-  · shorts, coin in the bottom third by 3-week return
-      n=159 win 62% avg +0.38R · tuned +0.36 (93) · unseen +0.40 (66) · worst drop -12.5R
-  Score model (weights from the tuned part, top 20% by score): n=84 win 58% avg +0.71R · tuned +1.18 · unseen +0.17 · worst drop -10.0R
-    biggest weights: Target 1 under 1.5R -0.42 · stop under 1.5 ATR +0.37 · Target 1 clear of daily/weekly levels -0.27 · displacement 50% bias against the trade +0.27 · Target 1 needs under half a day's range -0.26 · volatility low (ATR under 0.8× its average) -0.25
+Threshold tiered, window 15m:
+  whales WITH the trade              n=   3  win 33%  avg -0.93R
+  whales AGAINST the trade           n=   3  win 67%  avg +0.03R
+  no clear whale lean                n=  15  win 60%  avg +0.49R
+  skip only AGAINST (the rest)       n=  18  win 56%  avg +0.26R
 
-━━ BEST OPTIONS, with risk controls (simulated in time order) ━━
-▶ 4h only: 3-day flow against the trade  +  coins ranked 31+
-   as is:                         n=127 win 68% total +97.13R avg +0.76R worst drop -17.3R
-   + max 2 open per direction:    n=107 win 67% total +78.20R avg +0.73R worst drop -14.2R
-   + daily stop at −3R:           n=107 win 67% total +78.20R avg +0.73R worst drop -14.2R
-   + half size after a bad run:   n=107 total +78.20R worst drop -14.2R
-   sizing: win 68%, average win 1.29× the average loss → Kelly 43%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 14% of the account
+Threshold $50K, window 60m:
+  whales WITH the trade              n=   2  win  0%  avg -1.50R
+  whales AGAINST the trade           n=   2  win 50%  avg +0.05R
+  no clear whale lean                n=  17  win 65%  avg +0.45R
+  skip only AGAINST (the rest)       n=  19  win 58%  avg +0.24R
 
-▶ 1h longs: score model
-   as is:                         n=224 win 59% total +106.84R avg +0.48R worst drop -15.8R
-   + max 2 open per direction:    n=179 win 56% total +67.06R avg +0.37R worst drop -17.3R
-   + daily stop at −3R:           n=179 win 56% total +67.06R avg +0.37R worst drop -17.3R
-   + half size after a bad run:   n=179 total +67.06R worst drop -17.3R
-   sizing: win 59%, average win 1.24× the average loss → Kelly 27%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 17% of the account
+Threshold $50K, window 15m:
+  whales WITH the trade              n=   2  win  0%  avg -1.50R
+  whales AGAINST the trade           –
+  no clear whale lean                n=  19  win 63%  avg +0.41R
+  skip only AGAINST (the rest)       n=  21  win 57%  avg +0.22R
 
-▶ 4h shorts: score model
-   as is:                         n=84 win 58% total +59.99R avg +0.71R worst drop -10.0R
-   + max 2 open per direction:    n=52 win 60% total +44.01R avg +0.85R worst drop -7.2R
-   + daily stop at −3R:           n=52 win 60% total +44.01R avg +0.85R worst drop -7.2R
-   + half size after a bad run:   n=52 total +44.01R worst drop -7.2R
-   sizing: win 58%, average win 1.59× the average loss → Kelly 32%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 7% of the account
+Threshold $100K, window 60m:
+  whales WITH the trade              n=   1  win  0%  avg -1.50R
+  whales AGAINST the trade           n=   2  win  0%  avg -1.35R
+  no clear whale lean                n=  18  win 67%  avg +0.49R
+  skip only AGAINST (the rest)       n=  19  win 63%  avg +0.39R
 
-▶ shorts: score model
-   as is:                         n=444 win 53% total +184.49R avg +0.42R worst drop -41.1R
-   + max 2 open per direction:    n=231 win 58% total +123.98R avg +0.54R worst drop -10.8R
-   + daily stop at −3R:           n=230 win 58% total +123.45R avg +0.54R worst drop -10.8R
-   + half size after a bad run:   n=230 total +123.45R worst drop -10.8R
-   sizing: win 53%, average win 1.43× the average loss → Kelly 20%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 11% of the account
+Threshold $100K, window 15m:
+  whales WITH the trade              n=   1  win  0%  avg -1.50R
+  whales AGAINST the trade           n=   1  win  0%  avg -1.50R
+  no clear whale lean                n=  19  win 63%  avg +0.41R
+  skip only AGAINST (the rest)       n=  20  win 60%  avg +0.31R
 
-▶ all trades: score model
-   as is:                         n=677 win 54% total +214.77R avg +0.32R worst drop -52.1R
-   + max 2 open per direction:    n=315 win 57% total +142.99R avg +0.45R worst drop -16.3R
-   + daily stop at −3R:           n=313 win 58% total +148.51R avg +0.47R worst drop -16.3R
-   + half size after a bad run:   n=313 total +148.51R worst drop -16.3R
-   sizing: win 54%, average win 1.27× the average loss → Kelly 17%; use a quarter of it, capped at 1% risk per trade → 1.00% · at that risk the worst drop ≈ 16% of the account
+Threshold $250K, window 60m:
+  whales WITH the trade              –
+  whales AGAINST the trade           –
+  no clear whale lean                n=  21  win 57%  avg +0.22R
+  skip only AGAINST (the rest)       n=  21  win 57%  avg +0.22R
 
-published data/combo-report.txt: 201
-published data/combo-best.json: 201
+Threshold $250K, window 15m:
+  whales WITH the trade              –
+  whales AGAINST the trade           –
+  no clear whale lean                n=  21  win 57%  avg +0.22R
+  skip only AGAINST (the rest)       n=  21  win 57%  avg +0.22R
+
+By channel and direction (tiered, 60m):
+
+No split with 30+ trades on both sides.
+Took 91 min.
+2027-01-02T10:30:03.985Z published data/whalebt-report.txt: 201
