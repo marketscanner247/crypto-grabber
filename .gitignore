@@ -19,3 +19,5 @@ bot/pump-chat.json
 bot/job-running.json
 bot/job.log
 bot/cgbtjob-last.json
+bot/predict-*.json
+bot/predict-last.json

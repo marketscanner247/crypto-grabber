@@ -23,4 +23,9 @@ if [ -f bot/regime.js ] && ! systemctl is-active --quiet crypto-grabber-regime.t
   stamp="${HOME:-/var/lib/cg}/regime.hour"; hr=$(date -u +%Y%m%d%H)
   if [ "$(cat "$stamp" 2>/dev/null)" != "$hr" ]; then echo "$hr" > "$stamp"; timeout 120 node bot/regime.js || echo "regime check failed"; fi
 fi
+# 🔮 the ETH next-day call (and grading yesterday's): first check after each UTC daily close
+if [ -f bot/predict.js ]; then
+  pstamp="${HOME:-/var/lib/cg}/predict.day"; pday=$(date -u +%Y%m%d)
+  if [ "$(cat "$pstamp" 2>/dev/null)" != "$pday" ]; then echo "$pday" > "$pstamp"; timeout 90 node bot/predict.js || echo "prediction failed"; fi
+fi
 exec node bot/alert.js
