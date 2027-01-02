@@ -175,7 +175,7 @@ process.on("exit", () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch
 // It publishes its report back to GitHub, so a run can be started and read without logging in to the server.
 // one job at a time; each job has its own request file, script and "last run" file
 let fastKid = null;
-const JOBS = [["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"]];
+const JOBS = [["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"], ["algobt", "algorithm search"]];
 function checkFastReq() {
   if (fastKid) return;
   for (const [name, label] of JOBS) {

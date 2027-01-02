@@ -13,3 +13,5 @@ bot/fastbt-last.json
 bot/fastbt-result.json
 bot/threads.json
 bot/whalebt-last.json
+bot/algobt-last.json
+bot/algobt-result.json
