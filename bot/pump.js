@@ -7,7 +7,24 @@
 const fs = require("fs"), path = require("path");
 const FLOW = require("./flow");
 const TOKEN = process.env.TELEGRAM_TOKEN || "";
-const CHAT = process.env.TELEGRAM_PUMP_CHAT_ID || process.env.TELEGRAM_DYOR_CHAT_ID || process.env.TELEGRAM_CHAT_ID || "";
+// Where pump alerts go: TELEGRAM_PUMP_CHAT_ID if set, else a channel found automatically (a channel or group with
+// "pump" in its name where this bot was added as an admin, saved in bot/pump-chat.json), else the DYOR chat.
+let CHAT = process.env.TELEGRAM_PUMP_CHAT_ID || "";
+const PUMP_CHAT_FILE = path.join(__dirname, "pump-chat.json");
+if (!CHAT) try { CHAT = String(JSON.parse(fs.readFileSync(PUMP_CHAT_FILE, "utf8")).id || ""); } catch (e) {}
+const FALLBACK = process.env.TELEGRAM_DYOR_CHAT_ID || process.env.TELEGRAM_CHAT_ID || "";
+async function findPumpChat() {
+  if (CHAT || !TOKEN || MOCK) return;
+  try {
+    const j = await (await fetch(`https://api.telegram.org/bot${TOKEN}/getUpdates?allowed_updates=${encodeURIComponent('["my_chat_member","channel_post","message"]')}`, { signal: AbortSignal.timeout(10000) })).json();
+    let hit = null;
+    for (const u of j.result || []) { const c = (u.my_chat_member || u.channel_post || u.message || {}).chat; if (c && c.type !== "private" && /pump/i.test(c.title || "")) hit = c; }
+    if (!hit) return;
+    CHAT = String(hit.id); fs.writeFileSync(PUMP_CHAT_FILE, JSON.stringify({ id: hit.id, title: hit.title, at: Date.now() }));
+    console.log(`pump alerts will go to '${hit.title}'`);
+    await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: hit.id, text: "🚨 Pump watch connected. Small coins spiking or dumping on a volume burst will be posted here (info only, not trade signals)." }) });
+  } catch (e) { console.error("couldn't look for the pump channel:", e.message); }
+}
 const NOW = () => +process.env.MOCK_NOW || Date.now();
 const MOCK = process.env.CG_PUMP_MOCK ? require(path.resolve(process.env.CG_PUMP_MOCK)) : null;
 const STATE = path.join(__dirname, "pump-state.json");
@@ -53,10 +70,11 @@ const links = b => [`<a href="https://www.coinglass.com/currencies/${encodeURICo
   `<a href="https://dexscreener.com/search?q=${encodeURIComponent(b)}">DexScreener</a>`, `<a href="https://x.com/search?q=%24${encodeURIComponent(b)}&f=live">X</a>`].join(" · ");
 
 async function send(html) {
-  if (!TOKEN || !CHAT) { console.log("[dry run]\n" + html.replace(/<[^>]+>/g, "") + "\n"); return true; }
+  const chat = CHAT || FALLBACK;
+  if (!TOKEN || !chat) { console.log("[dry run]\n" + html.replace(/<[^>]+>/g, "") + "\n"); return true; }
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: CHAT, text: html, parse_mode: "HTML", disable_web_page_preview: true }) });
+      const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }) });
       const j = await r.json(); if (j.ok) return true; console.error("Telegram said:", j.description);
       if (r.status !== 429) return false; await new Promise(res => setTimeout(res, ((j.parameters && j.parameters.retry_after) || 3) * 1000));
     } catch (e) { console.error("Telegram send failed:", e.message); await new Promise(res => setTimeout(res, 2000)); }
@@ -65,6 +83,7 @@ async function send(html) {
 }
 
 (async () => {
+  await findPumpChat();
   const now = NOW();
   let st = { snaps: [], sent: {} }; try { st = JSON.parse(fs.readFileSync(STATE, "utf8")); } catch (e) {}
   let all; try { all = await snapBybit(); } catch (e) { console.error("Bybit unavailable:", e.message); all = await snapBinance(); }
