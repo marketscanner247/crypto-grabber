@@ -69,13 +69,14 @@ const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? 
 const links = b => [`<a href="https://www.coinglass.com/currencies/${encodeURIComponent(b)}">Coinglass</a>`,
   `<a href="https://dexscreener.com/search?q=${encodeURIComponent(b)}">DexScreener</a>`, `<a href="https://x.com/search?q=%24${encodeURIComponent(b)}&f=live">X</a>`].join(" · ");
 
-async function send(html) {
+// returns the Telegram message id (true on a dry run), or false; replyTo links the message to an earlier one
+async function send(html, replyTo) {
   const chat = CHAT || FALLBACK;
-  if (!TOKEN || !chat) { console.log("[dry run]\n" + html.replace(/<[^>]+>/g, "") + "\n"); return true; }
+  if (!TOKEN || !chat) { console.log("[dry run]" + (replyTo ? ` (reply to ${replyTo})` : "") + "\n" + html.replace(/<[^>]+>/g, "") + "\n"); return true; }
   for (let i = 0; i < 3; i++) {
     try {
-      const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true }) });
-      const j = await r.json(); if (j.ok) return true; console.error("Telegram said:", j.description);
+      const r = await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chat_id: chat, text: html, parse_mode: "HTML", disable_web_page_preview: true, ...(replyTo ? { reply_parameters: { message_id: replyTo, allow_sending_without_reply: true } } : {}) }) });
+      const j = await r.json(); if (j.ok) return (j.result && j.result.message_id) || true; console.error("Telegram said:", j.description);
       if (r.status !== 429) return false; await new Promise(res => setTimeout(res, ((j.parameters && j.parameters.retry_after) || 3) * 1000));
     } catch (e) { console.error("Telegram send failed:", e.message); await new Promise(res => setTimeout(res, 2000)); }
   }
@@ -152,11 +153,11 @@ async function send(html) {
       const lvl = pts >= 4 ? "🔴 HIGH" : pts >= 2 ? "🟠 MEDIUM" : "🟢 LOW";
       risk = `\n\n<b>Fake-pump risk: ${lvl}</b>${R.length ? "\n" + R.slice(0, 4).map(x => `• ${x}`).join("\n") : ""}`;
     }
-    msgs.push(`🚨 <b>PUMP WATCH · ${esc(c.base)} ${up ? "PUMP" : "DUMP"} ${sg(move)}</b>\n<i>info only, not a trade signal</i>\n\n` +
+    msgs.push({ sym: c.sym, first: true, html: `🚨 <b>PUMP WATCH · ${esc(c.base)} ${up ? "PUMP" : "DUMP"} ${sg(move)}</b>\n<i>info only, not a trade signal</i>\n\n` +
       `${fmtP(up ? lo : hi)} → ${fmtP(c.px)} in under 4h (${sg(c.ch1)} in the last hour), ${phase}\n` +
       `Volume ${volx.toFixed(0)}× a normal hour · ${usd(c.vol24)} futures volume a day\n\n` +
       `${who}${crowd}${risk}\n\n` +
-      `Thin markets: stops can be skipped. Check why: ${links(c.base)}`);
+      `Thin markets: stops can be skipped. Check why: ${links(c.base)}` });
     st.sent[c.sym] = { t: now, up, lo, hi: up ? Math.max(hi, c.px) : hi, from: up ? lo : hi, px: c.px, base: c.base, dumped: false };
   }
   // follow-up: a flagged pump that has given back half its move within 24h
@@ -167,15 +168,18 @@ async function send(html) {
     a.hi = Math.max(a.hi, px);
     const gave = (a.hi - px) / Math.max(1e-12, a.hi - a.from);
     if (gave >= 0.5 && now - a.t >= 10 * 6e4) {
-      msgs.push(`📉 <b>PUMP WATCH · ${esc(a.base)} gave back ${Math.round(gave * 100)}% of the pump</b> · info only\n` +
-        `${fmtP(a.from)} → high ${fmtP(a.hi)} → now ${fmtP(px)} (${sg((px / a.hi - 1) * 100)} from the high), ${Math.round((now - a.t) / 6e4)} min after the alert.\n${links(a.base)}`);
+      msgs.push({ sym, html: `📉 <b>PUMP WATCH · ${esc(a.base)} gave back ${Math.round(gave * 100)}% of the pump</b> · info only\n` +
+        `${fmtP(a.from)} → high ${fmtP(a.hi)} → now ${fmtP(px)} (${sg((px / a.hi - 1) * 100)} from the high), ${Math.round((now - a.t) / 6e4)} min after the alert.\n${links(a.base)}` });
       a.dumped = true;
     }
   }
   // keep 2.5 hours of snapshots: price and open interest per coin
   st.snaps.push({ t: now, p: Object.fromEntries(all.map(c => [c.sym, [c.px, c.oi]])) });
   st.snaps = st.snaps.filter(s => now - s.t <= 150 * 6e4);
-  for (const m of msgs) await send(await FLOW.resolve(m));
+  for (const m of msgs) {
+    const prev = st.sent[m.sym], id = await send(await FLOW.resolve(m.html), m.first ? null : prev && prev.m);
+    if (m.first && prev && typeof id === "number") prev.m = id;   // the pump alert's message id, for the follow-up reply
+  }
   fs.writeFileSync(STATE + ".tmp", JSON.stringify(st)); fs.renameSync(STATE + ".tmp", STATE);
   console.log(`${new Date(now).toISOString()} pump watch: ${small.length} small coins, ${cand.length} moving 10%+ in 1h, ${msgs.length} sent${old ? "" : " (building the first hour of history)"}`);
 })().catch(e => { console.error("Pump watch failed:", e.message); process.exit(1); });
