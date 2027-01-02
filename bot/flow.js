@@ -160,9 +160,16 @@ async function veto(sym, dir, tf) {
   if (!v) return null;
   const L = votes(v, dir), sd = dir === "long" ? 1 : -1, r = readOf(v);
   const piling = r && (dir === "short" ? r.k === "newLongs" : r.k === "newShorts");
-  if (tf === "15m" && v.tr4 === -sd) return `15m ${dir} against the coin's 4h uptrend`.replace("uptrend", sd > 0 ? "downtrend" : "uptrend");
   if (v.tr4 === -sd && piling) return `4h trend is ${sd > 0 ? "down" : "up"} and new ${sd > 0 ? "sellers" : "buyers"} are piling in`;
   if (L.length && L.every(x => !x.ok) && L.some(x => x.w >= 2)) return `market check against: ${L.map(x => x.txt).join("; ")}`;
   return null;
 }
-module.exports = { get, block, readOf, token, resolve, veto };
+// 15m / 1h setups against the coin's own 4h trend are sent as quick scalps (1R target, half size) instead of normal trades
+async function scalpWhy(sym, dir, tf) {
+  if (tf !== "15m" && tf !== "1h") return null;
+  let v; try { v = await Promise.race([get(sym), new Promise(r => setTimeout(() => r(null), 8000))]); } catch (e) { return null; }
+  if (!v || !v.tr4) return null;
+  const sd = dir === "long" ? 1 : -1;
+  return v.tr4 === -sd ? `against the coin's 4h ${sd > 0 ? "downtrend" : "uptrend"}` : null;
+}
+module.exports = { get, block, readOf, token, resolve, veto, scalpWhy };
