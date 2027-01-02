@@ -1,4 +1,4 @@
-BACKTEST · set e · 15m,1h,4h · 120 days · top 30 · 2027-01-02T06:39Z · exit 0
+BACKTEST · set e · 15m,1h,4h · 120 days · top 30 · 2027-01-02T08:43Z · exit 0
 
 Backtesting the top 30 coins, 15m, 1h, 4h, last 120 days. This takes a few minutes...
 loaded 1/30   loaded 2/30   loaded 3/30   loaded 4/30   loaded 5/30   loaded 6/30   loaded 7/30   loaded 8/30   loaded 9/30   loaded 10/30   loaded 11/30   loaded 12/30   loaded 13/30   loaded 14/30   loaded 15/30   loaded 16/30   loaded 17/30   loaded 18/30   loaded 19/30   loaded 20/30   loaded 21/30   loaded 22/30   loaded 23/30   loaded 24/30   loaded 25/30   loaded 26/30   loaded 27/30   loaded 28/30   loaded 29/30   loaded 30/30   
@@ -6,135 +6,161 @@ Backtesting the top 30 coins, 15m, 1h, 4h, last 120 days. This takes a few minut
 Real prices, today's rules, each signal judged only with data from its own time. Fees 0.15% per trade.
 
 E0 current: limit order in the zone, open 5 candles
-All alerted: 122 closed · win 42% · avg -0.25R · total -31.0R · worst drop −46.4R
-· first 2 months -3.7R (54) · last 2 months -27.3R (68)
-· with the trend: 93 closed · win 43% · avg -0.22R · total -20.9R
+All alerted: 123 closed · win 41% · avg -0.26R · total -32.0R · worst drop −47.4R
+· first 2 months -5.4R (55) · last 2 months -26.6R (68)
+· with the trend: 93 closed · win 42% · avg -0.25R · total -23.5R
 · all 5 checks: 33 closed · win 42% · avg -0.39R · total -12.8R
 
 E1 zone order open 10 candles (+1.8R vs E0)
-All alerted: 129 closed · win 43% · avg -0.23R · total -29.2R · worst drop −45.4R
-· first 2 months -4.8R (60) · last 2 months -24.4R (69)
-· with the trend: 98 closed · win 45% · avg -0.16R · total -15.7R
+All alerted: 130 closed · win 42% · avg -0.23R · total -30.2R · worst drop −46.4R
+· first 2 months -6.5R (61) · last 2 months -23.7R (69)
+· with the trend: 98 closed · win 44% · avg -0.19R · total -18.3R
 · all 5 checks: 38 closed · win 45% · avg -0.30R · total -11.5R
 
 E2 enter at the signal close (market) instead of waiting for the zone (+11.5R vs E0)
-All alerted: 59 closed · win 44% · avg -0.33R · total -19.5R · worst drop −31.1R
-· first 2 months +3.2R (29) · last 2 months -22.7R (30)
-· with the trend: 40 closed · win 50% · avg -0.19R · total -7.8R
+All alerted: 58 closed · win 43% · avg -0.35R · total -20.4R · worst drop −31.1R
+· first 2 months +2.2R (28) · last 2 months -22.7R (30)
+· with the trend: 39 closed · win 49% · avg -0.22R · total -8.8R
 · all 5 checks: 10 closed · win 30% · avg -0.77R · total -7.7R
 
-E3 signal close only when price is already within 0.5R of the zone, else the zone (-11.2R vs E0)
-All alerted: 124 closed · win 39% · avg -0.34R · total -42.2R · worst drop −60.7R
-· first 2 months -4.8R (53) · last 2 months -37.4R (71)
-· with the trend: 93 closed · win 40% · avg -0.35R · total -32.8R
+E3 signal close only when price is already within 0.5R of the zone, else the zone (-12.2R vs E0)
+All alerted: 124 closed · win 38% · avg -0.36R · total -44.2R · worst drop −61.7R
+· first 2 months -7.4R (53) · last 2 months -36.7R (71)
+· with the trend: 92 closed · win 38% · avg -0.40R · total -36.4R
 · all 5 checks: 30 closed · win 37% · avg -0.51R · total -15.2R
 
 E4 zone, and if it doesn't fill: enter on the higher-low / lower-high break (-3.4R vs E0)
-All alerted: 126 closed · win 41% · avg -0.27R · total -34.4R · worst drop −49.8R
-· first 2 months -5.6R (55) · last 2 months -28.8R (71)
+All alerted: 127 closed · win 41% · avg -0.28R · total -35.4R · worst drop −50.8R
+· first 2 months -7.2R (56) · last 2 months -28.2R (71)
 · higher-low entries taken: 4
-· with the trend: 97 closed · win 42% · avg -0.25R · total -24.3R
+· with the trend: 97 closed · win 41% · avg -0.28R · total -27.0R
+· all 5 checks: 33 closed · win 42% · avg -0.39R · total -12.8R
+
+E5 one order at the first level only (gap middle or block edge), no second half deeper (+2.0R vs E0)
+All alerted: 94 closed · win 35% · avg -0.32R · total -30.0R · worst drop −43.5R
+· first 2 months -6.6R (37) · last 2 months -23.4R (57)
+· with the trend: 73 closed · win 38% · avg -0.24R · total -17.6R
+· all 5 checks: 17 closed · win 35% · avg -0.60R · total -10.2R
+
+E6 one order at the shallowest level (near edge of the gap, else the block edge) (+1.8R vs E0)
+All alerted: 94 closed · win 36% · avg -0.32R · total -30.2R · worst drop −39.7R
+· first 2 months -9.2R (36) · last 2 months -20.9R (58)
+· with the trend: 73 closed · win 40% · avg -0.25R · total -18.0R
+· all 5 checks: 15 closed · win 33% · avg -0.56R · total -8.4R
+
+E7 liquidity grab: wait for a sweep past the pivot that closes back inside, instead of the block (+12.2R vs E0)
+All alerted: 79 closed · win 35% · avg -0.25R · total -19.7R · worst drop −30.4R
+· first 2 months -4.1R (31) · last 2 months -15.6R (48)
+· with the trend: 63 closed · win 35% · avg -0.30R · total -18.6R
+· all 5 checks: 9 closed · win 22% · avg -0.73R · total -6.5R
+
+E8 order block, and if it never fills: the liquidity grab entry (+0.0R vs E0)
+All alerted: 123 closed · win 41% · avg -0.26R · total -32.0R · worst drop −47.4R
+· first 2 months -5.4R (55) · last 2 months -26.6R (68)
+· with the trend: 93 closed · win 42% · avg -0.25R · total -23.5R
 · all 5 checks: 33 closed · win 42% · avg -0.39R · total -12.8R
 
 Inside E0: which setups made the money
-· type: Swing short: 50 closed · win 36% · avg -0.46R · total -23.2R
-· type: Swing long: 43 closed · win 51% · avg +0.05R · total +2.3R
+· regular divergence with all 5 checks: 13 closed · win 54% · avg -0.06R · total -0.8R
+· regular divergence without all checks: 5 closed · win 60% · avg -0.11R · total -0.5R
+· type: Swing short: 49 closed · win 37% · avg -0.44R · total -21.6R
+· type: Swing long: 44 closed · win 48% · avg -0.04R · total -1.9R
 · type: Counter-trend short: 8 closed · win 63% · avg +0.14R · total +1.1R
 · type: Scalp short: 4 closed · win 25% · avg -0.77R · total -3.1R
 · type: Scalp short only: 9 closed · win 44% · avg +0.17R · total +1.5R
 · type: Scalp long: 1 closed · win 0% · avg -1.57R · total -1.6R
-· type: Scalp long only: 7 closed · win 14% · avg -1.15R · total -8.0R
+· type: Scalp long only: 8 closed · win 25% · avg -0.80R · total -6.4R
 · score 80+: 24 closed · win 38% · avg -0.47R · total -11.2R
 · score 65–79: 36 closed · win 44% · avg -0.13R · total -4.8R
-· score under 65: 62 closed · win 42% · avg -0.24R · total -15.0R
-· Target 1 under 1.5R: 31 closed · win 65% · avg +0.18R · total +5.4R
-· Target 1 1.5–2.5R: 67 closed · win 39% · avg -0.28R · total -18.6R
-· Target 1 2.5R+: 24 closed · win 21% · avg -0.75R · total -17.9R
-· stop under 1.5 ATR: 104 closed · win 39% · avg -0.28R · total -29.4R
+· score under 65: 63 closed · win 41% · avg -0.25R · total -16.0R
+· Target 1 under 1.5R: 30 closed · win 63% · avg +0.15R · total +4.5R
+· Target 1 1.5–2.5R: 68 closed · win 40% · avg -0.25R · total -17.0R
+· Target 1 2.5R+: 25 closed · win 20% · avg -0.78R · total -19.6R
+· stop under 1.5 ATR: 105 closed · win 39% · avg -0.29R · total -30.4R
 · stop 1.5–2.5 ATR: 18 closed · win 56% · avg -0.09R · total -1.6R
-· flag: yes: 16 closed · win 31% · avg -0.65R · total -10.4R
-· flag: no: 106 closed · win 43% · avg -0.19R · total -20.5R
-· PO3 aligned: yes: 69 closed · win 30% · avg -0.75R · total -52.0R
-· PO3 aligned: no: 53 closed · win 57% · avg +0.40R · total +21.0R
-· longs: 51 closed · win 45% · avg -0.14R · total -7.3R
-· shorts: 71 closed · win 39% · avg -0.33R · total -23.7R
-· longs, first half: 39 closed · win 54% · avg +0.15R · total +5.7R
-· longs, second half: 12 closed · win 17% · avg -1.08R · total -13.0R
+· flag: yes: 17 closed · win 29% · avg -0.71R · total -12.1R
+· flag: no: 106 closed · win 43% · avg -0.19R · total -19.9R
+· PO3 aligned: yes: 71 closed · win 30% · avg -0.77R · total -54.6R
+· PO3 aligned: no: 52 closed · win 58% · avg +0.43R · total +22.6R
+· longs: 53 closed · win 43% · avg -0.19R · total -9.9R
+· shorts: 70 closed · win 40% · avg -0.32R · total -22.1R
+· longs, first half: 40 closed · win 53% · avg +0.10R · total +4.0R
+· longs, second half: 13 closed · win 15% · avg -1.07R · total -13.9R
 · shorts, first half: 15 closed · win 40% · avg -0.63R · total -9.4R
-· shorts, second half: 56 closed · win 39% · avg -0.26R · total -14.3R
-· alt longs, BTC above 4h EMA 50: 35 closed · win 49% · avg +0.12R · total +4.2R
-· alt longs, BTC below 4h EMA 50: 14 closed · win 36% · avg -0.66R · total -9.2R
-· alt longs, coin beating BTC: 39 closed · win 54% · avg +0.15R · total +6.0R
+· shorts, second half: 55 closed · win 40% · avg -0.23R · total -12.7R
+· alt longs, BTC above 4h EMA 50: 37 closed · win 46% · avg +0.02R · total +0.8R
+· alt longs, BTC below 4h EMA 50: 14 closed · win 36% · avg -0.61R · total -8.5R
+· alt longs, coin beating BTC: 41 closed · win 51% · avg +0.08R · total +3.4R
 · alt longs, coin lagging BTC: 10 closed · win 10% · avg -1.11R · total -11.1R
 · alt shorts, BTC above 4h EMA 50: 12 closed · win 33% · avg -0.82R · total -9.9R
-· alt shorts, BTC below 4h EMA 50: 57 closed · win 40% · avg -0.26R · total -14.8R
+· alt shorts, BTC below 4h EMA 50: 56 closed · win 41% · avg -0.24R · total -13.2R
 · alt shorts, coin lagging BTC: 51 closed · win 39% · avg -0.35R · total -17.6R
-· alt shorts, coin beating BTC: 18 closed · win 39% · avg -0.39R · total -7.0R
+· alt shorts, coin beating BTC: 17 closed · win 41% · avg -0.32R · total -5.4R
 · alt longs, ROTATION ON (BTC ranging + alts outpacing): 14 closed · win 64% · avg +0.75R · total +10.5R
-· alt longs, BTC ranging, no rotation: 8 closed · win 25% · avg -0.91R · total -7.3R
-· alt longs, BTC trending: 27 closed · win 41% · avg -0.31R · total -8.4R
+· alt longs, BTC ranging, no rotation: 9 closed · win 22% · avg -0.99R · total -8.9R
+· alt longs, BTC trending: 28 closed · win 39% · avg -0.33R · total -9.3R
 · alt shorts, ROTATION ON: 4 closed · win 75% · avg +0.40R · total +1.6R
-· alt shorts, rotation off: 66 closed · win 38% · avg -0.36R · total -23.7R
+· alt shorts, rotation off: 65 closed · win 38% · avg -0.34R · total -22.1R
 · regular divergence: 18 closed · win 56% · avg -0.07R · total -1.3R
-· hidden divergence: 104 closed · win 39% · avg -0.29R · total -29.7R
+· hidden divergence: 105 closed · win 39% · avg -0.29R · total -30.7R
 · filled at the signal close: 19 closed · win 37% · avg -0.35R · total -6.7R
-· filled by the limit: 103 closed · win 43% · avg -0.24R · total -24.3R
+· filled by the limit: 104 closed · win 42% · avg -0.24R · total -25.3R
 · entry from a fair value gap: 17 closed · win 53% · avg -0.10R · total -1.8R
-· entry from the block top: 105 closed · win 40% · avg -0.28R · total -29.2R
-· EMA 9/21 crossed with the trade: 60 closed · win 35% · avg -0.47R · total -28.4R
-· EMA 9/21 crossed against the trade: 62 closed · win 48% · avg -0.04R · total -2.6R
-· 4h EMA 50/200 with the trade: 102 closed · win 45% · avg -0.10R · total -10.1R
-· 4h EMA 50/200 against the trade: 15 closed · win 27% · avg -1.16R · total -17.4R
-· daily golden/death cross with the trade: 80 closed · win 40% · avg -0.26R · total -20.7R
+· entry from the block top: 106 closed · win 40% · avg -0.29R · total -30.2R
+· EMA 9/21 crossed with the trade: 63 closed · win 35% · avg -0.48R · total -30.1R
+· EMA 9/21 crossed against the trade: 60 closed · win 48% · avg -0.03R · total -1.9R
+· 4h EMA 50/200 with the trade: 100 closed · win 45% · avg -0.09R · total -9.4R
+· 4h EMA 50/200 against the trade: 18 closed · win 28% · avg -1.06R · total -19.1R
+· daily golden/death cross with the trade: 81 closed · win 40% · avg -0.27R · total -21.7R
 · daily golden/death cross against the trade: 33 closed · win 52% · avg -0.07R · total -2.4R
 · all three crossovers with the trade: 37 closed · win 35% · avg -0.41R · total -15.0R
-· 1-day flow with the trade: 51 closed · win 47% · avg -0.25R · total -12.8R
-· 1-day flow against the trade: 62 closed · win 40% · avg -0.17R · total -10.3R
-· 3-day flow with the trade: 65 closed · win 51% · avg +0.09R · total +5.9R
-· 3-day flow against the trade: 48 closed · win 33% · avg -0.60R · total -29.0R
-· 5-day flow with the trade: 69 closed · win 51% · avg +0.05R · total +3.3R
-· 5-day flow against the trade: 44 closed · win 32% · avg -0.60R · total -26.4R
-· 1/3/5-day flow all with the trade: 38 closed · win 50% · avg -0.16R · total -6.2R
-· 1/3/5-day flow all against the trade: 31 closed · win 29% · avg -0.61R · total -19.0R
-· displacement 50% bias with the trade: 35 closed · win 46% · avg -0.12R · total -4.3R
-· displacement 50% bias against the trade: 42 closed · win 40% · avg -0.24R · total -9.9R
-· no displacement in the last 50 candles: 45 closed · win 40% · avg -0.37R · total -16.8R
-· with the trade: holding beyond the midpoint (continuation): 30 closed · win 43% · avg -0.34R · total -10.3R
+· 1-day flow with the trade: 53 closed · win 45% · avg -0.30R · total -16.1R
+· 1-day flow against the trade: 61 closed · win 41% · avg -0.13R · total -7.9R
+· 3-day flow with the trade: 66 closed · win 48% · avg +0.03R · total +1.7R
+· 3-day flow against the trade: 48 closed · win 35% · avg -0.54R · total -25.8R
+· 5-day flow with the trade: 71 closed · win 49% · avg -0.00R · total -0.0R
+· 5-day flow against the trade: 43 closed · win 33% · avg -0.56R · total -24.1R
+· 1/3/5-day flow all with the trade: 40 closed · win 48% · avg -0.24R · total -9.6R
+· 1/3/5-day flow all against the trade: 31 closed · win 32% · avg -0.51R · total -15.7R
+· displacement 50% bias with the trade: 37 closed · win 46% · avg -0.12R · total -4.4R
+· displacement 50% bias against the trade: 41 closed · win 41% · avg -0.20R · total -8.3R
+· no displacement in the last 50 candles: 45 closed · win 38% · avg -0.43R · total -19.4R
+· with the trade: holding beyond the midpoint (continuation): 32 closed · win 44% · avg -0.32R · total -10.3R
 · with the trade: broke back through the midpoint (reversal): 5 closed · win 60% · avg +1.19R · total +6.0R
-· volatility low (ATR under 0.8× its average): 27 closed · win 37% · avg -0.33R · total -8.8R
-· volatility normal: 76 closed · win 46% · avg -0.15R · total -11.5R
+· volatility low (ATR under 0.8× its average): 28 closed · win 39% · avg -0.26R · total -7.2R
+· volatility normal: 76 closed · win 45% · avg -0.19R · total -14.1R
 · volatility high (ATR over 1.2× its average): 19 closed · win 32% · avg -0.56R · total -10.7R
-· day's range used under 50% of ADR: 51 closed · win 39% · avg -0.35R · total -17.7R
-· day's range used 50–100% of ADR: 49 closed · win 45% · avg -0.09R · total -4.5R
+· day's range used under 50% of ADR: 53 closed · win 40% · avg -0.33R · total -17.7R
+· day's range used 50–100% of ADR: 48 closed · win 44% · avg -0.11R · total -5.5R
 · day's range already over 100% of ADR: 22 closed · win 41% · avg -0.40R · total -8.8R
-· Target 1 needs under half a day's range: 100 closed · win 44% · avg -0.24R · total -23.6R
+· Target 1 needs under half a day's range: 101 closed · win 44% · avg -0.24R · total -24.6R
 · Target 1 needs 0.5–1 day's range: 17 closed · win 29% · avg -0.51R · total -8.7R
 · Target 1 needs over 1 day's range: 5 closed · win 40% · avg +0.26R · total +1.3R
-· Target 1 clear of daily/weekly levels: 100 closed · win 42% · avg -0.33R · total -32.9R
+· Target 1 clear of daily/weekly levels: 101 closed · win 42% · avg -0.34R · total -33.8R
 · a daily/weekly level before Target 1: 22 closed · win 41% · avg +0.08R · total +1.9R
-· CVD confirms: 122 closed · win 42% · avg -0.25R · total -31.0R
-· filled 00–08 UTC (Asia): 47 closed · win 51% · avg +0.05R · total +2.1R
-· filled 08–13 UTC (Europe): 36 closed · win 53% · avg +0.23R · total +8.2R
+· CVD confirms: 123 closed · win 41% · avg -0.26R · total -32.0R
+· filled 00–08 UTC (Asia): 49 closed · win 51% · avg +0.04R · total +2.1R
+· filled 08–13 UTC (Europe): 35 closed · win 51% · avg +0.21R · total +7.3R
 · filled 13–21 UTC (US): 26 closed · win 23% · avg -1.04R · total -27.0R
 · filled 21–24 UTC (late US): 13 closed · win 15% · avg -1.10R · total -14.3R
 · filled on Sun: 22 closed · win 36% · avg -0.15R · total -3.2R
 · filled on Mon: 18 closed · win 44% · avg -0.48R · total -8.7R
-· filled on Tue: 23 closed · win 65% · avg +0.61R · total +14.0R
-· filled on Wed: 20 closed · win 30% · avg -0.75R · total -15.0R
-· filled on Thu: 10 closed · win 30% · avg -0.56R · total -5.6R
-· filled on Fri: 16 closed · win 38% · avg -0.71R · total -11.4R
+· filled on Tue: 22 closed · win 68% · avg +0.71R · total +15.6R
+· filled on Wed: 21 closed · win 29% · avg -0.80R · total -16.7R
+· filled on Thu: 12 closed · win 33% · avg -0.47R · total -5.6R
+· filled on Fri: 15 closed · win 33% · avg -0.82R · total -12.3R
 · filled on Sat: 13 closed · win 38% · avg -0.08R · total -1.0R
-· longs, coin in the top third by 3-week return: 29 closed · win 45% · avg -0.19R · total -5.5R
-· longs, middle third: 20 closed · win 50% · avg +0.04R · total +0.9R
-· shorts, coin in the bottom third by 3-week return: 40 closed · win 43% · avg -0.27R · total -10.6R
-· shorts, middle third: 24 closed · win 38% · avg -0.33R · total -7.9R
-· alt longs, ETH beating BTC (3 weeks): 35 closed · win 51% · avg +0.19R · total +6.8R
-· alt longs, ETH lagging BTC: 14 closed · win 29% · avg -0.85R · total -11.9R
+· longs, coin in the top third by 3-week return: 29 closed · win 45% · avg -0.20R · total -5.8R
+· longs, middle third: 22 closed · win 45% · avg -0.06R · total -1.4R
+· shorts, coin in the bottom third by 3-week return: 35 closed · win 43% · avg -0.19R · total -6.8R
+· shorts, middle third: 28 closed · win 39% · avg -0.36R · total -10.1R
+· alt longs, ETH beating BTC (3 weeks): 36 closed · win 50% · avg +0.14R · total +5.1R
+· alt longs, ETH lagging BTC: 15 closed · win 27% · avg -0.85R · total -12.8R
 · alt shorts, ETH beating BTC (3 weeks): 35 closed · win 40% · avg -0.39R · total -13.6R
-· alt shorts, ETH lagging BTC: 35 closed · win 40% · avg -0.24R · total -8.6R
-· coins ranked 1–15 by volume: 55 closed · win 33% · avg -0.70R · total -38.5R
-· coins ranked 16–30: 67 closed · win 49% · avg +0.11R · total +7.6R
-· in discount (longs) / premium (shorts): 114 closed · win 40% · avg -0.33R · total -37.3R
+· alt shorts, ETH lagging BTC: 34 closed · win 41% · avg -0.20R · total -6.9R
+· coins ranked 1–15 by volume: 56 closed · win 32% · avg -0.72R · total -40.2R
+· coins ranked 16–30: 67 closed · win 49% · avg +0.12R · total +8.2R
+· in discount (longs) / premium (shorts): 115 closed · win 40% · avg -0.33R · total -38.3R
 · in premium (longs) / discount (shorts): 8 closed · win 63% · avg +0.79R · total +6.3R
 
 Win = closed in profit. Above +0R total means the rules made money over the period.
