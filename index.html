@@ -3098,6 +3098,13 @@ window.cgBacktest=async(o={})=>{
     {name:"T1 + Target 1 moved to the first daily/weekly level in the way (if still 1R+)",...Z0,post:capT1},
     {name:"T2 + skip setups with a daily/weekly level before Target 1",...Z0,keep:h=>momOk(h)&&!(h.htf&&h.htf.length)}];
   // fill window: how many candles the zone order stays open (nested: a shorter window's fills are a subset of a longer one's)
+  // entry methods: how to get into more of the moves the zone order misses
+  const ESET=[
+    {name:"E0 current: limit order in the zone, open 5 candles",...Z0},
+    {name:"E1 zone order open 10 candles",...Z0,trigger:10},
+    {name:"E2 enter at the signal close (market) instead of waiting for the zone",...Z0,atSignal:true},
+    {name:"E3 signal close only when price is already within 0.5R of the zone, else the zone",...Z0,nearSignal:true},
+    {name:"E4 zone, and if it doesn't fill: enter on the higher-low / lower-high break",...Z0,hlEntry:true}];
   const NSET=[2,3,4,5,6,8,10].map(n=>({name:`N${n} zone order open ${n} candles${n===5?" (current)":""}`,...Z0,trigger:n}));
   const BSET=[
     {name:"B0 divergence strategy (current live rules)",...Z0},
@@ -3109,7 +3116,7 @@ window.cgBacktest=async(o={})=>{
     {name:"B6 B3, held 16 candles",...Z0,keep:undefined,breakout:true,trend:true,hold:16},
     {name:"C1 COMBINED: divergence (B0) + breakout (B1)",...Z0,keep:undefined,combine:["B0","B1"]},
     {name:"C2 COMBINED: divergence (B0) + trend breakout (B3)",...Z0,keep:undefined,combine:["B0","B3"]}];
-  const variants=o.variants||(o.set==="b"?BSET:o.set==="n"?NSET:o.set==="t"?TSET:o.set==="z"?ZSET:o.set==="y"?YSET:o.set==="w"?WSET:o.set==="x"?XSET:o.set==="ltf"?null:[
+  const variants=o.variants||(o.set==="e"?ESET:o.set==="b"?BSET:o.set==="n"?NSET:o.set==="t"?TSET:o.set==="z"?ZSET:o.set==="y"?YSET:o.set==="w"?WSET:o.set==="x"?XSET:o.set==="ltf"?null:[
     {name:"A old rules (before tonight)",...Z,am:{}},
     {name:"M8 Most profit",...Z,am:{...N0A,noBadLongs:true,noFormShorts:true}},
     {name:"M9 DEFAULT Balanced: M8 + Target 1 at least 1.2R",...Z,am:{...N0A,noBadLongs:true,noFormShorts:true,minRR:1.2}},

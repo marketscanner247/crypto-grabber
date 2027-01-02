@@ -175,7 +175,7 @@ process.on("exit", () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch
 // It publishes its report back to GitHub, so a run can be started and read without logging in to the server.
 // one job at a time; each job has its own request file, script and "last run" file
 let fastKid = null;
-const JOBS = [["algobt", "algorithm search"], ["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"]];   // quick ones first
+const JOBS = [["algobt", "algorithm search"], ["cgbtjob", "full backtest"], ["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"]];   // quick ones first
 // Jobs run detached (they survive the watcher restarting after an update); bot/job-running.json holds the running
 // job's pid so only one runs at a time. Output goes to bot/job.log.
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return false; } };
