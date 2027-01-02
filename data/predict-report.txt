@@ -1,0 +1,22 @@
+NEXT-DAY CALL BACKTEST · ETH · 730 days (2025-01-02 to 2027-01-01)
+Right = the next daily candle closed in the called direction.
+
+All calls: 308 right of 664 (46%), no call on 66 days
+Confidence 2+: 255 of 522 (49%)
+Confidence 3+: 190 of 388 (49%)
+Confidence 4+: 133 of 268 (50%)
+UP calls: 47% of 313 · DOWN calls: 46% of 351
+First year: 48% · second year: 45%
+Trading every call for one day (no leverage, 0.1% costs): -127% summed
+
+Baselines (what a coin flip looks like here):
+Always UP: 50% · Same as today's candle: 49%
+
+Each input on its own (when it isn't 0):
+  close vs EMA 20          51% of 730
+  EMA 20 vs EMA 50         52% of 730
+  RSI vs its average       49% of 730
+  MACD histogram           48% of 730
+  where the day closed     49% of 398
+  3-day momentum           47% of 730
+  RSI stretched            43% of 106
