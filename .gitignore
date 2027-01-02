@@ -21,3 +21,5 @@ bot/job.log
 bot/cgbtjob-last.json
 bot/predict-*.json
 bot/predict-last.json
+bot/combo-data.json
+bot/combojob-last.json

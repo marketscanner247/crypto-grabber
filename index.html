@@ -3110,6 +3110,7 @@ window.cgBacktest=async(o={})=>{
     {name:"E6 one order at the shallowest level (near edge of the gap, else the block edge)",...Z0,am:{...Z0.am,entry:"edge"}},
     {name:"E7 liquidity grab: wait for a sweep past the pivot that closes back inside, instead of the block",...Z0,useM:"sweep"},
     {name:"E8 order block, and if it never fills: the liquidity grab entry",...Z0,fallbackM:"sweep"}];
+  const DSET=[{name:"D0 broad base: every divergence setup, live rules off (they're tested as conditions), trailing exit",...Z,am:{mgmt:"trail"}}];
   const NSET=[2,3,4,5,6,8,10].map(n=>({name:`N${n} zone order open ${n} candles${n===5?" (current)":""}`,...Z0,trigger:n}));
   const BSET=[
     {name:"B0 divergence strategy (current live rules)",...Z0},
@@ -3121,7 +3122,7 @@ window.cgBacktest=async(o={})=>{
     {name:"B6 B3, held 16 candles",...Z0,keep:undefined,breakout:true,trend:true,hold:16},
     {name:"C1 COMBINED: divergence (B0) + breakout (B1)",...Z0,keep:undefined,combine:["B0","B1"]},
     {name:"C2 COMBINED: divergence (B0) + trend breakout (B3)",...Z0,keep:undefined,combine:["B0","B3"]}];
-  const variants=o.variants||(o.set==="e"?ESET:o.set==="b"?BSET:o.set==="n"?NSET:o.set==="t"?TSET:o.set==="z"?ZSET:o.set==="y"?YSET:o.set==="w"?WSET:o.set==="x"?XSET:o.set==="ltf"?null:[
+  const variants=o.variants||(o.set==="dump"?DSET:o.set==="e"?ESET:o.set==="b"?BSET:o.set==="n"?NSET:o.set==="t"?TSET:o.set==="z"?ZSET:o.set==="y"?YSET:o.set==="w"?WSET:o.set==="x"?XSET:o.set==="ltf"?null:[
     {name:"A old rules (before tonight)",...Z,am:{}},
     {name:"M8 Most profit",...Z,am:{...N0A,noBadLongs:true,noFormShorts:true}},
     {name:"M9 DEFAULT Balanced: M8 + Target 1 at least 1.2R",...Z,am:{...N0A,noBadLongs:true,noFormShorts:true,minRR:1.2}},
@@ -3249,13 +3250,15 @@ window.cgBacktest=async(o={})=>{
           for(const h of cl.slice().sort((a,b)=>ct(a)-ct(b))){c+=h.out.r;pk=Math.max(pk,c);dd=Math.max(dd,pk-c);}return dd;})(),winRate:cl.length?cl.filter(h=>h.out.r>0).length/cl.length:null,avgR:cl.length?sum/cl.length:null,totalR:sum};};
     const alerted=hits.filter(h=>(h.tier==="aplus"||h.tier==="risk")&&(!v.keep||v.keep(h))),mid=from+(now-from)/2;
     DONE[v.name.split(" ")[0]]=alerted;
+    const DUMPF=o.dump?new Map():null;
     res.push({name:v.name,missInfo,capped:alerted.filter(h=>h.capped).length,hlUsed:alerted.filter(h=>h.hlUsed).length,all:st(hits),alerted:st(alerted),half1:st(alerted.filter(h=>h.at<mid)),half2:st(alerted.filter(h=>h.at>=mid)),aplus:st(hits.filter(h=>h.tier==="aplus")),risk:st(hits.filter(h=>h.tier==="risk")),
       byTf:Object.fromEntries(tfs.map(tf=>[tf,st(alerted.filter(h=>h.tf===tf))])),
       counter:st(alerted.filter(h=>/Counter/.test(h.styleK||""))),withTrend:st(alerted.filter(h=>/^Swing (long|short)$/.test(h.styleK||""))),
       byTfTrend:Object.fromEntries(tfs.map(tf=>{const x=ByTT(alerted,tf);return [tf,{with:st(x.w),counter:st(x.c)}];})),
       aplusByTf:Object.fromEntries(tfs.map(tf=>[tf,st(hits.filter(h=>h.tier==="aplus"&&h.tf===tf))])),
       cuts:CONFIRM?null:(()=>{const P=h=>h.plans&&h.plans[h.rec.m]||h.lv||{},sc=h=>h.sc?h.sc.score:0,c=[];
-        const add=(lab,f)=>c.push([lab,st(alerted.filter(f))]);
+        const add=(lab,f)=>{const a=alerted.filter(f);c.push([lab,st(a)]);if(DUMPF)for(const h of a){let x=DUMPF.get(h);if(!x)DUMPF.set(h,x=[]);x.push(lab);}};
+        add("regular divergence with all 5 checks",h=>/^regular/.test(h.type)&&!!h.chk&&h.chk.all);add("regular divergence without all checks",h=>/^regular/.test(h.type)&&!(h.chk&&h.chk.all));
         for(const k of [...new Set(alerted.map(h=>h.styleK||"no trend read"))])add(`type: ${k}`,h=>(h.styleK||"no trend read")===k);
         add("score 80+",h=>sc(h)>=80);add("score 65–79",h=>sc(h)>=65&&sc(h)<80);add("score under 65",h=>sc(h)<65);
         add("Target 1 under 1.5R",h=>P(h).rr1<1.5);add("Target 1 1.5–2.5R",h=>P(h).rr1>=1.5&&P(h).rr1<2.5);add("Target 1 2.5R+",h=>P(h).rr1>=2.5);
@@ -3305,6 +3308,9 @@ window.cgBacktest=async(o={})=>{
         add("coins ranked 1–15 by volume",h=>volRank(sym(h))>=0&&volRank(sym(h))<15);add("coins ranked 16–30",h=>volRank(sym(h))>=15&&volRank(sym(h))<30);add("coins ranked 31+",h=>volRank(sym(h))>=30);
         add("in discount (longs) / premium (shorts)",h=>!!h.loc&&h.loc.ret>=0.5);add("in premium (longs) / discount (shorts)",h=>!!h.loc&&h.loc.ret<0.5);
         return c;})(),
+      dump:DUMPF?(()=>{const FIN=["t2","t1_be","stopped","timeout"],cl=alerted.filter(h=>h.out&&h.out.trig>=0&&FIN.includes(h.out.status)),labs=[...new Set(cl.flatMap(h=>DUMPF.get(h)||[]))],ix=new Map(labs.map((l,i)=>[l,i]));
+        const ct=h=>h.out.st||h.out.t2t||h.out.t1t||h.out.tt||h.at;
+        return {labs,trades:cl.map(h=>({at:h.at,ct:ct(h),tf:h.tf,dir:dirOf(h.type)==="bull"?1:-1,sym:h.sym||String(h.id||"").replace(/-?USDT$/,""),R:+h.out.r.toFixed(3),s:h.out.status,f:(DUMPF.get(h)||[]).map(l=>ix.get(l))}))};})():undefined,
       coins:(()=>{const by={},cl=alerted.filter(h=>h.out&&h.out.trig>=0&&["t2","t1_be","stopped","timeout"].includes(h.out.status));
         for(const h of cl){const k=h.sym||String(h.id||"").replace(/-?USDT$/,"");(by[k]=by[k]||{n:0,r:0});by[k].n++;by[k].r+=h.out.r;}
         const a=Object.entries(by).sort((x,y)=>y[1].r-x[1].r),tot=cl.reduce((x,h)=>x+h.out.r,0);

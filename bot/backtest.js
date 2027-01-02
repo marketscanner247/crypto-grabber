@@ -53,7 +53,8 @@ const line = (lab, x) => `${lab}: ${x.closed} closed · win ${pc(x.winRate)} · 
   try {
     await page.goto(`http://127.0.0.1:${srv.address().port}/index.html`, { waitUntil: "load" });
     console.log(`Backtesting the top ${TOP} coins, ${TFS.join(", ")}, last ${DAYS} days. This takes a few minutes...`);
-    r = await page.evaluate(o => window.cgBacktest(o), { days: DAYS, tfs: TFS, top: TOP, progress: true, set: SET });
+    r = await page.evaluate(o => window.cgBacktest(o), { days: DAYS, tfs: TFS, top: TOP, progress: true, set: SET, dump: !!process.env.BT_DUMP });
+    if (process.env.BT_DUMP && r.variants[0] && r.variants[0].dump) { fs.writeFileSync(process.env.BT_DUMP, JSON.stringify(r.variants[0].dump)); console.log(`wrote ${r.variants[0].dump.trades.length} trades to ${process.env.BT_DUMP}`); }
   } finally { await browser.close(); srv.close(); }
   console.log("");
   const L = [`🧪 <b>Backtest · last ${r.days} days · ${r.coins} coins · ${r.tfs.join(", ")}</b>`,

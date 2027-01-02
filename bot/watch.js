@@ -175,7 +175,7 @@ process.on("exit", () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch
 // It publishes its report back to GitHub, so a run can be started and read without logging in to the server.
 // one job at a time; each job has its own request file, script and "last run" file
 let fastKid = null;
-const JOBS = [["algobt", "algorithm search"], ["predict", "next-day call backtest"], ["cgbtjob", "full backtest"], ["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"]];   // quick ones first
+const JOBS = [["algobt", "algorithm search"], ["predict", "next-day call backtest"], ["cgbtjob", "full backtest"], ["combojob", "combination search"], ["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"]];   // quick ones first
 // Jobs run detached (they survive the watcher restarting after an update); bot/job-running.json holds the running
 // job's pid so only one runs at a time. Output goes to bot/job.log.
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return false; } };
@@ -188,7 +188,7 @@ async function publishJobLog(note) {
     await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${p}`, { method: "PUT", headers: H, body: JSON.stringify({ message: "jobs: log", content: Buffer.from(`${new Date().toISOString()} ${note}\n\n${txt}`).toString("base64"), sha: cur && cur.sha, branch: "main" }) });
   } catch (e) { log("job log publish failed:", e.message); }
 }
-const JOB_MAX = { whalebt: 4 * 36e5, default: 90 * 6e4 };   // a job running longer than this is stopped
+const JOB_MAX = { whalebt: 4 * 36e5, combojob: 4 * 36e5, default: 90 * 6e4 };   // a job running longer than this is stopped
 let lastJob = null;
 function checkFastReq() {
   try { const r = JSON.parse(fs.readFileSync(path.join(__dirname, "job-running.json"), "utf8"));
