@@ -432,7 +432,7 @@ function daily(list, grades, setups, now, date) {
     const line1 = (s, what) => `🔍 ${what} · ${esc(s.sym)} ${esc(s.tf)} ${s.dir}</b>\n<i>DYOR${lv(s)} · ${esc(why(s))}</i>`;
     // ⚡ scalp version of a setup: target 1R (or the setup's own Target 1 if that's closer), full exit there
     const scalpOf = s => { const e = parseFloat(s.entry), st = parseFloat(s.stopNow || s.stop), t = parseFloat(s.t1); if (!(e > 0 && st > 0)) return s;
-      const dec = (String(s.entry).split(".")[1] || "").length, one = e + (e - st) * -1 * 1, tg = isFinite(t) && Math.abs(t - e) < Math.abs(one - e) ? t : one;
+      const dec = (String(s.entry).split(".")[1] || "").length, one = e + (e - st), tg = isFinite(t) && Math.abs(t - e) < Math.abs(one - e) ? t : one;
       return { ...s, t1: tg.toFixed(dec), rr1: Math.abs(tg - e) / Math.abs(e - st) }; };
     const scalpNote = w => `\n<i>⚡ Scalp only: ${esc(w)}. Take the full profit at the target, use half size, don't hold it.</i>`;
     const lvls = s => `\n📍 Entry: <b>${esc(s.entry)}</b>\n🛑 Stop: ${esc(s.stopNow || s.stop)}\n🎯 Target 1: ${esc(s.t1)}${s.rr1 != null ? ` (${s.rr1.toFixed(1)}R)` : ""}`;
@@ -465,7 +465,7 @@ function daily(list, grades, setups, now, date) {
       const main = ok(s), dyor = !main && DYOR_CHAT && DYOR_TFS.includes(s.tf); if (!main && !dyor) continue;
       const key = main ? s.key : "dyor:" + s.key, st = state[key] || {};
       if (st.veto && !(st.enter > 0) && !st.ready) continue;   // held back by the market check
-      const scalp = !main && st.scalp, tgtOf = t => { if (!scalp) return t; const e = +w.entry || +w.e1, sp = +w.stop; if (!(e > 0 && sp > 0)) return t; const one = e + (e - sp) * -1; return isFinite(t) && Math.abs(t - e) < Math.abs(one - e) ? t : one; };
+      const scalp = !main && st.scalp, tgtOf = t => { if (!scalp) return t; const e = +w.entry || +w.e1, sp = +w.stop; if (!(e > 0 && sp > 0)) return t; const one = e + (e - sp); return isFinite(t) && Math.abs(t - e) < Math.abs(one - e) ? t : one; };
       const base = { key, sym: s.sym, tf: s.tf, dir: s.dir, id: s.key.split("|")[0], perp: /\.P$/.test(s.chart || ""), chat: main ? "main" : "dyor", trail: !!s.trail && !scalp, link: links(s), sigTime: s.sigTime, rr1: s.rr1 };
       if (s.status === "pending" && !st.enter && !w.atClose && s.method !== "Sweep & reclaim" && (!s.confirm || (s.chochDone && w.ret != null))) {
         const e1 = s.confirm ? w.ret : w.e1, stop = s.confirm ? (w.retStop ?? w.stop) : w.stop;
