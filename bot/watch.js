@@ -173,17 +173,22 @@ process.on("exit", () => { try { if (whaleKid) whaleKid.kill("SIGTERM"); } catch
 // ---------- ⚡ backtests requested from GitHub ----------
 // When data/fastbt-request.json (pulled every 5 minutes) gets a new "id", run bot/fastbt.js once in the background.
 // It publishes its report back to GitHub, so a run can be started and read without logging in to the server.
+// one job at a time; each job has its own request file, script and "last run" file
 let fastKid = null;
+const JOBS = [["fastbt", "fast-trend backtest"], ["whalebt", "whale backtest"]];
 function checkFastReq() {
   if (fastKid) return;
-  let req, last = {};
-  try { req = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "fastbt-request.json"), "utf8")); } catch (e) { return; }
-  try { last = JSON.parse(fs.readFileSync(path.join(__dirname, "fastbt-last.json"), "utf8")); } catch (e) {}
-  if (!req || !req.id || req.id === last.id || !fs.existsSync(path.join(__dirname, "fastbt.js"))) return;
-  fs.writeFileSync(path.join(__dirname, "fastbt-last.json"), JSON.stringify({ id: req.id, at: Date.now() }));
-  log(`starting requested fast-trend backtest ${req.id}`);
-  fastKid = require("child_process").spawn(process.execPath, [path.join(__dirname, "fastbt.js")], { cwd: __dirname, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, FAST_REQ: JSON.stringify(req) } });
-  fastKid.on("exit", code => { log(`fast-trend backtest finished (${code})`); fastKid = null; });
+  for (const [name, label] of JOBS) {
+    let req, last = {};
+    try { req = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", `${name}-request.json`), "utf8")); } catch (e) { continue; }
+    try { last = JSON.parse(fs.readFileSync(path.join(__dirname, `${name}-last.json`), "utf8")); } catch (e) {}
+    if (!req || !req.id || req.id === last.id || !fs.existsSync(path.join(__dirname, `${name}.js`))) continue;
+    fs.writeFileSync(path.join(__dirname, `${name}-last.json`), JSON.stringify({ id: req.id, at: Date.now() }));
+    log(`starting requested ${label} ${req.id}`);
+    fastKid = require("child_process").spawn(process.execPath, [path.join(__dirname, `${name}.js`)], { cwd: __dirname, stdio: ["ignore", "inherit", "inherit"], env: { ...process.env, FAST_REQ: JSON.stringify(req) } });
+    fastKid.on("exit", code => { log(`${label} finished (${code})`); fastKid = null; });
+    return;
+  }
 }
 process.on("exit", () => { try { if (fastKid) fastKid.kill("SIGTERM"); } catch (e) {} });
 
