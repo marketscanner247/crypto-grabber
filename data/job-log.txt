@@ -1,0 +1,121 @@
+2027-01-02T08:05:30.913Z algobt 2027-01-02-c finished
+
+4h CTL45  short stop 1.5ATR exit swing  n=  300 win 43% avg +0.08R PF 1.14 DD -27R | tuned part: win 37% -0.10R | unseen part: win 50% +0.28R | 0.4/day
+4h CTL45  short stop 2.5ATR exit swing  n=  291 win 56% avg +0.10R PF 1.28 DD -20R | tuned part: win 49% -0.04R | unseen part: win 64% +0.28R | 0.4/day
+4h CTL56  short stop 4  ATR exit 1R     n=  148 win 62% avg +0.18R PF 1.75 DD -6R | tuned part: win 61% +0.10R | unseen part: win 64% +0.27R | 0.2/day
+4h BRKOUT long  stop 1.5ATR exit half1R n=  864 win 50% avg +0.16R PF 1.30 DD -65R | tuned part: win 50% +0.07R | unseen part: win 49% +0.26R | 1.2/day
+4h FIB50  short stop 2.5ATR exit swing  n=  232 win 56% avg +0.10R PF 1.27 DD -18R | tuned part: win 51% -0.05R | unseen part: win 62% +0.26R | 0.3/day
+4h FIB50  short stop 4  ATR exit 1R     n=  175 win 62% avg +0.17R PF 1.77 DD -6R | tuned part: win 60% +0.09R | unseen part: win 64% +0.26R | 0.2/day
+4h FIB38  short stop 2.5ATR exit 1R     n=  381 win 64% avg +0.19R PF 1.57 DD -14R | tuned part: win 60% +0.13R | unseen part: win 67% +0.25R | 0.5/day
+4h CTL45  short stop 2.5ATR exit 1R     n=  291 win 56% avg +0.09R PF 1.24 DD -19R | tuned part: win 49% -0.05R | unseen part: win 64% +0.25R | 0.4/day
+
+Each strategy's best version (by unseen-part average R):
+1h RSI2   short stop 2.5ATR exit 1R     n= 4315 win 51% avg -0.03R PF 0.94 DD -301R | tuned part: win 50% -0.05R | unseen part: win 52% +0.01R | 11.8/day
+1h BBFADE short stop 4  ATR exit 1R     n= 1623 win 50% avg -0.04R PF 0.88 DD -132R | tuned part: win 51% -0.05R | unseen part: win 49% -0.02R | 4.4/day
+1h EMAPB  short stop 2.5ATR exit 1R     n= 3610 win 50% avg -0.03R PF 0.93 DD -297R | tuned part: win 48% -0.07R | unseen part: win 54% +0.03R | 9.9/day
+1h RANGE  short stop 4  ATR exit 1R     n= 1780 win 49% avg -0.06R PF 0.85 DD -142R | tuned part: win 47% -0.09R | unseen part: win 53% +0.00R | 4.9/day
+1h BRKOUT short stop 1.5ATR exit own    n= 2405 win 32% avg -0.06R PF 0.90 DD -348R | tuned part: win 31% -0.13R | unseen part: win 33% +0.05R | 6.6/day
+1h FIB38  short stop 4  ATR exit 0.5R   n=  961 win 56% avg -0.05R PF 0.81 DD -78R | tuned part: win 54% -0.10R | unseen part: win 59% +0.01R | 2.6/day
+1h FIB50  short stop 4  ATR exit 1R     n=  679 win 52% avg -0.01R PF 0.97 DD -43R | tuned part: win 49% -0.06R | unseen part: win 55% +0.07R | 1.9/day
+1h FIB62  short stop 1.5ATR exit swing  n=  449 win 39% avg +0.02R PF 1.03 DD -58R | tuned part: win 35% -0.11R | unseen part: win 45% +0.20R | 1.2/day
+1h FIB79  short stop 2.5ATR exit swing  n=  235 win 42% avg -0.12R PF 0.76 DD -44R | tuned part: win 35% -0.26R | unseen part: win 52% +0.09R | 0.6/day
+1h CTL45  short stop 4  ATR exit 1R     n=  774 win 50% avg -0.03R PF 0.89 DD -61R | tuned part: win 47% -0.10R | unseen part: win 53% +0.06R | 2.1/day
+1h CTL56  short stop 2.5ATR exit swing  n=  541 win 51% avg +0.02R PF 1.04 DD -47R | tuned part: win 47% -0.10R | unseen part: win 56% +0.17R | 1.5/day
+1h CTL70  short stop 1.5ATR exit swing  n=  353 win 37% avg -0.08R PF 0.88 DD -81R | tuned part: win 30% -0.30R | unseen part: win 46% +0.22R | 1.0/day
+1h X820   short stop 1.5ATR exit own    n= 3438 win 25% avg -0.05R PF 0.89 DD -386R | tuned part: win 23% -0.14R | unseen part: win 27% +0.07R | 9.4/day
+1h PB20   short stop 2.5ATR exit half1R n= 3461 win 50% avg -0.04R PF 0.90 DD -338R | tuned part: win 47% -0.09R | unseen part: win 54% +0.03R | 9.5/day
+1h PB8    short stop 1.5ATR exit own    n= 4361 win 28% avg -0.03R PF 0.94 DD -447R | tuned part: win 27% -0.09R | unseen part: win 29% +0.06R | 11.9/day
+4h RSI2   short stop 4  ATR exit 1R     n= 1330 win 53% avg +0.02R PF 1.05 DD -59R | tuned part: win 49% -0.05R | unseen part: win 58% +0.11R | 1.8/day
+4h BBFADE short stop 4  ATR exit 1R     n=  664 win 58% avg +0.08R PF 1.25 DD -32R | tuned part: win 56% +0.04R | unseen part: win 62% +0.13R | 0.9/day
+4h EMAPB  short stop 4  ATR exit 1R     n= 1098 win 56% avg +0.06R PF 1.20 DD -38R | tuned part: win 53% -0.00R | unseen part: win 59% +0.13R | 1.5/day
+4h RANGE  long  stop 4  ATR exit 1R     n=  622 win 48% avg -0.01R PF 0.96 DD -44R | tuned part: win 46% -0.04R | unseen part: win 50% +0.02R | 0.9/day
+4h BRKOUT long  stop 1.5ATR exit own    n=  831 win 28% avg +0.42R PF 1.63 DD -102R | tuned part: win 30% +0.23R | unseen part: win 26% +0.64R | 1.1/day
+4h FIB38  short stop 2.5ATR exit 1R     n=  381 win 64% avg +0.19R PF 1.57 DD -14R | tuned part: win 60% +0.13R | unseen part: win 67% +0.25R | 0.5/day
+4h FIB50  short stop 1.5ATR exit swing  n=  242 win 45% avg +0.10R PF 1.19 DD -30R | tuned part: win 40% -0.11R | unseen part: win 50% +0.33R | 0.3/day
+4h FIB62  short stop 2.5ATR exit swing  n=  158 win 53% avg +0.15R PF 1.40 DD -12R | tuned part: win 50% +0.08R | unseen part: win 58% +0.25R | 0.2/day
+4h FIB79  short stop 2.5ATR exit 1R     n=   76 win 49% avg -0.02R PF 0.95 DD -7R | tuned part: win 48% -0.03R | unseen part: win 50% -0.02R | 0.1/day
+4h CTL45  short stop 1.5ATR exit swing  n=  300 win 43% avg +0.08R PF 1.14 DD -27R | tuned part: win 37% -0.10R | unseen part: win 50% +0.28R | 0.4/day
+4h CTL56  short stop 1.5ATR exit swing  n=  201 win 48% avg +0.18R PF 1.34 DD -18R | tuned part: win 42% +0.02R | unseen part: win 54% +0.38R | 0.3/day
+4h CTL70  short stop 4  ATR exit 1R     n=   90 win 54% avg +0.06R PF 1.21 DD -7R | tuned part: win 58% +0.08R | unseen part: win 48% +0.02R | 0.1/day
+4h X820   long  stop 2.5ATR exit own    n=  886 win 24% avg +0.16R PF 1.47 DD -56R | tuned part: win 24% +0.02R | unseen part: win 25% +0.32R | 1.2/day
+4h PB20   short stop 4  ATR exit 1R     n= 1149 win 54% avg +0.03R PF 1.11 DD -45R | tuned part: win 50% -0.03R | unseen part: win 59% +0.12R | 1.6/day
+4h PB8    long  stop 1.5ATR exit own    n= 1145 win 27% avg +0.13R PF 1.24 DD -42R | tuned part: win 27% +0.10R | unseen part: win 27% +0.16R | 1.6/day
+
+FIBONACCI vs LOOK-ALIKE LEVELS (same rules; 38/50/62/79 are Fibonacci, 45/56/70 are controls):
+  1h, exit at the old high/low, stop 2.5 ATR, both directions:
+    1h FIB38  both  stop 2.5ATR exit swing  n= 1967 win 49% avg -0.09R PF 0.79 DD -184R | tuned part: win 49% -0.09R | unseen part: win 48% -0.09R | 5.4/day
+    1h CTL45  both  stop 2.5ATR exit swing  n= 1596 win 47% avg -0.09R PF 0.80 DD -150R | tuned part: win 47% -0.09R | unseen part: win 46% -0.10R | 4.4/day
+    1h FIB50  both  stop 2.5ATR exit swing  n= 1346 win 47% avg -0.06R PF 0.86 DD -122R | tuned part: win 46% -0.06R | unseen part: win 47% -0.05R | 3.7/day
+    1h CTL56  both  stop 2.5ATR exit swing  n= 1063 win 48% avg -0.03R PF 0.92 DD -84R | tuned part: win 46% -0.09R | unseen part: win 51% +0.05R | 2.9/day
+    1h FIB62  both  stop 2.5ATR exit swing  n=  828 win 49% avg -0.03R PF 0.92 DD -96R | tuned part: win 45% -0.11R | unseen part: win 56% +0.10R | 2.3/day
+    1h CTL70  both  stop 2.5ATR exit swing  n=  652 win 46% avg -0.07R PF 0.85 DD -81R | tuned part: win 43% -0.14R | unseen part: win 50% +0.05R | 1.8/day
+    1h FIB79  both  stop 2.5ATR exit swing  n=  410 win 45% avg -0.06R PF 0.88 DD -43R | tuned part: win 43% -0.12R | unseen part: win 49% +0.06R | 1.1/day
+  1h, exit 1R, stop 2.5 ATR, both directions:
+    1h FIB38  both  stop 2.5ATR exit 1R     n= 1962 win 48% avg -0.07R PF 0.84 DD -149R | tuned part: win 48% -0.07R | unseen part: win 47% -0.08R | 5.4/day
+    1h CTL45  both  stop 2.5ATR exit 1R     n= 1599 win 47% avg -0.09R PF 0.81 DD -143R | tuned part: win 47% -0.09R | unseen part: win 46% -0.08R | 4.4/day
+    1h FIB50  both  stop 2.5ATR exit 1R     n= 1346 win 48% avg -0.06R PF 0.86 DD -119R | tuned part: win 48% -0.07R | unseen part: win 48% -0.04R | 3.7/day
+    1h CTL56  both  stop 2.5ATR exit 1R     n= 1062 win 49% avg -0.05R PF 0.89 DD -84R | tuned part: win 48% -0.09R | unseen part: win 52% +0.02R | 2.9/day
+    1h FIB62  both  stop 2.5ATR exit 1R     n=  829 win 52% avg -0.02R PF 0.95 DD -79R | tuned part: win 48% -0.09R | unseen part: win 59% +0.10R | 2.3/day
+    1h CTL70  both  stop 2.5ATR exit 1R     n=  652 win 49% avg -0.07R PF 0.84 DD -68R | tuned part: win 46% -0.12R | unseen part: win 53% -0.00R | 1.8/day
+    1h FIB79  both  stop 2.5ATR exit 1R     n=  410 win 50% avg -0.05R PF 0.89 DD -34R | tuned part: win 49% -0.05R | unseen part: win 50% -0.05R | 1.1/day
+  4h, exit at the old high/low, stop 2.5 ATR, both directions:
+    4h FIB38  both  stop 2.5ATR exit swing  n=  692 win 56% avg +0.08R PF 1.21 DD -24R | tuned part: win 53% +0.05R | unseen part: win 60% +0.11R | 0.9/day
+    4h CTL45  both  stop 2.5ATR exit swing  n=  527 win 50% avg +0.01R PF 1.03 DD -35R | tuned part: win 46% -0.06R | unseen part: win 55% +0.10R | 0.7/day
+    4h FIB50  both  stop 2.5ATR exit swing  n=  407 win 50% avg +0.01R PF 1.03 DD -31R | tuned part: win 46% -0.09R | unseen part: win 55% +0.12R | 0.6/day
+    4h CTL56  both  stop 2.5ATR exit swing  n=  333 win 51% avg +0.05R PF 1.13 DD -23R | tuned part: win 48% -0.02R | unseen part: win 54% +0.13R | 0.5/day
+    4h FIB62  both  stop 2.5ATR exit swing  n=  277 win 50% avg +0.07R PF 1.17 DD -13R | tuned part: win 50% +0.03R | unseen part: win 49% +0.11R | 0.4/day
+    4h CTL70  both  stop 2.5ATR exit swing  n=  204 win 44% avg -0.04R PF 0.90 DD -29R | tuned part: win 50% +0.08R | unseen part: win 36% -0.21R | 0.3/day
+    4h FIB79  both  stop 2.5ATR exit swing  n=  139 win 43% avg -0.08R PF 0.85 DD -25R | tuned part: win 52% +0.09R | unseen part: win 32% -0.30R | 0.2/day
+  4h, exit 1R, stop 2.5 ATR, both directions:
+    4h FIB38  both  stop 2.5ATR exit 1R     n=  689 win 54% avg +0.06R PF 1.17 DD -21R | tuned part: win 51% +0.02R | unseen part: win 58% +0.11R | 0.9/day
+    4h CTL45  both  stop 2.5ATR exit 1R     n=  529 win 50% avg -0.00R PF 0.99 DD -40R | tuned part: win 47% -0.07R | unseen part: win 54% +0.08R | 0.7/day
+    4h FIB50  both  stop 2.5ATR exit 1R     n=  409 win 52% avg +0.00R PF 1.00 DD -27R | tuned part: win 48% -0.07R | unseen part: win 55% +0.07R | 0.6/day
+    4h CTL56  both  stop 2.5ATR exit 1R     n=  333 win 53% avg +0.06R PF 1.16 DD -15R | tuned part: win 50% +0.01R | unseen part: win 56% +0.12R | 0.5/day
+    4h FIB62  both  stop 2.5ATR exit 1R     n=  277 win 53% avg +0.04R PF 1.11 DD -11R | tuned part: win 52% +0.02R | unseen part: win 53% +0.06R | 0.4/day
+    4h CTL70  both  stop 2.5ATR exit 1R     n=  204 win 47% avg -0.03R PF 0.94 DD -23R | tuned part: win 53% +0.07R | unseen part: win 40% -0.15R | 0.3/day
+    4h FIB79  both  stop 2.5ATR exit 1R     n=  139 win 47% avg -0.08R PF 0.84 DD -19R | tuned part: win 54% +0.04R | unseen part: win 38% -0.23R | 0.2/day
+  1h overall: Fibonacci levels win 52%, -0.07R/trade · look-alike levels win 51%, -0.08R/trade
+  4h overall: Fibonacci levels win 56%, +0.03R/trade · look-alike levels win 54%, -0.01R/trade
+
+8 / 20 / 200 EMAs (X820 = 8 crosses 20 with the 200; PB20 = dip to EMA 20 in a stacked trend; PB8 = dip to EMA 8):
+  1h X820   short stop 1.5ATR exit own    n= 3438 win 25% avg -0.05R PF 0.89 DD -386R | tuned part: win 23% -0.14R | unseen part: win 27% +0.07R | 9.4/day
+  1h X820   short stop 2.5ATR exit own    n= 3406 win 26% avg -0.03R PF 0.91 DD -243R | tuned part: win 24% -0.09R | unseen part: win 29% +0.07R | 9.3/day
+  1h X820   short stop 4  ATR exit own    n= 3324 win 26% avg -0.02R PF 0.90 DD -150R | tuned part: win 24% -0.06R | unseen part: win 28% +0.04R | 9.1/day
+  1h PB20   short stop 2.5ATR exit half1R n= 3461 win 50% avg -0.04R PF 0.90 DD -338R | tuned part: win 47% -0.09R | unseen part: win 54% +0.03R | 9.5/day
+  1h PB20   short stop 2.5ATR exit 1R     n= 3681 win 50% avg -0.04R PF 0.91 DD -301R | tuned part: win 48% -0.07R | unseen part: win 53% +0.01R | 10.1/day
+  1h PB20   short stop 4  ATR exit 0.5R   n= 3650 win 58% avg -0.03R PF 0.89 DD -221R | tuned part: win 56% -0.05R | unseen part: win 62% +0.01R | 10.0/day
+  1h PB8    short stop 1.5ATR exit own    n= 4361 win 28% avg -0.03R PF 0.94 DD -447R | tuned part: win 27% -0.09R | unseen part: win 29% +0.06R | 11.9/day
+  1h PB8    short stop 2.5ATR exit 1R     n= 4363 win 52% avg +0.01R PF 1.01 DD -220R | tuned part: win 51% -0.02R | unseen part: win 54% +0.04R | 12.0/day
+  1h PB8    short stop 2.5ATR exit half1R n= 3571 win 52% avg -0.01R PF 0.99 DD -247R | tuned part: win 50% -0.04R | unseen part: win 54% +0.04R | 9.8/day
+  4h X820   long  stop 2.5ATR exit own    n=  886 win 24% avg +0.16R PF 1.47 DD -56R | tuned part: win 24% +0.02R | unseen part: win 25% +0.32R | 1.2/day
+  4h X820   long  stop 2.5ATR exit half1R n=  730 win 46% avg +0.07R PF 1.15 DD -58R | tuned part: win 45% -0.02R | unseen part: win 47% +0.18R | 1.0/day
+  4h X820   both  stop 2.5ATR exit own    n= 2261 win 29% avg +0.05R PF 1.18 DD -67R | tuned part: win 28% +0.00R | unseen part: win 29% +0.12R | 3.1/day
+  4h PB20   short stop 4  ATR exit 1R     n= 1149 win 54% avg +0.03R PF 1.11 DD -45R | tuned part: win 50% -0.03R | unseen part: win 59% +0.12R | 1.6/day
+  4h PB20   long  stop 1.5ATR exit own    n= 1566 win 24% avg +0.09R PF 1.22 DD -68R | tuned part: win 24% +0.08R | unseen part: win 23% +0.11R | 2.1/day
+  4h PB20   short stop 2.5ATR exit 1R     n= 1585 win 54% avg +0.04R PF 1.10 DD -64R | tuned part: win 51% -0.00R | unseen part: win 57% +0.10R | 2.2/day
+  4h PB8    long  stop 1.5ATR exit own    n= 1145 win 27% avg +0.13R PF 1.24 DD -42R | tuned part: win 27% +0.10R | unseen part: win 27% +0.16R | 1.6/day
+  4h PB8    long  stop 2.5ATR exit own    n= 1018 win 28% avg +0.07R PF 1.19 DD -38R | tuned part: win 28% +0.06R | unseen part: win 28% +0.08R | 1.4/day
+  4h PB8    short stop 4  ATR exit 1R     n= 1221 win 51% avg +0.02R PF 1.06 DD -48R | tuned part: win 49% -0.02R | unseen part: win 54% +0.08R | 1.7/day
+
+BREAKOUT HYBRID (half at 1R, stop to entry, rest trails on EMA 20):
+  1h BRKOUT long  stop 1.5ATR exit half1R n= 2260 win 50% avg -0.01R PF 0.99 DD -138R | tuned part: win 51% +0.03R | unseen part: win 48% -0.08R | 6.2/day
+  1h BRKOUT long  stop 2.5ATR exit half1R n= 1984 win 50% avg -0.01R PF 0.99 DD -115R | tuned part: win 52% +0.05R | unseen part: win 46% -0.10R | 5.4/day
+  1h BRKOUT long  stop 4  ATR exit half1R n= 1791 win 46% avg -0.02R PF 0.95 DD -102R | tuned part: win 48% +0.03R | unseen part: win 41% -0.12R | 4.9/day
+  1h BRKOUT short stop 1.5ATR exit half1R n= 2477 win 52% avg -0.05R PF 0.90 DD -291R | tuned part: win 49% -0.11R | unseen part: win 55% +0.05R | 6.8/day
+  1h BRKOUT short stop 2.5ATR exit half1R n= 2195 win 51% avg -0.03R PF 0.94 DD -186R | tuned part: win 50% -0.06R | unseen part: win 53% +0.03R | 6.0/day
+  1h BRKOUT short stop 4  ATR exit half1R n= 2045 win 48% avg -0.04R PF 0.88 DD -142R | tuned part: win 48% -0.05R | unseen part: win 48% -0.02R | 5.6/day
+  1h BRKOUT both  stop 1.5ATR exit half1R n= 4737 win 51% avg -0.03R PF 0.95 DD -268R | tuned part: win 50% -0.04R | unseen part: win 52% -0.01R | 13.0/day
+  1h BRKOUT both  stop 2.5ATR exit half1R n= 4179 win 50% avg -0.02R PF 0.96 DD -160R | tuned part: win 51% -0.01R | unseen part: win 50% -0.03R | 11.4/day
+  1h BRKOUT both  stop 4  ATR exit half1R n= 3836 win 47% avg -0.03R PF 0.92 DD -175R | tuned part: win 48% -0.01R | unseen part: win 45% -0.06R | 10.5/day
+  4h BRKOUT long  stop 1.5ATR exit half1R n=  864 win 50% avg +0.16R PF 1.30 DD -65R | tuned part: win 50% +0.07R | unseen part: win 49% +0.26R | 1.2/day
+  4h BRKOUT long  stop 2.5ATR exit half1R n=  720 win 49% avg +0.12R PF 1.26 DD -43R | tuned part: win 49% +0.03R | unseen part: win 49% +0.24R | 1.0/day
+  4h BRKOUT long  stop 4  ATR exit half1R n=  568 win 48% avg +0.08R PF 1.21 DD -22R | tuned part: win 48% +0.06R | unseen part: win 49% +0.10R | 0.8/day
+  4h BRKOUT short stop 1.5ATR exit half1R n= 1046 win 52% avg -0.01R PF 0.97 DD -62R | tuned part: win 54% +0.01R | unseen part: win 50% -0.04R | 1.4/day
+  4h BRKOUT short stop 2.5ATR exit half1R n=  888 win 51% avg +0.02R PF 1.04 DD -59R | tuned part: win 53% +0.03R | unseen part: win 50% -0.00R | 1.2/day
+  4h BRKOUT short stop 4  ATR exit half1R n=  660 win 52% avg +0.04R PF 1.12 DD -33R | tuned part: win 54% +0.06R | unseen part: win 50% +0.01R | 0.9/day
+  4h BRKOUT both  stop 1.5ATR exit half1R n= 1910 win 51% avg +0.06R PF 1.13 DD -76R | tuned part: win 52% +0.04R | unseen part: win 50% +0.09R | 2.6/day
+  4h BRKOUT both  stop 2.5ATR exit half1R n= 1608 win 50% avg +0.06R PF 1.15 DD -66R | tuned part: win 51% +0.03R | unseen part: win 50% +0.11R | 2.2/day
+  4h BRKOUT both  stop 4  ATR exit half1R n= 1228 win 50% avg +0.06R PF 1.17 DD -44R | tuned part: win 51% +0.06R | unseen part: win 50% +0.05R | 1.7/day
+
+Took 2 min.
+2027-01-02T06:47:21.529Z published data/algobt-report.txt: 200
