@@ -223,7 +223,10 @@ if (!WS) { console.log("No WebSocket available: run  cg update  to install it. L
 else {
 load(); resubscribe();
 setInterval(() => {
-  try { if (fs.statSync(SELF).mtimeMs !== selfM) { log("watch.js updated, restarting"); process.exit(0); } } catch (e) {}
+  // restarting stops every process this service started (backtests too), so wait until no backtest is running
+  try { if (fs.statSync(SELF).mtimeMs !== selfM) { let busyJob = false; try { const r = JSON.parse(fs.readFileSync(path.join(__dirname, "job-running.json"), "utf8")); busyJob = !!(r.pid && alive(r.pid)); } catch (e) {}
+    if (busyJob) { if (!global.__toldWait) { log("watch.js updated; restarting after the running backtest finishes"); global.__toldWait = true; } }
+    else { log("watch.js updated, restarting"); process.exit(0); } } } catch (e) {}
   if (load()) resubscribe();
   // reconnect a dropped stream
   for (const k of Object.keys(socks)) if (socks[k].ws && Date.now() - (socks[k].last || socks[k].at) > 120e3) { log(`${k} stream quiet for 2 minutes, reconnecting`); try { socks[k].ws.close(); } catch (e) {} socks[k].ws = null; }

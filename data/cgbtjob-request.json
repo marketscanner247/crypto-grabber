@@ -1,1 +1,1 @@
-{"id":"2027-01-02-c","set":"e","tfs":"15m,1h,4h","days":120,"top":30,"note":"rerun of E0-E8 after the stuck run b is stopped"}
+{"id":"2027-01-02-d","set":"e","tfs":"15m,1h,4h","days":120,"top":30,"note":"rerun: run c was stopped by a watcher restart"}
