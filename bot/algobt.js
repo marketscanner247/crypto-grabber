@@ -68,11 +68,14 @@ function adx(d, n) {
 // that closes back on the trend side → enter. CTLxx: the same rule at non-Fibonacci levels, as a control: if Fibonacci
 // levels are special they should beat these.
 const FIBS = { FIB38: 0.382, FIB50: 0.5, FIB62: 0.618, FIB79: 0.786, CTL45: 0.45, CTL56: 0.56, CTL70: 0.70 };
-const STRATS = ["RSI2", "BBFADE", "EMAPB", "RANGE", "BRKOUT", ...Object.keys(FIBS)], STOPS = [1.5, 2.5, 4], MAXB = 24;
-const EXITS_OF = s => FIBS[s] ? ["swing", "0.5R", "1R"] : s === "BRKOUT" ? ["own", "0.5R", "1R", "half1R"] : ["own", "0.5R", "1R"];
+// 8/20/200 EMAs: X820 = EMA 8 crosses EMA 20 on the EMA 200's side; PB20 = stacked 8 > 20 > 200, price dips to EMA 20
+// and closes back above; PB8 = same but only a dip to EMA 8 (strong trends). Own exit: close back through EMA 20.
+const E820 = ["X820", "PB20", "PB8"];
+const STRATS = ["RSI2", "BBFADE", "EMAPB", "RANGE", "BRKOUT", ...Object.keys(FIBS), ...E820], STOPS = [1.5, 2.5, 4], MAXB = 24;
+const EXITS_OF = s => FIBS[s] ? ["swing", "0.5R", "1R"] : s === "BRKOUT" || E820.includes(s) ? ["own", "0.5R", "1R", "half1R"] : ["own", "0.5R", "1R"];
 const EXITS = ["own", "swing", "0.5R", "1R", "half1R"];
 function run(d) {
-  const N = d.c.length, c = d.c, e5 = ema(c, 5), e20 = ema(c, 20), e50 = ema(c, 50), e200 = ema(c, 200), r2 = rsi(c, 2), A = atr(d, 14), X = adx(d, 14);
+  const N = d.c.length, c = d.c, e8 = ema(c, 8), e5 = ema(c, 5), e20 = ema(c, 20), e50 = ema(c, 50), e200 = ema(c, 200), r2 = rsi(c, 2), A = atr(d, 14), X = adx(d, 14);
   const bm = sma(c, 20), bs = stdev(c, 20, bm), T = [], busy = {};
   for (let i = 210; i < N - 1; i++) {
     const sig = [];
@@ -86,6 +89,14 @@ function run(d) {
     for (let k = i - 55; k < i; k++) { hh55 = Math.max(hh55, d.h[k]); ll55 = Math.min(ll55, d.l[k]); }
     if (X[i] < 20 && d.l[i] < ll && c[i] > ll) sig.push(["RANGE", 1]); if (X[i] < 20 && d.h[i] > hh && c[i] < hh) sig.push(["RANGE", -1]);
     if (tr === 1 && c[i] > hh55) sig.push(["BRKOUT", 1]); if (tr === -1 && c[i] < ll55) sig.push(["BRKOUT", -1]);
+    // 8 / 20 / 200
+    if (e8[i] > e20[i] && e8[i - 1] <= e20[i - 1] && c[i] > e200[i]) sig.push(["X820", 1]);
+    if (e8[i] < e20[i] && e8[i - 1] >= e20[i - 1] && c[i] < e200[i]) sig.push(["X820", -1]);
+    const up3 = e8[i] > e20[i] && e20[i] > e200[i], dn3 = e8[i] < e20[i] && e20[i] < e200[i];
+    if (up3 && d.l[i] <= e20[i] && c[i] > e20[i] && c[i] > d.o[i]) sig.push(["PB20", 1]);
+    if (dn3 && d.h[i] >= e20[i] && c[i] < e20[i] && c[i] < d.o[i]) sig.push(["PB20", -1]);
+    if (up3 && d.l[i] <= e8[i] && d.l[i] > e20[i] && c[i] > e8[i] && c[i] > d.o[i]) sig.push(["PB8", 1]);
+    if (dn3 && d.h[i] >= e8[i] && d.h[i] < e20[i] && c[i] < e8[i] && c[i] < d.o[i]) sig.push(["PB8", -1]);
     // the last impulse: highest high and lowest low of the previous 60 candles, in trend order
     let H = -Infinity, ih = -1, Lo = Infinity, il = -1;
     for (let k = i - 60; k < i; k++) { if (d.h[k] > H) { H = d.h[k]; ih = k; } if (d.l[k] < Lo) { Lo = d.l[k]; il = k; } }
@@ -119,6 +130,7 @@ function run(d) {
         else {   // the strategy's own exit, at the close
           const out = s === "RSI2" ? (dir === 1 ? c[j] > e5[j] : c[j] < e5[j]) : s === "BBFADE" ? (dir === 1 ? c[j] >= bm[j] : c[j] <= bm[j])
             : s === "RANGE" ? (dir === 1 ? c[j] >= mid : c[j] <= mid) : s === "EMAPB" ? (dir === 1 ? c[j] < e50[j] || d.h[j] >= entry + 2 * risk : c[j] > e50[j] || d.l[j] <= entry - 2 * risk)
+            : E820.includes(s) ? (dir === 1 ? c[j] < e20[j] : c[j] > e20[j])
             : (dir === 1 ? c[j] < e20[j] : c[j] > e20[j]);
           if (out) { R = s === "EMAPB" && (dir === 1 ? d.h[j] >= entry + 2 * risk : d.l[j] <= entry - 2 * risk) ? 2 : (c[j] - entry) * dir / risk; break; }
         }
@@ -177,6 +189,8 @@ const f = v => (v >= 0 ? "+" : "") + v.toFixed(2);
   }
   const avgOf = (pre, tf) => { const q = rows.filter(x => x.tf === tf && x.s.startsWith(pre) && x.dir === "both"); const n = q.reduce((a, x) => a + x.all.n, 0); return n ? { n, avg: q.reduce((a, x) => a + x.all.avg * x.all.n, 0) / n, win: q.reduce((a, x) => a + x.all.win * x.all.n, 0) / n } : null; };
   for (const tf of ["1h", "4h"]) { const F = avgOf("FIB", tf), C = avgOf("CTL", tf); if (F && C) L.push(`  ${tf} overall: Fibonacci levels win ${(F.win * 100).toFixed(0)}%, ${f(F.avg)}R/trade · look-alike levels win ${(C.win * 100).toFixed(0)}%, ${f(C.avg)}R/trade`); }
+  L.push("", "8 / 20 / 200 EMAs (X820 = 8 crosses 20 with the 200; PB20 = dip to EMA 20 in a stacked trend; PB8 = dip to EMA 8):");
+  for (const tf of ["1h", "4h"]) for (const st8 of E820) { const q = rows.filter(r => r.tf === tf && r.s === st8).sort((a, b) => b.oos.avg - a.oos.avg); for (const r of q.slice(0, 3)) L.push("  " + line(r)); }
   L.push("", "BREAKOUT HYBRID (half at 1R, stop to entry, rest trails on EMA 20):");
   for (const tf of ["1h", "4h"]) for (const dir of ["long", "short", "both"]) for (const k of STOPS) { const r = rows.find(x => x.tf === tf && x.s === "BRKOUT" && x.ex === "half1R" && x.k === k && x.dir === dir); if (r) L.push("  " + line(r)); }
   L.push("", `Took ${Math.round((Date.now() - t0) / 60000)} min.`);
