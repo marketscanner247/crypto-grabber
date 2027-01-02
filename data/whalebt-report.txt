@@ -1,0 +1,58 @@
+WHALE BACKTEST · 2027-01-02T10:30Z · 21 closed trades (last 30 days), 579 skipped
+Large market orders on Binance in the 60 / 15 minutes before each entry. "with" = big orders leaned the trade's way
+(net ≥20% of large-order volume), "against" = the other way, "none" = balanced or no large orders. R as recorded (before fees).
+
+ALL TRADES                         n=  21  win 57%  avg +0.22R
+
+Threshold tiered, window 60m:
+  whales WITH the trade              n=   7  win 57%  avg +0.22R
+  whales AGAINST the trade           n=   6  win 50%  avg +0.22R
+  no clear whale lean                n=   8  win 63%  avg +0.23R
+  skip only AGAINST (the rest)       n=  15  win 60%  avg +0.22R
+
+Threshold tiered, window 15m:
+  whales WITH the trade              n=   3  win 33%  avg -0.93R
+  whales AGAINST the trade           n=   3  win 67%  avg +0.03R
+  no clear whale lean                n=  15  win 60%  avg +0.49R
+  skip only AGAINST (the rest)       n=  18  win 56%  avg +0.26R
+
+Threshold $50K, window 60m:
+  whales WITH the trade              n=   2  win  0%  avg -1.50R
+  whales AGAINST the trade           n=   2  win 50%  avg +0.05R
+  no clear whale lean                n=  17  win 65%  avg +0.45R
+  skip only AGAINST (the rest)       n=  19  win 58%  avg +0.24R
+
+Threshold $50K, window 15m:
+  whales WITH the trade              n=   2  win  0%  avg -1.50R
+  whales AGAINST the trade           –
+  no clear whale lean                n=  19  win 63%  avg +0.41R
+  skip only AGAINST (the rest)       n=  21  win 57%  avg +0.22R
+
+Threshold $100K, window 60m:
+  whales WITH the trade              n=   1  win  0%  avg -1.50R
+  whales AGAINST the trade           n=   2  win  0%  avg -1.35R
+  no clear whale lean                n=  18  win 67%  avg +0.49R
+  skip only AGAINST (the rest)       n=  19  win 63%  avg +0.39R
+
+Threshold $100K, window 15m:
+  whales WITH the trade              n=   1  win  0%  avg -1.50R
+  whales AGAINST the trade           n=   1  win  0%  avg -1.50R
+  no clear whale lean                n=  19  win 63%  avg +0.41R
+  skip only AGAINST (the rest)       n=  20  win 60%  avg +0.31R
+
+Threshold $250K, window 60m:
+  whales WITH the trade              –
+  whales AGAINST the trade           –
+  no clear whale lean                n=  21  win 57%  avg +0.22R
+  skip only AGAINST (the rest)       n=  21  win 57%  avg +0.22R
+
+Threshold $250K, window 15m:
+  whales WITH the trade              –
+  whales AGAINST the trade           –
+  no clear whale lean                n=  21  win 57%  avg +0.22R
+  skip only AGAINST (the rest)       n=  21  win 57%  avg +0.22R
+
+By channel and direction (tiered, 60m):
+
+No split with 30+ trades on both sides.
+Took 91 min.
