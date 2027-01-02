@@ -78,6 +78,12 @@ async function send(html) {
   const cand = small.map(c => { const a = ago(c); return { ...c, ch1: a ? (c.px / a.px - 1) * 100 : null, oi1: a && a.oi && c.oi ? (c.oi / a.oi - 1) * 100 : null }; })
     .filter(c => c.ch1 != null ? Math.abs(c.ch1) >= 10 : false)
     .sort((a, b) => Math.abs(b.ch1) - Math.abs(a.ch1)).slice(0, MAXCHK);
+  // spot volume per coin (Binance spot, Bybit spot as a fallback): a pump with little or no spot buying is futures-driven
+  let spot = null;
+  if (cand.length) {
+    try { spot = Object.fromEntries((await jget("https://data-api.binance.vision/api/v3/ticker/24hr")).filter(x => /USDT$/.test(x.symbol)).map(x => [x.symbol, +x.quoteVolume])); }
+    catch (e) { try { spot = Object.fromEntries((await jget(`${BYBIT}/tickers?category=spot`)).result.list.filter(x => /USDT$/.test(x.symbol)).map(x => [x.symbol, +x.turnover24h])); } catch (e2) { spot = null; } }
+  }
   const msgs = [];
   for (const c of cand) {
     const last = st.sent[c.sym]; if (last && now - last.t < COOL) continue;
@@ -91,12 +97,47 @@ async function send(html) {
     if (Math.abs(move) < MOVE || volx < VOLX) continue;
     const ext = up ? (c.px - lo) / Math.max(1e-12, hi - lo) : (hi - c.px) / Math.max(1e-12, hi - lo);   // 1 = still at the extreme
     const phase = ext >= 0.8 ? (up ? "still near the high" : "still near the low") : ext >= 0.5 ? (up ? "pulling back from the high" : "bouncing off the low") : (up ? "already fading" : "already bouncing hard");
-    const oiTxt = c.oi1 != null ? `open interest ${sg(c.oi1)} in 1h${c.oi1 >= 30 ? " (leverage piling in)" : c.oi1 <= -15 ? " (positions closing)" : ""}` : null;
-    const fTxt = c.fund != null ? `funding ${c.fund >= 0 ? "+" : ""}${c.fund.toFixed(3)}%${Math.abs(c.fund) >= 0.1 ? (c.fund > 0 ? " (longs crowded)" : " (shorts crowded)") : ""}` : null;
-    msgs.push(`🚨 <b>PUMP WATCH · ${esc(c.base)} ${up ? "PUMP" : "DUMP"} ${sg(move)}</b> · info only\n` +
+    // ---- who is driving it: open interest, funding and the long/short account ratio together
+    let fl = null; try { fl = await Promise.race([FLOW.get(c.sym), new Promise(r => setTimeout(() => r(null), 6000))]); } catch (e) {}
+    const ls5 = fl && fl.ls[0], ls24 = fl && fl.ls[3], lsUp = ls5 != null && ls24 != null && ls5 > ls24 * 1.15, lsDn = ls5 != null && ls24 != null && ls5 < ls24 * 0.87;
+    const oi = c.oi1, f = c.fund;
+    // which side is adding: funding decides when it's clear (who pays whom), else the account ratio's drift
+    const side = f != null && f >= 0.03 ? 1 : f != null && f <= -0.01 ? -1 : lsUp ? 1 : lsDn ? -1 : 0;
+    let who;
+    if (oi == null) who = "❔ Open interest not available for this coin";
+    else if (up) {
+      if (oi <= -3) who = `🟠 <b>Short squeeze</b>: open interest ${sg(oi)} in 1h, so shorts are closing, not new buyers coming in. These usually fade once the squeeze is done.`;
+      else if (oi >= 5 && side < 0) who = `🔴 <b>Shorts are piling in against it</b>: open interest ${sg(oi)}${f != null ? `, funding ${f.toFixed(3)}%` : ""}. If price keeps rising they get squeezed (more fuel up); if it stalls, they win.`;
+      else if (oi >= 5) who = `🟢 <b>New longs are building it</b>: open interest ${sg(oi)}${f != null ? `, funding +${Math.max(0, f).toFixed(3)}%` : ""}. Leverage is chasing; if buying stops, these longs get flushed fast.`;
+      else who = `⚪ <b>Little leverage change</b> (open interest ${sg(oi)}): mostly spot buying, the healthier kind of pump.`;
+    } else {
+      if (oi <= -3) who = `🟣 <b>Long flush</b>: open interest ${sg(oi)} in 1h, longs are being closed or liquidated. Often near the end of the drop.`;
+      else if (oi >= 5 && side > 0) who = `🟢 <b>Longs are buying the dip</b>: open interest ${sg(oi)}. If the drop continues they get liquidated (more fuel down).`;
+      else if (oi >= 5) who = `🔴 <b>New shorts are pushing it down</b>: open interest ${sg(oi)}. The drop has fuel while they keep adding.`;
+      else who = `⚪ <b>Little leverage change</b> (open interest ${sg(oi)}): mostly spot selling.`;
+    }
+    const crowd = ls5 != null ? `\nTraders' accounts: ${ls5 >= 1 ? `${ls5.toFixed(2)} longs per short` : `${(1 / ls5).toFixed(2)} shorts per long`}${lsUp ? " (more traders turning long)" : lsDn ? " (more traders turning short)" : ""}` : "";
+    // ---- fake-pump risk (pumps only): points for the usual signs, minus one for real spot demand
+    let risk = "";
+    if (up) {
+      const sv = spot ? spot[c.base + "USDT"] || spot[c.sym] || 0 : null, ratio = sv != null && c.vol24 > 0 ? sv / c.vol24 : null, R = [];
+      let pts = 0;
+      if (oi != null && oi <= -3) { pts += 2; R.push("shorts closing, not new buyers"); }
+      if (ratio != null && ratio < 0.05) { pts += 2; R.push(sv ? "almost no spot buying (futures-driven)" : "no spot market, futures only"); }
+      else if (ratio != null && ratio < 0.3) { pts += 1; R.push(`spot volume only ${Math.round(ratio * 100)}% of futures`); }
+      if (f != null && f >= 0.1) { pts += 1; R.push(`funding +${f.toFixed(2)}%, longs crowded`); }
+      if (lsUp) { pts += 1; R.push("traders rushing in long (late buyers)"); }
+      if (ext < 0.5) { pts += 1; R.push("already giving the move back"); }
+      if (c.vol24 < 1e7) { pts += 1; R.push(`thin market (${usd(c.vol24)} a day)`); }
+      if (ratio != null && ratio >= 1) { pts -= 1; R.push("spot volume bigger than futures (real buying)"); }
+      const lvl = pts >= 4 ? "🔴 HIGH" : pts >= 2 ? "🟠 MEDIUM" : "🟢 LOW";
+      risk = `\n\n<b>Fake-pump risk: ${lvl}</b>${R.length ? "\n" + R.slice(0, 4).map(x => `• ${x}`).join("\n") : ""}`;
+    }
+    msgs.push(`🚨 <b>PUMP WATCH · ${esc(c.base)} ${up ? "PUMP" : "DUMP"} ${sg(move)}</b>\n<i>info only, not a trade signal</i>\n\n` +
       `${fmtP(up ? lo : hi)} → ${fmtP(c.px)} in under 4h (${sg(c.ch1)} in the last hour), ${phase}\n` +
-      `Volume ${volx.toFixed(0)}× a normal hour · 24h futures volume ${usd(c.vol24)}${[oiTxt, fTxt].filter(Boolean).map(x => " · " + x).join("")}${FLOW.token(c.sym, "")}\n` +
-      `${up ? "Small coins that spike like this often give most of it back. " : ""}Not a trade signal: thin markets, stops can be skipped. Check why: ${links(c.base)}`);
+      `Volume ${volx.toFixed(0)}× a normal hour · ${usd(c.vol24)} futures volume a day\n\n` +
+      `${who}${crowd}${risk}\n\n` +
+      `Thin markets: stops can be skipped. Check why: ${links(c.base)}`);
     st.sent[c.sym] = { t: now, up, lo, hi: up ? Math.max(hi, c.px) : hi, from: up ? lo : hi, px: c.px, base: c.base, dumped: false };
   }
   // follow-up: a flagged pump that has given back half its move within 24h
