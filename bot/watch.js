@@ -179,8 +179,29 @@ const JOBS = [["algobt", "algorithm search"], ["predict", "next-day call backtes
 // Jobs run detached (they survive the watcher restarting after an update); bot/job-running.json holds the running
 // job's pid so only one runs at a time. Output goes to bot/job.log.
 const alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return false; } };
+// the last 120 lines of bot/job.log go to data/job-log.txt on GitHub after each job (or when one is stopped)
+async function publishJobLog(note) {
+  if (!GH_TOKEN) return;
+  let txt = ""; try { txt = fs.readFileSync(path.join(__dirname, "job.log"), "utf8").split("\n").slice(-120).join("\n"); } catch (e) {}
+  const p = "data/job-log.txt", H = { authorization: `Bearer ${GH_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "crypto-grabber-watch", "content-type": "application/json" };
+  try { const cur = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${p}?ref=main`, { headers: H }).then(r => r.ok ? r.json() : null).catch(() => null);
+    await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${p}`, { method: "PUT", headers: H, body: JSON.stringify({ message: "jobs: log", content: Buffer.from(`${new Date().toISOString()} ${note}\n\n${txt}`).toString("base64"), sha: cur && cur.sha, branch: "main" }) });
+  } catch (e) { log("job log publish failed:", e.message); }
+}
+const JOB_MAX = { whalebt: 4 * 36e5, default: 90 * 6e4 };   // a job running longer than this is stopped
+let lastJob = null;
 function checkFastReq() {
-  try { const r = JSON.parse(fs.readFileSync(path.join(__dirname, "job-running.json"), "utf8")); if (r.pid && alive(r.pid)) return; } catch (e) {}
+  try { const r = JSON.parse(fs.readFileSync(path.join(__dirname, "job-running.json"), "utf8"));
+    if (r.pid && alive(r.pid)) {
+      if (Date.now() - r.at > (JOB_MAX[r.name] || JOB_MAX.default)) {
+        try { process.kill(-r.pid, "SIGKILL"); } catch (e) { try { process.kill(r.pid, "SIGKILL"); } catch (e2) {} }
+        fs.appendFileSync(path.join(__dirname, "job.log"), `\n${new Date().toISOString()} stopped ${r.name} ${r.id}: ran over its time limit\n`);
+        log(`stopped stuck job ${r.name} ${r.id}`); publishJobLog(`stopped ${r.name} ${r.id} (time limit)`); try { fs.unlinkSync(path.join(__dirname, "job-running.json")); } catch (e) {}
+      }
+      return;
+    }
+    if (lastJob !== r.id + r.pid) { lastJob = r.id + r.pid; publishJobLog(`${r.name} ${r.id} finished`); }
+  } catch (e) {}
   for (const [name, label] of JOBS) {
     let req, last = {};
     try { req = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", `${name}-request.json`), "utf8")); } catch (e) { continue; }

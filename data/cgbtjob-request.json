@@ -1,1 +1,1 @@
-{"id":"2027-01-02-b","set":"e","tfs":"15m,1h,4h","days":120,"top":30,"note":"entry methods incl. shallow edge, single order, liquidity grab, OB-then-sweep fallback"}
+{"id":"2027-01-02-c","set":"e","tfs":"15m,1h,4h","days":120,"top":30,"note":"rerun of E0-E8 after the stuck run b is stopped"}
