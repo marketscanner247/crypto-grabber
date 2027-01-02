@@ -1,1 +1,1 @@
-{"id":"2027-01-02-a","set":"e","tfs":"15m,1h,4h","days":120,"top":30,"note":"entry methods: zone (current), longer window, signal close, near-signal, higher-low break"}
+{"id":"2027-01-02-b","set":"e","tfs":"15m,1h,4h","days":120,"top":30,"note":"entry methods incl. shallow edge, single order, liquidity grab, OB-then-sweep fallback"}

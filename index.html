@@ -1001,6 +1001,7 @@ function levels(d,x,sr,vp,method="ob",tf=null){
     }
     e1=fvg&&!AM.noFvg?fvg.ce:top;e2=mid;if(fvg&&!AM.noFvg)e1src="fair value gap middle";
     if(AM.entry==="mid"){e1=mid;e1src="order block middle";}else if(AM.entry==="e1")e2=e1;
+    else if(AM.entry==="edge"){e1=fvg&&!AM.noFvg?(bull?fvg.hi:fvg.lo):top;e2=e1;e1src=fvg&&!AM.noFvg?"fair value gap edge":"order block top";}
     if(bull?c<=e1:c>=e1){e1=c;atClose=true;e1src="signal close";}
     if(bull?c<=e2:c>=e2)e2=c;
     entry=(e1+e2)/2;
@@ -3104,7 +3105,11 @@ window.cgBacktest=async(o={})=>{
     {name:"E1 zone order open 10 candles",...Z0,trigger:10},
     {name:"E2 enter at the signal close (market) instead of waiting for the zone",...Z0,atSignal:true},
     {name:"E3 signal close only when price is already within 0.5R of the zone, else the zone",...Z0,nearSignal:true},
-    {name:"E4 zone, and if it doesn't fill: enter on the higher-low / lower-high break",...Z0,hlEntry:true}];
+    {name:"E4 zone, and if it doesn't fill: enter on the higher-low / lower-high break",...Z0,hlEntry:true},
+    {name:"E5 one order at the first level only (gap middle or block edge), no second half deeper",...Z0,am:{...Z0.am,entry:"e1"}},
+    {name:"E6 one order at the shallowest level (near edge of the gap, else the block edge)",...Z0,am:{...Z0.am,entry:"edge"}},
+    {name:"E7 liquidity grab: wait for a sweep past the pivot that closes back inside, instead of the block",...Z0,useM:"sweep"},
+    {name:"E8 order block, and if it never fills: the liquidity grab entry",...Z0,fallbackM:"sweep"}];
   const NSET=[2,3,4,5,6,8,10].map(n=>({name:`N${n} zone order open ${n} candles${n===5?" (current)":""}`,...Z0,trigger:n}));
   const BSET=[
     {name:"B0 divergence strategy (current live rules)",...Z0},
@@ -3205,6 +3210,8 @@ window.cgBacktest=async(o={})=>{
       for(const tf of tfs){const x=d[tf];if(!x||x.k.length<({"1w":120,"1M":60}[tf]||300))continue;const id=x.s.id(b);   // crypto has few weekly/monthly candles
         hits.push(...historyHits(x.k,{id,base:b},tf,from,now,pitFor(b,id)));}}
     if(CONFIRM){if(o.progress)console.log(`loaded lower-timeframe candles for ${hits.length} signals…`);await resimLtf(hits);}
+    if(v.useM||v.fallbackM)for(const h of hits){const m=v.useM||v.fallbackM,alt=h.outs&&h.outs[m];if(!alt||!h.plans||!h.plans[m])continue;
+      if(v.useM||!(h.out&&h.out.trig>=0)){h.out=alt;h.lv=h.plans[m];h.rec={...h.rec,m};}}
     // flag-break entry: a stop order just past the flag's edge, stop beyond the other edge, same targets
     // Setups whose zone never filled: how often, and how far price ran past the planned entry (in R) within 20 candles
     const alerted0=hits.filter(h=>(h.tier==="aplus"||h.tier==="risk")&&(!v.keep||v.keep(h)));
