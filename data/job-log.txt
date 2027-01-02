@@ -1,9 +1,5 @@
-2027-01-02T08:15:36.447Z cgbtjob 2027-01-02-c finished
+2027-01-02T08:20:41.979Z combojob 2027-01-02-a finished
 
-4h CTL45  short stop 2.5ATR exit swing  n=  291 win 56% avg +0.10R PF 1.28 DD -20R | tuned part: win 49% -0.04R | unseen part: win 64% +0.28R | 0.4/day
-4h CTL56  short stop 4  ATR exit 1R     n=  148 win 62% avg +0.18R PF 1.75 DD -6R | tuned part: win 61% +0.10R | unseen part: win 64% +0.27R | 0.2/day
-4h BRKOUT long  stop 1.5ATR exit half1R n=  864 win 50% avg +0.16R PF 1.30 DD -65R | tuned part: win 50% +0.07R | unseen part: win 49% +0.26R | 1.2/day
-4h FIB50  short stop 2.5ATR exit swing  n=  232 win 56% avg +0.10R PF 1.27 DD -18R | tuned part: win 51% -0.05R | unseen part: win 62% +0.26R | 0.3/day
 4h FIB50  short stop 4  ATR exit 1R     n=  175 win 62% avg +0.17R PF 1.77 DD -6R | tuned part: win 60% +0.09R | unseen part: win 64% +0.26R | 0.2/day
 4h FIB38  short stop 2.5ATR exit 1R     n=  381 win 64% avg +0.19R PF 1.57 DD -14R | tuned part: win 60% +0.13R | unseen part: win 67% +0.25R | 0.5/day
 4h CTL45  short stop 2.5ATR exit 1R     n=  291 win 56% avg +0.09R PF 1.24 DD -19R | tuned part: win 49% -0.05R | unseen part: win 64% +0.25R | 0.4/day
@@ -119,4 +115,7 @@ BREAKOUT HYBRID (half at 1R, stop to entry, rest trails on EMA 20):
 Took 2 min.
 2027-01-02T06:47:21.529Z published data/algobt-report.txt: 200
 Backtesting the top 30 coins, 15m, 1h, 4h, last 120 days. This takes a few minutes...
-loaded 1/30   loaded 2/30   loaded 3/30   loaded 4/30   loaded 5/30   loaded 6/30   loaded 7/30   loaded 8/30   loaded 9/30   loaded 10/30   loaded 11/30   loaded 12/30   loaded 13/30   loaded 14/30   loaded 15/30   loaded 16/30   loaded 17/30   loaded 18/30   loaded 19/30   loaded 20/30   loaded 21/30   loaded 22/30   loaded 23/30   loaded 24/30   loaded 25/30   loaded 26/30   loaded 27/30   loaded 28/30   loaded 29/30   loaded 30/30   
+loaded 1/30   loaded 2/30   loaded 3/30   loaded 4/30   loaded 5/30   loaded 6/30   loaded 7/30   loaded 8/30   loaded 9/30   loaded 10/30   loaded 11/30   loaded 12/30   loaded 13/30   loaded 14/30   loaded 15/30   loaded 16/30   loaded 17/30   loaded 18/30   loaded 19/30   loaded 20/30   loaded 21/30   loaded 22/30   loaded 23/30   loaded 24/30   loaded 25/30   loaded 26/30   loaded 27/30   loaded 28/30   loaded 29/30   loaded 30/30   combination search: backtesting 1h,4h, 730 days, top 50 (dump mode)
+Backtesting the top 50 coins, 1h, 4h, last 730 days. This takes a few minutes...
+loaded 1/50   loaded 2/50   loaded 3/50   loaded 4/50   loaded 5/50   loaded 6/50   loaded 7/50   loaded 8/50   loaded 9/50   loaded 10/50   loaded 11/50   loaded 12/50   loaded 13/50   loaded 14/50   loaded 15/50   loaded 16/50   loaded 17/50   loaded 18/50   loaded 19/50   loaded 20/50   loaded 21/50   loaded 22/50   loaded 23/50   loaded 24/50   loaded 25/50   loaded 26/50   loaded 27/50   loaded 28/50   loaded 29/50   loaded 30/50   loaded 31/50   loaded 32/50   loaded 33/50   loaded 34/50   loaded 35/50   loaded 36/50   loaded 37/50   loaded 38/50   loaded 39/50   loaded 40/50   loaded 41/50   loaded 42/50   loaded 43/50   loaded 44/50   loaded 45/50   loaded 46/50   loaded 47/50   loaded 48/50   loaded 49/50   loaded 50/50   page.evaluate: Target page, context or browser has been closed
+    at /opt/crypto-grabber/bot/backtest.js:56:20
