@@ -1,0 +1,57 @@
+ALGORITHM SEARCH · 2027-01-02T06:00Z · 30 coins · 1h 365d, 4h 730d · data binance
+All R after 0.14% costs per round trip. "tuned part" = first 2/3 of the period, "unseen part" = last 1/3.
+
+🎯 GOAL MET (65%+ win AND profitable after costs in BOTH parts, 100+ trades; on random prices about 1 in 270 passes by luck): 5
+4h BBFADE short stop 4  ATR exit 0.5R n=  710 win 68% avg +0.04R PF 1.17 DD -25R | tuned part: win 66% +0.03R | unseen part: win 70% +0.06R | 1.0/day
+4h BBFADE short stop 2.5ATR exit 0.5R n=  983 win 69% avg +0.02R PF 1.05 DD -44R | tuned part: win 68% +0.01R | unseen part: win 69% +0.03R | 1.3/day
+4h BBFADE short stop 4  ATR exit own  n=  731 win 70% avg +0.03R PF 1.14 DD -27R | tuned part: win 71% +0.04R | unseen part: win 69% +0.01R | 1.0/day
+4h BRKOUT short stop 1.5ATR exit 0.5R n= 2072 win 69% avg +0.01R PF 1.03 DD -46R | tuned part: win 69% +0.01R | unseen part: win 70% +0.01R | 2.8/day
+4h BRKOUT short stop 2.5ATR exit 0.5R n= 1644 win 68% avg +0.03R PF 1.12 DD -45R | tuned part: win 69% +0.06R | unseen part: win 66% +0.00R | 2.3/day
+
+Highest win rate overall (profitable or not), top 15:
+4h BBFADE short stop 4  ATR exit own  n=  731 win 70% avg +0.03R PF 1.14 DD -27R | tuned part: win 71% +0.04R | unseen part: win 69% +0.01R | 1.0/day
+4h BRKOUT short stop 1.5ATR exit 0.5R n= 2072 win 69% avg +0.01R PF 1.03 DD -46R | tuned part: win 69% +0.01R | unseen part: win 70% +0.01R | 2.8/day
+4h BBFADE short stop 2.5ATR exit 0.5R n=  983 win 69% avg +0.02R PF 1.05 DD -44R | tuned part: win 68% +0.01R | unseen part: win 69% +0.03R | 1.3/day
+4h BRKOUT both  stop 1.5ATR exit 0.5R n= 3973 win 68% avg -0.01R PF 0.95 DD -102R | tuned part: win 68% -0.01R | unseen part: win 68% -0.02R | 5.4/day
+4h BBFADE both  stop 4  ATR exit own  n= 1019 win 68% avg +0.01R PF 1.03 DD -40R | tuned part: win 69% +0.02R | unseen part: win 67% -0.02R | 1.4/day
+4h BRKOUT short stop 2.5ATR exit 0.5R n= 1644 win 68% avg +0.03R PF 1.12 DD -45R | tuned part: win 69% +0.06R | unseen part: win 66% +0.00R | 2.3/day
+4h BBFADE short stop 4  ATR exit 0.5R n=  710 win 68% avg +0.04R PF 1.17 DD -25R | tuned part: win 66% +0.03R | unseen part: win 70% +0.06R | 1.0/day
+4h EMAPB  short stop 1.5ATR exit 0.5R n= 3024 win 67% avg -0.03R PF 0.92 DD -127R | tuned part: win 66% -0.04R | unseen part: win 69% +0.00R | 4.1/day
+4h BRKOUT both  stop 2.5ATR exit 0.5R n= 3132 win 67% avg +0.01R PF 1.02 DD -65R | tuned part: win 68% +0.02R | unseen part: win 66% -0.01R | 4.3/day
+4h EMAPB  short stop 2.5ATR exit 0.5R n= 2038 win 67% avg +0.01R PF 1.03 DD -52R | tuned part: win 64% -0.03R | unseen part: win 71% +0.07R | 2.8/day
+4h BRKOUT long  stop 1.5ATR exit 0.5R n= 1901 win 67% avg -0.04R PF 0.88 DD -95R | tuned part: win 67% -0.03R | unseen part: win 66% -0.05R | 2.6/day
+4h BBFADE both  stop 2.5ATR exit 0.5R n= 1407 win 67% avg -0.00R PF 1.00 DD -56R | tuned part: win 67% +0.00R | unseen part: win 67% -0.01R | 1.9/day
+4h EMAPB  both  stop 1.5ATR exit 0.5R n= 4776 win 67% avg -0.04R PF 0.88 DD -234R | tuned part: win 66% -0.05R | unseen part: win 68% -0.03R | 6.5/day
+1h BRKOUT short stop 1.5ATR exit 0.5R n= 5039 win 67% avg -0.08R PF 0.78 DD -478R | tuned part: win 64% -0.11R | unseen part: win 70% -0.03R | 13.8/day
+4h BRKOUT long  stop 2.5ATR exit 0.5R n= 1488 win 66% avg -0.02R PF 0.93 DD -60R | tuned part: win 67% -0.01R | unseen part: win 65% -0.04R | 2.0/day
+
+Most profitable in the unseen part (60+ trades), top 15:
+4h BRKOUT long  stop 1.5ATR exit own  n=  831 win 28% avg +0.42R PF 1.63 DD -102R | tuned part: win 30% +0.23R | unseen part: win 26% +0.64R | 1.1/day
+4h BRKOUT long  stop 2.5ATR exit own  n=  730 win 33% avg +0.30R PF 1.64 DD -58R | tuned part: win 34% +0.15R | unseen part: win 32% +0.50R | 1.0/day
+4h BRKOUT both  stop 1.5ATR exit own  n= 1847 win 30% avg +0.16R PF 1.25 DD -120R | tuned part: win 31% +0.08R | unseen part: win 28% +0.24R | 2.5/day
+4h BRKOUT both  stop 2.5ATR exit own  n= 1645 win 35% avg +0.12R PF 1.28 DD -66R | tuned part: win 35% +0.05R | unseen part: win 34% +0.22R | 2.3/day
+4h BRKOUT long  stop 4  ATR exit own  n=  602 win 34% avg +0.15R PF 1.49 DD -29R | tuned part: win 34% +0.11R | unseen part: win 34% +0.21R | 0.8/day
+4h BBFADE short stop 4  ATR exit 1R   n=  664 win 58% avg +0.08R PF 1.25 DD -32R | tuned part: win 56% +0.04R | unseen part: win 62% +0.13R | 0.9/day
+4h EMAPB  short stop 4  ATR exit 1R   n= 1098 win 56% avg +0.06R PF 1.20 DD -38R | tuned part: win 53% -0.00R | unseen part: win 59% +0.13R | 1.5/day
+4h EMAPB  short stop 1.5ATR exit own  n= 2061 win 35% avg +0.06R PF 1.12 DD -72R | tuned part: win 33% +0.01R | unseen part: win 38% +0.13R | 2.8/day
+4h EMAPB  short stop 2.5ATR exit 1R   n= 1592 win 55% avg +0.06R PF 1.15 DD -56R | tuned part: win 52% +0.01R | unseen part: win 59% +0.12R | 2.2/day
+4h BBFADE short stop 2.5ATR exit 1R   n=  898 win 55% avg +0.05R PF 1.13 DD -44R | tuned part: win 53% +0.02R | unseen part: win 58% +0.11R | 1.2/day
+4h RSI2   short stop 4  ATR exit 1R   n= 1330 win 53% avg +0.02R PF 1.05 DD -59R | tuned part: win 49% -0.05R | unseen part: win 58% +0.11R | 1.8/day
+4h BRKOUT both  stop 4  ATR exit own  n= 1304 win 36% avg +0.08R PF 1.28 DD -32R | tuned part: win 37% +0.06R | unseen part: win 34% +0.09R | 1.8/day
+4h EMAPB  short stop 2.5ATR exit own  n= 1790 win 35% avg +0.06R PF 1.17 DD -48R | tuned part: win 33% +0.03R | unseen part: win 37% +0.09R | 2.5/day
+4h EMAPB  short stop 4  ATR exit 0.5R n= 1265 win 63% avg +0.04R PF 1.14 DD -33R | tuned part: win 60% -0.01R | unseen part: win 67% +0.09R | 1.7/day
+4h RSI2   both  stop 4  ATR exit 1R   n= 1999 win 51% avg +0.01R PF 1.04 DD -59R | tuned part: win 49% -0.04R | unseen part: win 55% +0.08R | 2.7/day
+
+Each strategy's best version (by unseen-part average R):
+1h RSI2   short stop 2.5ATR exit 1R   n= 4315 win 51% avg -0.03R PF 0.94 DD -301R | tuned part: win 50% -0.05R | unseen part: win 52% +0.01R | 11.8/day
+1h BBFADE short stop 4  ATR exit 1R   n= 1623 win 50% avg -0.04R PF 0.88 DD -132R | tuned part: win 51% -0.05R | unseen part: win 49% -0.02R | 4.4/day
+1h EMAPB  short stop 2.5ATR exit 1R   n= 3610 win 50% avg -0.03R PF 0.93 DD -297R | tuned part: win 48% -0.07R | unseen part: win 54% +0.03R | 9.9/day
+1h RANGE  short stop 4  ATR exit 1R   n= 1780 win 49% avg -0.06R PF 0.85 DD -142R | tuned part: win 47% -0.09R | unseen part: win 53% +0.00R | 4.9/day
+1h BRKOUT short stop 1.5ATR exit own  n= 2405 win 32% avg -0.06R PF 0.90 DD -349R | tuned part: win 31% -0.13R | unseen part: win 33% +0.05R | 6.6/day
+4h RSI2   short stop 4  ATR exit 1R   n= 1330 win 53% avg +0.02R PF 1.05 DD -59R | tuned part: win 49% -0.05R | unseen part: win 58% +0.11R | 1.8/day
+4h BBFADE short stop 4  ATR exit 1R   n=  664 win 58% avg +0.08R PF 1.25 DD -32R | tuned part: win 56% +0.04R | unseen part: win 62% +0.13R | 0.9/day
+4h EMAPB  short stop 4  ATR exit 1R   n= 1098 win 56% avg +0.06R PF 1.20 DD -38R | tuned part: win 53% -0.00R | unseen part: win 59% +0.13R | 1.5/day
+4h RANGE  long  stop 4  ATR exit 1R   n=  622 win 48% avg -0.01R PF 0.96 DD -44R | tuned part: win 46% -0.04R | unseen part: win 50% +0.02R | 0.9/day
+4h BRKOUT long  stop 1.5ATR exit own  n=  831 win 28% avg +0.42R PF 1.63 DD -102R | tuned part: win 30% +0.23R | unseen part: win 26% +0.64R | 1.1/day
+
+Took 2 min.
