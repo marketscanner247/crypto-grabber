@@ -1,121 +1,121 @@
-2027-01-02T08:20:41.979Z combojob 2027-01-02-a finished
+2027-01-02T08:44:21.823Z cgbtjob 2027-01-02-d finished
 
-4h FIB50  short stop 4  ATR exit 1R     n=  175 win 62% avg +0.17R PF 1.77 DD -6R | tuned part: win 60% +0.09R | unseen part: win 64% +0.26R | 0.2/day
-4h FIB38  short stop 2.5ATR exit 1R     n=  381 win 64% avg +0.19R PF 1.57 DD -14R | tuned part: win 60% +0.13R | unseen part: win 67% +0.25R | 0.5/day
-4h CTL45  short stop 2.5ATR exit 1R     n=  291 win 56% avg +0.09R PF 1.24 DD -19R | tuned part: win 49% -0.05R | unseen part: win 64% +0.25R | 0.4/day
+· all 5 checks: 15 closed · win 33% · avg -0.56R · total -8.4R
 
-Each strategy's best version (by unseen-part average R):
-1h RSI2   short stop 2.5ATR exit 1R     n= 4315 win 51% avg -0.03R PF 0.94 DD -301R | tuned part: win 50% -0.05R | unseen part: win 52% +0.01R | 11.8/day
-1h BBFADE short stop 4  ATR exit 1R     n= 1623 win 50% avg -0.04R PF 0.88 DD -132R | tuned part: win 51% -0.05R | unseen part: win 49% -0.02R | 4.4/day
-1h EMAPB  short stop 2.5ATR exit 1R     n= 3610 win 50% avg -0.03R PF 0.93 DD -297R | tuned part: win 48% -0.07R | unseen part: win 54% +0.03R | 9.9/day
-1h RANGE  short stop 4  ATR exit 1R     n= 1780 win 49% avg -0.06R PF 0.85 DD -142R | tuned part: win 47% -0.09R | unseen part: win 53% +0.00R | 4.9/day
-1h BRKOUT short stop 1.5ATR exit own    n= 2405 win 32% avg -0.06R PF 0.90 DD -348R | tuned part: win 31% -0.13R | unseen part: win 33% +0.05R | 6.6/day
-1h FIB38  short stop 4  ATR exit 0.5R   n=  961 win 56% avg -0.05R PF 0.81 DD -78R | tuned part: win 54% -0.10R | unseen part: win 59% +0.01R | 2.6/day
-1h FIB50  short stop 4  ATR exit 1R     n=  679 win 52% avg -0.01R PF 0.97 DD -43R | tuned part: win 49% -0.06R | unseen part: win 55% +0.07R | 1.9/day
-1h FIB62  short stop 1.5ATR exit swing  n=  449 win 39% avg +0.02R PF 1.03 DD -58R | tuned part: win 35% -0.11R | unseen part: win 45% +0.20R | 1.2/day
-1h FIB79  short stop 2.5ATR exit swing  n=  235 win 42% avg -0.12R PF 0.76 DD -44R | tuned part: win 35% -0.26R | unseen part: win 52% +0.09R | 0.6/day
-1h CTL45  short stop 4  ATR exit 1R     n=  774 win 50% avg -0.03R PF 0.89 DD -61R | tuned part: win 47% -0.10R | unseen part: win 53% +0.06R | 2.1/day
-1h CTL56  short stop 2.5ATR exit swing  n=  541 win 51% avg +0.02R PF 1.04 DD -47R | tuned part: win 47% -0.10R | unseen part: win 56% +0.17R | 1.5/day
-1h CTL70  short stop 1.5ATR exit swing  n=  353 win 37% avg -0.08R PF 0.88 DD -81R | tuned part: win 30% -0.30R | unseen part: win 46% +0.22R | 1.0/day
-1h X820   short stop 1.5ATR exit own    n= 3438 win 25% avg -0.05R PF 0.89 DD -386R | tuned part: win 23% -0.14R | unseen part: win 27% +0.07R | 9.4/day
-1h PB20   short stop 2.5ATR exit half1R n= 3461 win 50% avg -0.04R PF 0.90 DD -338R | tuned part: win 47% -0.09R | unseen part: win 54% +0.03R | 9.5/day
-1h PB8    short stop 1.5ATR exit own    n= 4361 win 28% avg -0.03R PF 0.94 DD -447R | tuned part: win 27% -0.09R | unseen part: win 29% +0.06R | 11.9/day
-4h RSI2   short stop 4  ATR exit 1R     n= 1330 win 53% avg +0.02R PF 1.05 DD -59R | tuned part: win 49% -0.05R | unseen part: win 58% +0.11R | 1.8/day
-4h BBFADE short stop 4  ATR exit 1R     n=  664 win 58% avg +0.08R PF 1.25 DD -32R | tuned part: win 56% +0.04R | unseen part: win 62% +0.13R | 0.9/day
-4h EMAPB  short stop 4  ATR exit 1R     n= 1098 win 56% avg +0.06R PF 1.20 DD -38R | tuned part: win 53% -0.00R | unseen part: win 59% +0.13R | 1.5/day
-4h RANGE  long  stop 4  ATR exit 1R     n=  622 win 48% avg -0.01R PF 0.96 DD -44R | tuned part: win 46% -0.04R | unseen part: win 50% +0.02R | 0.9/day
-4h BRKOUT long  stop 1.5ATR exit own    n=  831 win 28% avg +0.42R PF 1.63 DD -102R | tuned part: win 30% +0.23R | unseen part: win 26% +0.64R | 1.1/day
-4h FIB38  short stop 2.5ATR exit 1R     n=  381 win 64% avg +0.19R PF 1.57 DD -14R | tuned part: win 60% +0.13R | unseen part: win 67% +0.25R | 0.5/day
-4h FIB50  short stop 1.5ATR exit swing  n=  242 win 45% avg +0.10R PF 1.19 DD -30R | tuned part: win 40% -0.11R | unseen part: win 50% +0.33R | 0.3/day
-4h FIB62  short stop 2.5ATR exit swing  n=  158 win 53% avg +0.15R PF 1.40 DD -12R | tuned part: win 50% +0.08R | unseen part: win 58% +0.25R | 0.2/day
-4h FIB79  short stop 2.5ATR exit 1R     n=   76 win 49% avg -0.02R PF 0.95 DD -7R | tuned part: win 48% -0.03R | unseen part: win 50% -0.02R | 0.1/day
-4h CTL45  short stop 1.5ATR exit swing  n=  300 win 43% avg +0.08R PF 1.14 DD -27R | tuned part: win 37% -0.10R | unseen part: win 50% +0.28R | 0.4/day
-4h CTL56  short stop 1.5ATR exit swing  n=  201 win 48% avg +0.18R PF 1.34 DD -18R | tuned part: win 42% +0.02R | unseen part: win 54% +0.38R | 0.3/day
-4h CTL70  short stop 4  ATR exit 1R     n=   90 win 54% avg +0.06R PF 1.21 DD -7R | tuned part: win 58% +0.08R | unseen part: win 48% +0.02R | 0.1/day
-4h X820   long  stop 2.5ATR exit own    n=  886 win 24% avg +0.16R PF 1.47 DD -56R | tuned part: win 24% +0.02R | unseen part: win 25% +0.32R | 1.2/day
-4h PB20   short stop 4  ATR exit 1R     n= 1149 win 54% avg +0.03R PF 1.11 DD -45R | tuned part: win 50% -0.03R | unseen part: win 59% +0.12R | 1.6/day
-4h PB8    long  stop 1.5ATR exit own    n= 1145 win 27% avg +0.13R PF 1.24 DD -42R | tuned part: win 27% +0.10R | unseen part: win 27% +0.16R | 1.6/day
+E7 liquidity grab: wait for a sweep past the pivot that closes back inside, instead of the block (+12.2R vs E0)
+All alerted: 79 closed · win 35% · avg -0.25R · total -19.7R · worst drop −30.4R
+· first 2 months -4.1R (31) · last 2 months -15.6R (48)
+· with the trend: 63 closed · win 35% · avg -0.30R · total -18.6R
+· all 5 checks: 9 closed · win 22% · avg -0.73R · total -6.5R
 
-FIBONACCI vs LOOK-ALIKE LEVELS (same rules; 38/50/62/79 are Fibonacci, 45/56/70 are controls):
-  1h, exit at the old high/low, stop 2.5 ATR, both directions:
-    1h FIB38  both  stop 2.5ATR exit swing  n= 1967 win 49% avg -0.09R PF 0.79 DD -184R | tuned part: win 49% -0.09R | unseen part: win 48% -0.09R | 5.4/day
-    1h CTL45  both  stop 2.5ATR exit swing  n= 1596 win 47% avg -0.09R PF 0.80 DD -150R | tuned part: win 47% -0.09R | unseen part: win 46% -0.10R | 4.4/day
-    1h FIB50  both  stop 2.5ATR exit swing  n= 1346 win 47% avg -0.06R PF 0.86 DD -122R | tuned part: win 46% -0.06R | unseen part: win 47% -0.05R | 3.7/day
-    1h CTL56  both  stop 2.5ATR exit swing  n= 1063 win 48% avg -0.03R PF 0.92 DD -84R | tuned part: win 46% -0.09R | unseen part: win 51% +0.05R | 2.9/day
-    1h FIB62  both  stop 2.5ATR exit swing  n=  828 win 49% avg -0.03R PF 0.92 DD -96R | tuned part: win 45% -0.11R | unseen part: win 56% +0.10R | 2.3/day
-    1h CTL70  both  stop 2.5ATR exit swing  n=  652 win 46% avg -0.07R PF 0.85 DD -81R | tuned part: win 43% -0.14R | unseen part: win 50% +0.05R | 1.8/day
-    1h FIB79  both  stop 2.5ATR exit swing  n=  410 win 45% avg -0.06R PF 0.88 DD -43R | tuned part: win 43% -0.12R | unseen part: win 49% +0.06R | 1.1/day
-  1h, exit 1R, stop 2.5 ATR, both directions:
-    1h FIB38  both  stop 2.5ATR exit 1R     n= 1962 win 48% avg -0.07R PF 0.84 DD -149R | tuned part: win 48% -0.07R | unseen part: win 47% -0.08R | 5.4/day
-    1h CTL45  both  stop 2.5ATR exit 1R     n= 1599 win 47% avg -0.09R PF 0.81 DD -143R | tuned part: win 47% -0.09R | unseen part: win 46% -0.08R | 4.4/day
-    1h FIB50  both  stop 2.5ATR exit 1R     n= 1346 win 48% avg -0.06R PF 0.86 DD -119R | tuned part: win 48% -0.07R | unseen part: win 48% -0.04R | 3.7/day
-    1h CTL56  both  stop 2.5ATR exit 1R     n= 1062 win 49% avg -0.05R PF 0.89 DD -84R | tuned part: win 48% -0.09R | unseen part: win 52% +0.02R | 2.9/day
-    1h FIB62  both  stop 2.5ATR exit 1R     n=  829 win 52% avg -0.02R PF 0.95 DD -79R | tuned part: win 48% -0.09R | unseen part: win 59% +0.10R | 2.3/day
-    1h CTL70  both  stop 2.5ATR exit 1R     n=  652 win 49% avg -0.07R PF 0.84 DD -68R | tuned part: win 46% -0.12R | unseen part: win 53% -0.00R | 1.8/day
-    1h FIB79  both  stop 2.5ATR exit 1R     n=  410 win 50% avg -0.05R PF 0.89 DD -34R | tuned part: win 49% -0.05R | unseen part: win 50% -0.05R | 1.1/day
-  4h, exit at the old high/low, stop 2.5 ATR, both directions:
-    4h FIB38  both  stop 2.5ATR exit swing  n=  692 win 56% avg +0.08R PF 1.21 DD -24R | tuned part: win 53% +0.05R | unseen part: win 60% +0.11R | 0.9/day
-    4h CTL45  both  stop 2.5ATR exit swing  n=  527 win 50% avg +0.01R PF 1.03 DD -35R | tuned part: win 46% -0.06R | unseen part: win 55% +0.10R | 0.7/day
-    4h FIB50  both  stop 2.5ATR exit swing  n=  407 win 50% avg +0.01R PF 1.03 DD -31R | tuned part: win 46% -0.09R | unseen part: win 55% +0.12R | 0.6/day
-    4h CTL56  both  stop 2.5ATR exit swing  n=  333 win 51% avg +0.05R PF 1.13 DD -23R | tuned part: win 48% -0.02R | unseen part: win 54% +0.13R | 0.5/day
-    4h FIB62  both  stop 2.5ATR exit swing  n=  277 win 50% avg +0.07R PF 1.17 DD -13R | tuned part: win 50% +0.03R | unseen part: win 49% +0.11R | 0.4/day
-    4h CTL70  both  stop 2.5ATR exit swing  n=  204 win 44% avg -0.04R PF 0.90 DD -29R | tuned part: win 50% +0.08R | unseen part: win 36% -0.21R | 0.3/day
-    4h FIB79  both  stop 2.5ATR exit swing  n=  139 win 43% avg -0.08R PF 0.85 DD -25R | tuned part: win 52% +0.09R | unseen part: win 32% -0.30R | 0.2/day
-  4h, exit 1R, stop 2.5 ATR, both directions:
-    4h FIB38  both  stop 2.5ATR exit 1R     n=  689 win 54% avg +0.06R PF 1.17 DD -21R | tuned part: win 51% +0.02R | unseen part: win 58% +0.11R | 0.9/day
-    4h CTL45  both  stop 2.5ATR exit 1R     n=  529 win 50% avg -0.00R PF 0.99 DD -40R | tuned part: win 47% -0.07R | unseen part: win 54% +0.08R | 0.7/day
-    4h FIB50  both  stop 2.5ATR exit 1R     n=  409 win 52% avg +0.00R PF 1.00 DD -27R | tuned part: win 48% -0.07R | unseen part: win 55% +0.07R | 0.6/day
-    4h CTL56  both  stop 2.5ATR exit 1R     n=  333 win 53% avg +0.06R PF 1.16 DD -15R | tuned part: win 50% +0.01R | unseen part: win 56% +0.12R | 0.5/day
-    4h FIB62  both  stop 2.5ATR exit 1R     n=  277 win 53% avg +0.04R PF 1.11 DD -11R | tuned part: win 52% +0.02R | unseen part: win 53% +0.06R | 0.4/day
-    4h CTL70  both  stop 2.5ATR exit 1R     n=  204 win 47% avg -0.03R PF 0.94 DD -23R | tuned part: win 53% +0.07R | unseen part: win 40% -0.15R | 0.3/day
-    4h FIB79  both  stop 2.5ATR exit 1R     n=  139 win 47% avg -0.08R PF 0.84 DD -19R | tuned part: win 54% +0.04R | unseen part: win 38% -0.23R | 0.2/day
-  1h overall: Fibonacci levels win 52%, -0.07R/trade · look-alike levels win 51%, -0.08R/trade
-  4h overall: Fibonacci levels win 56%, +0.03R/trade · look-alike levels win 54%, -0.01R/trade
+E8 order block, and if it never fills: the liquidity grab entry (+0.0R vs E0)
+All alerted: 123 closed · win 41% · avg -0.26R · total -32.0R · worst drop −47.4R
+· first 2 months -5.4R (55) · last 2 months -26.6R (68)
+· with the trend: 93 closed · win 42% · avg -0.25R · total -23.5R
+· all 5 checks: 33 closed · win 42% · avg -0.39R · total -12.8R
 
-8 / 20 / 200 EMAs (X820 = 8 crosses 20 with the 200; PB20 = dip to EMA 20 in a stacked trend; PB8 = dip to EMA 8):
-  1h X820   short stop 1.5ATR exit own    n= 3438 win 25% avg -0.05R PF 0.89 DD -386R | tuned part: win 23% -0.14R | unseen part: win 27% +0.07R | 9.4/day
-  1h X820   short stop 2.5ATR exit own    n= 3406 win 26% avg -0.03R PF 0.91 DD -243R | tuned part: win 24% -0.09R | unseen part: win 29% +0.07R | 9.3/day
-  1h X820   short stop 4  ATR exit own    n= 3324 win 26% avg -0.02R PF 0.90 DD -150R | tuned part: win 24% -0.06R | unseen part: win 28% +0.04R | 9.1/day
-  1h PB20   short stop 2.5ATR exit half1R n= 3461 win 50% avg -0.04R PF 0.90 DD -338R | tuned part: win 47% -0.09R | unseen part: win 54% +0.03R | 9.5/day
-  1h PB20   short stop 2.5ATR exit 1R     n= 3681 win 50% avg -0.04R PF 0.91 DD -301R | tuned part: win 48% -0.07R | unseen part: win 53% +0.01R | 10.1/day
-  1h PB20   short stop 4  ATR exit 0.5R   n= 3650 win 58% avg -0.03R PF 0.89 DD -221R | tuned part: win 56% -0.05R | unseen part: win 62% +0.01R | 10.0/day
-  1h PB8    short stop 1.5ATR exit own    n= 4361 win 28% avg -0.03R PF 0.94 DD -447R | tuned part: win 27% -0.09R | unseen part: win 29% +0.06R | 11.9/day
-  1h PB8    short stop 2.5ATR exit 1R     n= 4363 win 52% avg +0.01R PF 1.01 DD -220R | tuned part: win 51% -0.02R | unseen part: win 54% +0.04R | 12.0/day
-  1h PB8    short stop 2.5ATR exit half1R n= 3571 win 52% avg -0.01R PF 0.99 DD -247R | tuned part: win 50% -0.04R | unseen part: win 54% +0.04R | 9.8/day
-  4h X820   long  stop 2.5ATR exit own    n=  886 win 24% avg +0.16R PF 1.47 DD -56R | tuned part: win 24% +0.02R | unseen part: win 25% +0.32R | 1.2/day
-  4h X820   long  stop 2.5ATR exit half1R n=  730 win 46% avg +0.07R PF 1.15 DD -58R | tuned part: win 45% -0.02R | unseen part: win 47% +0.18R | 1.0/day
-  4h X820   both  stop 2.5ATR exit own    n= 2261 win 29% avg +0.05R PF 1.18 DD -67R | tuned part: win 28% +0.00R | unseen part: win 29% +0.12R | 3.1/day
-  4h PB20   short stop 4  ATR exit 1R     n= 1149 win 54% avg +0.03R PF 1.11 DD -45R | tuned part: win 50% -0.03R | unseen part: win 59% +0.12R | 1.6/day
-  4h PB20   long  stop 1.5ATR exit own    n= 1566 win 24% avg +0.09R PF 1.22 DD -68R | tuned part: win 24% +0.08R | unseen part: win 23% +0.11R | 2.1/day
-  4h PB20   short stop 2.5ATR exit 1R     n= 1585 win 54% avg +0.04R PF 1.10 DD -64R | tuned part: win 51% -0.00R | unseen part: win 57% +0.10R | 2.2/day
-  4h PB8    long  stop 1.5ATR exit own    n= 1145 win 27% avg +0.13R PF 1.24 DD -42R | tuned part: win 27% +0.10R | unseen part: win 27% +0.16R | 1.6/day
-  4h PB8    long  stop 2.5ATR exit own    n= 1018 win 28% avg +0.07R PF 1.19 DD -38R | tuned part: win 28% +0.06R | unseen part: win 28% +0.08R | 1.4/day
-  4h PB8    short stop 4  ATR exit 1R     n= 1221 win 51% avg +0.02R PF 1.06 DD -48R | tuned part: win 49% -0.02R | unseen part: win 54% +0.08R | 1.7/day
+Inside E0: which setups made the money
+· regular divergence with all 5 checks: 13 closed · win 54% · avg -0.06R · total -0.8R
+· regular divergence without all checks: 5 closed · win 60% · avg -0.11R · total -0.5R
+· type: Swing short: 49 closed · win 37% · avg -0.44R · total -21.6R
+· type: Swing long: 44 closed · win 48% · avg -0.04R · total -1.9R
+· type: Counter-trend short: 8 closed · win 63% · avg +0.14R · total +1.1R
+· type: Scalp short: 4 closed · win 25% · avg -0.77R · total -3.1R
+· type: Scalp short only: 9 closed · win 44% · avg +0.17R · total +1.5R
+· type: Scalp long: 1 closed · win 0% · avg -1.57R · total -1.6R
+· type: Scalp long only: 8 closed · win 25% · avg -0.80R · total -6.4R
+· score 80+: 24 closed · win 38% · avg -0.47R · total -11.2R
+· score 65–79: 36 closed · win 44% · avg -0.13R · total -4.8R
+· score under 65: 63 closed · win 41% · avg -0.25R · total -16.0R
+· Target 1 under 1.5R: 30 closed · win 63% · avg +0.15R · total +4.5R
+· Target 1 1.5–2.5R: 68 closed · win 40% · avg -0.25R · total -17.0R
+· Target 1 2.5R+: 25 closed · win 20% · avg -0.78R · total -19.6R
+· stop under 1.5 ATR: 105 closed · win 39% · avg -0.29R · total -30.4R
+· stop 1.5–2.5 ATR: 18 closed · win 56% · avg -0.09R · total -1.6R
+· flag: yes: 17 closed · win 29% · avg -0.71R · total -12.1R
+· flag: no: 106 closed · win 43% · avg -0.19R · total -19.9R
+· PO3 aligned: yes: 71 closed · win 30% · avg -0.77R · total -54.6R
+· PO3 aligned: no: 52 closed · win 58% · avg +0.43R · total +22.6R
+· longs: 53 closed · win 43% · avg -0.19R · total -9.9R
+· shorts: 70 closed · win 40% · avg -0.32R · total -22.1R
+· longs, first half: 40 closed · win 53% · avg +0.10R · total +4.0R
+· longs, second half: 13 closed · win 15% · avg -1.07R · total -13.9R
+· shorts, first half: 15 closed · win 40% · avg -0.63R · total -9.4R
+· shorts, second half: 55 closed · win 40% · avg -0.23R · total -12.7R
+· alt longs, BTC above 4h EMA 50: 37 closed · win 46% · avg +0.02R · total +0.8R
+· alt longs, BTC below 4h EMA 50: 14 closed · win 36% · avg -0.61R · total -8.5R
+· alt longs, coin beating BTC: 41 closed · win 51% · avg +0.08R · total +3.4R
+· alt longs, coin lagging BTC: 10 closed · win 10% · avg -1.11R · total -11.1R
+· alt shorts, BTC above 4h EMA 50: 12 closed · win 33% · avg -0.82R · total -9.9R
+· alt shorts, BTC below 4h EMA 50: 56 closed · win 41% · avg -0.24R · total -13.2R
+· alt shorts, coin lagging BTC: 51 closed · win 39% · avg -0.35R · total -17.6R
+· alt shorts, coin beating BTC: 17 closed · win 41% · avg -0.32R · total -5.4R
+· alt longs, ROTATION ON (BTC ranging + alts outpacing): 14 closed · win 64% · avg +0.75R · total +10.5R
+· alt longs, BTC ranging, no rotation: 9 closed · win 22% · avg -0.99R · total -8.9R
+· alt longs, BTC trending: 28 closed · win 39% · avg -0.33R · total -9.3R
+· alt shorts, ROTATION ON: 4 closed · win 75% · avg +0.40R · total +1.6R
+· alt shorts, rotation off: 65 closed · win 38% · avg -0.34R · total -22.1R
+· regular divergence: 18 closed · win 56% · avg -0.07R · total -1.3R
+· hidden divergence: 105 closed · win 39% · avg -0.29R · total -30.7R
+· filled at the signal close: 19 closed · win 37% · avg -0.35R · total -6.7R
+· filled by the limit: 104 closed · win 42% · avg -0.24R · total -25.3R
+· entry from a fair value gap: 17 closed · win 53% · avg -0.10R · total -1.8R
+· entry from the block top: 106 closed · win 40% · avg -0.29R · total -30.2R
+· EMA 9/21 crossed with the trade: 63 closed · win 35% · avg -0.48R · total -30.1R
+· EMA 9/21 crossed against the trade: 60 closed · win 48% · avg -0.03R · total -1.9R
+· 4h EMA 50/200 with the trade: 100 closed · win 45% · avg -0.09R · total -9.4R
+· 4h EMA 50/200 against the trade: 18 closed · win 28% · avg -1.06R · total -19.1R
+· daily golden/death cross with the trade: 81 closed · win 40% · avg -0.27R · total -21.7R
+· daily golden/death cross against the trade: 33 closed · win 52% · avg -0.07R · total -2.4R
+· all three crossovers with the trade: 37 closed · win 35% · avg -0.41R · total -15.0R
+· 1-day flow with the trade: 53 closed · win 45% · avg -0.30R · total -16.1R
+· 1-day flow against the trade: 61 closed · win 41% · avg -0.13R · total -7.9R
+· 3-day flow with the trade: 66 closed · win 48% · avg +0.03R · total +1.7R
+· 3-day flow against the trade: 48 closed · win 35% · avg -0.54R · total -25.8R
+· 5-day flow with the trade: 71 closed · win 49% · avg -0.00R · total -0.0R
+· 5-day flow against the trade: 43 closed · win 33% · avg -0.56R · total -24.1R
+· 1/3/5-day flow all with the trade: 40 closed · win 48% · avg -0.24R · total -9.6R
+· 1/3/5-day flow all against the trade: 31 closed · win 32% · avg -0.51R · total -15.7R
+· displacement 50% bias with the trade: 37 closed · win 46% · avg -0.12R · total -4.4R
+· displacement 50% bias against the trade: 41 closed · win 41% · avg -0.20R · total -8.3R
+· no displacement in the last 50 candles: 45 closed · win 38% · avg -0.43R · total -19.4R
+· with the trade: holding beyond the midpoint (continuation): 32 closed · win 44% · avg -0.32R · total -10.3R
+· with the trade: broke back through the midpoint (reversal): 5 closed · win 60% · avg +1.19R · total +6.0R
+· volatility low (ATR under 0.8× its average): 28 closed · win 39% · avg -0.26R · total -7.2R
+· volatility normal: 76 closed · win 45% · avg -0.19R · total -14.1R
+· volatility high (ATR over 1.2× its average): 19 closed · win 32% · avg -0.56R · total -10.7R
+· day's range used under 50% of ADR: 53 closed · win 40% · avg -0.33R · total -17.7R
+· day's range used 50–100% of ADR: 48 closed · win 44% · avg -0.11R · total -5.5R
+· day's range already over 100% of ADR: 22 closed · win 41% · avg -0.40R · total -8.8R
+· Target 1 needs under half a day's range: 101 closed · win 44% · avg -0.24R · total -24.6R
+· Target 1 needs 0.5–1 day's range: 17 closed · win 29% · avg -0.51R · total -8.7R
+· Target 1 needs over 1 day's range: 5 closed · win 40% · avg +0.26R · total +1.3R
+· Target 1 clear of daily/weekly levels: 101 closed · win 42% · avg -0.34R · total -33.8R
+· a daily/weekly level before Target 1: 22 closed · win 41% · avg +0.08R · total +1.9R
+· CVD confirms: 123 closed · win 41% · avg -0.26R · total -32.0R
+· filled 00–08 UTC (Asia): 49 closed · win 51% · avg +0.04R · total +2.1R
+· filled 08–13 UTC (Europe): 35 closed · win 51% · avg +0.21R · total +7.3R
+· filled 13–21 UTC (US): 26 closed · win 23% · avg -1.04R · total -27.0R
+· filled 21–24 UTC (late US): 13 closed · win 15% · avg -1.10R · total -14.3R
+· filled on Sun: 22 closed · win 36% · avg -0.15R · total -3.2R
+· filled on Mon: 18 closed · win 44% · avg -0.48R · total -8.7R
+· filled on Tue: 22 closed · win 68% · avg +0.71R · total +15.6R
+· filled on Wed: 21 closed · win 29% · avg -0.80R · total -16.7R
+· filled on Thu: 12 closed · win 33% · avg -0.47R · total -5.6R
+· filled on Fri: 15 closed · win 33% · avg -0.82R · total -12.3R
+· filled on Sat: 13 closed · win 38% · avg -0.08R · total -1.0R
+· longs, coin in the top third by 3-week return: 29 closed · win 45% · avg -0.20R · total -5.8R
+· longs, middle third: 22 closed · win 45% · avg -0.06R · total -1.4R
+· shorts, coin in the bottom third by 3-week return: 35 closed · win 43% · avg -0.19R · total -6.8R
+· shorts, middle third: 28 closed · win 39% · avg -0.36R · total -10.1R
+· alt longs, ETH beating BTC (3 weeks): 36 closed · win 50% · avg +0.14R · total +5.1R
+· alt longs, ETH lagging BTC: 15 closed · win 27% · avg -0.85R · total -12.8R
+· alt shorts, ETH beating BTC (3 weeks): 35 closed · win 40% · avg -0.39R · total -13.6R
+· alt shorts, ETH lagging BTC: 34 closed · win 41% · avg -0.20R · total -6.9R
+· coins ranked 1–15 by volume: 56 closed · win 32% · avg -0.72R · total -40.2R
+· coins ranked 16–30: 67 closed · win 49% · avg +0.12R · total +8.2R
+· in discount (longs) / premium (shorts): 115 closed · win 40% · avg -0.33R · total -38.3R
+· in premium (longs) / discount (shorts): 8 closed · win 63% · avg +0.79R · total +6.3R
 
-BREAKOUT HYBRID (half at 1R, stop to entry, rest trails on EMA 20):
-  1h BRKOUT long  stop 1.5ATR exit half1R n= 2260 win 50% avg -0.01R PF 0.99 DD -138R | tuned part: win 51% +0.03R | unseen part: win 48% -0.08R | 6.2/day
-  1h BRKOUT long  stop 2.5ATR exit half1R n= 1984 win 50% avg -0.01R PF 0.99 DD -115R | tuned part: win 52% +0.05R | unseen part: win 46% -0.10R | 5.4/day
-  1h BRKOUT long  stop 4  ATR exit half1R n= 1791 win 46% avg -0.02R PF 0.95 DD -102R | tuned part: win 48% +0.03R | unseen part: win 41% -0.12R | 4.9/day
-  1h BRKOUT short stop 1.5ATR exit half1R n= 2477 win 52% avg -0.05R PF 0.90 DD -291R | tuned part: win 49% -0.11R | unseen part: win 55% +0.05R | 6.8/day
-  1h BRKOUT short stop 2.5ATR exit half1R n= 2195 win 51% avg -0.03R PF 0.94 DD -186R | tuned part: win 50% -0.06R | unseen part: win 53% +0.03R | 6.0/day
-  1h BRKOUT short stop 4  ATR exit half1R n= 2045 win 48% avg -0.04R PF 0.88 DD -142R | tuned part: win 48% -0.05R | unseen part: win 48% -0.02R | 5.6/day
-  1h BRKOUT both  stop 1.5ATR exit half1R n= 4737 win 51% avg -0.03R PF 0.95 DD -268R | tuned part: win 50% -0.04R | unseen part: win 52% -0.01R | 13.0/day
-  1h BRKOUT both  stop 2.5ATR exit half1R n= 4179 win 50% avg -0.02R PF 0.96 DD -160R | tuned part: win 51% -0.01R | unseen part: win 50% -0.03R | 11.4/day
-  1h BRKOUT both  stop 4  ATR exit half1R n= 3836 win 47% avg -0.03R PF 0.92 DD -175R | tuned part: win 48% -0.01R | unseen part: win 45% -0.06R | 10.5/day
-  4h BRKOUT long  stop 1.5ATR exit half1R n=  864 win 50% avg +0.16R PF 1.30 DD -65R | tuned part: win 50% +0.07R | unseen part: win 49% +0.26R | 1.2/day
-  4h BRKOUT long  stop 2.5ATR exit half1R n=  720 win 49% avg +0.12R PF 1.26 DD -43R | tuned part: win 49% +0.03R | unseen part: win 49% +0.24R | 1.0/day
-  4h BRKOUT long  stop 4  ATR exit half1R n=  568 win 48% avg +0.08R PF 1.21 DD -22R | tuned part: win 48% +0.06R | unseen part: win 49% +0.10R | 0.8/day
-  4h BRKOUT short stop 1.5ATR exit half1R n= 1046 win 52% avg -0.01R PF 0.97 DD -62R | tuned part: win 54% +0.01R | unseen part: win 50% -0.04R | 1.4/day
-  4h BRKOUT short stop 2.5ATR exit half1R n=  888 win 51% avg +0.02R PF 1.04 DD -59R | tuned part: win 53% +0.03R | unseen part: win 50% -0.00R | 1.2/day
-  4h BRKOUT short stop 4  ATR exit half1R n=  660 win 52% avg +0.04R PF 1.12 DD -33R | tuned part: win 54% +0.06R | unseen part: win 50% +0.01R | 0.9/day
-  4h BRKOUT both  stop 1.5ATR exit half1R n= 1910 win 51% avg +0.06R PF 1.13 DD -76R | tuned part: win 52% +0.04R | unseen part: win 50% +0.09R | 2.6/day
-  4h BRKOUT both  stop 2.5ATR exit half1R n= 1608 win 50% avg +0.06R PF 1.15 DD -66R | tuned part: win 51% +0.03R | unseen part: win 50% +0.11R | 2.2/day
-  4h BRKOUT both  stop 4  ATR exit half1R n= 1228 win 50% avg +0.06R PF 1.17 DD -44R | tuned part: win 51% +0.06R | unseen part: win 50% +0.05R | 1.7/day
-
-Took 2 min.
-2027-01-02T06:47:21.529Z published data/algobt-report.txt: 200
-Backtesting the top 30 coins, 15m, 1h, 4h, last 120 days. This takes a few minutes...
-loaded 1/30   loaded 2/30   loaded 3/30   loaded 4/30   loaded 5/30   loaded 6/30   loaded 7/30   loaded 8/30   loaded 9/30   loaded 10/30   loaded 11/30   loaded 12/30   loaded 13/30   loaded 14/30   loaded 15/30   loaded 16/30   loaded 17/30   loaded 18/30   loaded 19/30   loaded 20/30   loaded 21/30   loaded 22/30   loaded 23/30   loaded 24/30   loaded 25/30   loaded 26/30   loaded 27/30   loaded 28/30   loaded 29/30   loaded 30/30   combination search: backtesting 1h,4h, 730 days, top 50 (dump mode)
-Backtesting the top 50 coins, 1h, 4h, last 730 days. This takes a few minutes...
-loaded 1/50   loaded 2/50   loaded 3/50   loaded 4/50   loaded 5/50   loaded 6/50   loaded 7/50   loaded 8/50   loaded 9/50   loaded 10/50   loaded 11/50   loaded 12/50   loaded 13/50   loaded 14/50   loaded 15/50   loaded 16/50   loaded 17/50   loaded 18/50   loaded 19/50   loaded 20/50   loaded 21/50   loaded 22/50   loaded 23/50   loaded 24/50   loaded 25/50   loaded 26/50   loaded 27/50   loaded 28/50   loaded 29/50   loaded 30/50   loaded 31/50   loaded 32/50   loaded 33/50   loaded 34/50   loaded 35/50   loaded 36/50   loaded 37/50   loaded 38/50   loaded 39/50   loaded 40/50   loaded 41/50   loaded 42/50   loaded 43/50   loaded 44/50   loaded 45/50   loaded 46/50   loaded 47/50   loaded 48/50   loaded 49/50   loaded 50/50   page.evaluate: Target page, context or browser has been closed
-    at /opt/crypto-grabber/bot/backtest.js:56:20
+Win = closed in profit. Above +0R total means the rules made money over the period.
+published data/cgbt-report.txt: 200
